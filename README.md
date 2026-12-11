@@ -141,7 +141,7 @@ app/
   schemas/     Pydantic request/response models
   templates/   email, legal/letter, resume and report templates
 alembic/       166 migrations
-scripts/       seeding, previews, rebranding
+scripts/       seeding and previews
 tests/         pytest suite
 ```
 
@@ -225,9 +225,3 @@ Settings live in `app/config.py` and are read from `.env`. The main ones:
 4. Each user connects Google under **Settings → Integrations**.
 
 ---
-
-## White-labelling
-
-The code ships with the placeholder brand **Acme One** on `example.com`.
-`python scripts/rebrand.py --help` swaps it for a client's brand. See
-[BRANDING.md](BRANDING.md) for what to replace by hand (logos, legal identifiers, infrastructure).
