@@ -1,0 +1,46 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+sqlalchemy==2.0.35
+psycopg2-binary>=2.9.10
+alembic==1.13.3
+pydantic[email]>=2.10.4
+pydantic-settings>=2.7.0
+python-jose[cryptography]==3.3.0
+passlib==1.7.4
+# Pin bcrypt 4.x — passlib 1.7.4 probes bcrypt.__about__.__version__ on first use
+# which was removed in bcrypt 5.0; the fallback path then crashes on a 72-byte
+# wrap-bug detection probe. 4.2.x is the last release passlib 1.7.4 supports.
+bcrypt==4.2.1
+python-multipart==0.0.12
+python-dotenv==1.0.1
+boto3==1.35.50
+google-auth==2.35.0
+google-auth-oauthlib==1.2.1
+google-api-python-client==2.149.0
+cryptography==43.0.3
+celery[redis]==5.4.0
+# kombu 5.7 imports `packaging` in its redis transport without declaring it;
+# a fresh venv on 2026-11-05 (LEJC launch) had no `packaging` and the worker
+# crashed on import. Prod only works because something else dragged it in.
+packaging>=23
+# kombu 5.7 also refuses redis-py < 6.1 (pinned 5.2.0 below) — hold the
+# version prod runs until redis-py is upgraded deliberately.
+kombu==5.6.2
+redis==5.2.0
+reportlab==4.2.5
+weasyprint==68.1
+jinja2>=3.1.0
+playwright>=1.50,<2     # appinventiv PDF rendering (headless Chromium)
+qrcode[pil]==8.0
+openai>=1.55,<3
+google-genai>=1.0,<2
+pypdf==5.1.0
+python-docx==1.1.2
+docxtpl==0.18.0
+mammoth==1.12.1
+openpyxl==3.1.5
+# --- AI screener voice (Nova Sonic bidirectional streaming) ---
+# Requires Python >= 3.12; the marker keeps installs on older interpreters from
+# failing outright — the app boots without voice there (imports are lazy).
+aws-sdk-bedrock-runtime==0.11.0; python_version >= "3.12"
+smithy-http[awscrt]>=0.1; python_version >= "3.12"    # CRT transport: duplex streaming

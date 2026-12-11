@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ name or "Resume" }} – {{ title or "Resume" }}</title>
+<style>
+  :root {
+    --accent: #0092FF;
+    --accent-dark: #007fdc;
+    --text-primary: #2a2a2a;
+    --text-body: #3a3a3a;
+    --section-bg: #dff1ff;
+    --bullet: #0092FF;
+    --page-bg: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: #d6dde3;
+    color: var(--text-body);
+    padding: 30px 0;
+    line-height: 1.5;
+  }
+
+  .page {
+    /* PDF is 720x405 pts (16:9). Scaled 2x = 1440x810 for crisp on-screen rendering */
+    width: 1440px;
+    height: 810px;
+    margin: 0 auto 30px;
+    background: var(--page-bg);
+    padding: 60px 50px 60px;
+    position: relative;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+    overflow: hidden;
+  }
+
+  /* Top-left bracket: in PDF, ~56x56 pixels on 1200px page → scale to 1440px = 67x67 */
+  .corner-tl {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 67px;
+    height: 67px;
+    pointer-events: none;
+  }
+
+  /* Bottom-right bracket: same size as TL, mirrored */
+  .corner-br {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 67px;
+    height: 67px;
+    pointer-events: none;
+  }
+
+  /* Bottom-right logo. PNG contains icon + wordmark; size by height so
+     the icon proportions are preserved. Bumped up so it reads at print scale. */
+  /* Logo butts up against the bracket. Bracket SVG is 67×67 but its visible
+     blue starts at ~46% from the right (vertical leg from x=38 of 56-unit
+     viewBox). Logo's right edge sits just left of where the visible blue
+     begins. */
+  /* Single composite stamp = logo + gap + bottom-right bracket pre-arranged.
+     Anchored at the page's true bottom-right corner. `.page` has
+     `overflow: hidden`, so the stamp must NOT use negative offsets — it
+     would get clipped. Sized so that the bracket portion lands at the
+     page corner naturally. */
+  .br-stamp {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 140px;
+    height: auto;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* Page 1 - Header */
+  h1.name {
+    font-size: 48px;
+    color: var(--accent);
+    font-weight: 400;
+    margin-bottom: 26px;
+  }
+
+  .header-row {
+    display: flex;
+    gap: 80px;
+    margin-bottom: 20px;
+    align-items: center;
+  }
+
+  .header-item {
+    position: relative;
+    padding-right: 40px;
+  }
+  .header-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -4px;
+    bottom: -4px;
+    border-right: 2px dotted #b9d6e5;
+  }
+
+  .header-label {
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 400;
+    margin-right: 6px;
+  }
+  .header-value {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  /* Section Headers (pale blue bars) */
+  .section-header {
+    display: block;
+    background: linear-gradient(to right, #dff1ff 0%, #dff1ff 70%, transparent 100%);
+    color: var(--accent);
+    font-size: 24px;
+    font-weight: 700;
+    padding: 10px 20px 10px 20px;
+    margin-bottom: 28px;
+    width: 60%;
+    max-width: 540px;
+  }
+
+  /* Two-column layout for page 1 */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 70px;
+  }
+
+  .summary-text {
+    font-size: 16px;
+    color: var(--text-body);
+    margin-bottom: 18px;
+    line-height: 1.55;
+  }
+
+  ul.bullet-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  ul.bullet-list li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 7px;
+    font-size: 15.5px;
+    color: var(--text-body);
+    line-height: 1.5;
+  }
+
+  ul.bullet-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--text-body);
+    font-size: 16px;
+  }
+
+  /* Domain expertise sidebar */
+  .sidebar-box {
+    margin-top: 8px;
+    border-left: 2px dotted #b9d6e5;
+    padding-left: 30px;
+    align-self: start;   /* don't stretch to match the left column's height */
+  }
+
+  .sidebar-header {
+    display: block;
+    background: linear-gradient(to right, #dff1ff 0%, #dff1ff 70%, transparent 100%);
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 700;
+    padding: 8px 16px;
+    margin-bottom: 24px;
+  }
+
+  .domain-list {
+    list-style: none;
+    padding: 0 8px;
+  }
+  .domain-list li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: var(--text-body);
+    line-height: 1.4;
+  }
+  .domain-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    background: white;
+  }
+
+  /* Page 2 - KRA & Skills */
+  .kra-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 60px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .kra-item {
+    position: relative;
+    padding-left: 28px;
+    font-size: 15px;
+    color: var(--text-body);
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  .kra-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: white;
+    z-index: 2;
+  }
+
+  /* Short dotted segment connecting THIS item's bullet down to the next
+     item's bullet — centered on the bullet ring. The last item gets no
+     segment via :last-child. */
+  .kra-item::after {
+    content: '';
+    position: absolute;
+    left: 5px;          /* (12px ring width) / 2 - (2px stroke) / 2 = 5px */
+    top: 18px;          /* just below the ring (top:4 + 12 + 2 padding) */
+    bottom: -22px;      /* reach down into the gap before next bullet */
+    border-left: 2px dotted #b9d6e5;
+    z-index: 1;
+  }
+  .kra-item:last-child::after { display: none; }
+
+  .kra-col { position: relative; }
+
+  /* Skills grid */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 60px;
+  }
+
+  .skill-item {
+    position: relative;
+    padding-left: 28px;
+    font-size: 14.5px;
+    color: var(--text-body);
+    line-height: 1.5;
+  }
+  .skill-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: white;
+  }
+  .skill-label {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Project pages */
+  .project-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 70px;
+    margin-top: 10px;
+  }
+  .project-row > * { min-width: 0; }
+  .project-row ul.bullet-list { word-break: break-word; }
+
+  .project-icon-wrap {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 18px;
+  }
+
+  .project-icon {
+    width: 60px;
+    height: 60px;
+    border: 1.5px solid #d8e8f0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Brush Script MT', 'Snell Roundhand', cursive;
+    font-style: italic;
+    color: #c8c8c8;
+    font-size: 28px;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    flex-shrink: 0;
+  }
+
+  .project-name {
+    color: var(--accent);
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .project-name .label {
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .summary-label {
+    font-size: 18px;
+    color: var(--text-primary);
+    font-weight: 400;
+    border-bottom: 2px solid #b0b0b0;
+    display: inline-block;
+    padding-bottom: 3px;
+    margin-bottom: 14px;
+  }
+
+  .responsibilities-label {
+    font-size: 17px;
+    color: var(--text-primary);
+    font-weight: 700;
+    margin: 22px 0 14px;
+  }
+
+  .meta-block {
+    font-size: 15.5px;
+    color: var(--text-body);
+  }
+
+  .meta-block .meta-label {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 17px;
+  }
+
+  .meta-block p {
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  .meta-block .tech-stack-header {
+    font-size: 18px;
+    color: var(--text-primary);
+    font-weight: 400;
+    border-bottom: 2px solid #b0b0b0;
+    display: inline-block;
+    padding-bottom: 3px;
+    margin-bottom: 12px;
+  }
+
+  /* Bullet list adjustment for project responsibilities */
+  .project-row ul.bullet-list li {
+    margin-bottom: 11px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* Highlight tag — preview only */
+  mark {
+    background: #fef3c7;
+    color: inherit;
+    padding: 0 1px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.25);
+  }
+
+  @media print {
+    /* Print at the design's native size. The Python renderer splits each
+       `.page` into its own single-page PDF so we don't fight Chromium's
+       multi-page flow. */
+    @page { size: 1440px 810px; margin: 0; }
+    html, body {
+      background: white;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 1440px;
+      height: 810px;
+    }
+    .page {
+      box-shadow: none;
+      margin: 0;
+      width: 1440px;
+      height: 810px;
+    }
+    mark { background: transparent; box-shadow: none; }
+  }
+
+  /* Scale the fixed 16:9 page down on smaller viewports while preserving aspect ratio */
+  @media (max-width: 1500px) {
+    body { padding: 20px 0; }
+    .page {
+      transform: scale(calc((100vw - 40px) / 1440));
+      transform-origin: top center;
+      margin-bottom: calc(30px - 810px * (1 - (100vw - 40px) / 1440));
+    }
+  }
+</style>
+</head>
+<body>
+
+{# ─── Reusable footer (logo + corner brackets) ───────────────────────── #}
+{% macro page_footer() %}
+  <svg class="corner-tl" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 0,0 L 56,0 L 38,18 L 18,18 L 18,38 L 0,56 Z" fill="#0092FF"/>
+  </svg>
+  {% if br_stamp_data_uri %}
+  <img class="br-stamp" src="{{ br_stamp_data_uri }}" alt=""/>
+  {% endif %}
+{% endmacro %}
+
+{# ──────── PAGE 1 — Header + Professional Summary ──────── #}
+<div class="page">
+  <h1 class="name">{{ name or "Candidate" }}</h1>
+
+  <div class="header-row">
+    {% if title %}
+    <div class="header-item">
+      <span class="header-label">Position :</span>
+      <span class="header-value">{{ title }}</span>
+    </div>
+    {% endif %}
+    {% if years_experience %}
+    <div class="header-item">
+      <span class="header-label">Experience:</span>
+      <span class="header-value">{{ years_experience }}</span>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="section-header">Professional Summary</div>
+
+  <div class="two-col">
+    <div>
+      {% if summary %}
+      <p class="summary-text">{{ summary | safe }}</p>
+      {% endif %}
+
+      {# Page-1 bullets — prefer the elaborate `summary_bullets` over flat `skills`. #}
+      {% set _page1_lines = (summary_bullets if summary_bullets else (skills or [])) %}
+      {% if _page1_lines %}
+      <ul class="bullet-list">
+        {% for s in _page1_lines[:12] %}<li>{{ s | safe }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+
+    {% if domain_expertise %}
+    <aside class="sidebar-box">
+      <div class="sidebar-header">Domain Expertise</div>
+      <ul class="domain-list">
+        {% for d in domain_expertise[:6] %}<li>{{ d | safe }}</li>{% endfor %}
+      </ul>
+    </aside>
+    {% endif %}
+  </div>
+
+  {{ page_footer() }}
+</div>
+
+{# ──────── PAGE 2 — KRA + Skills ──────── #}
+{# Page 2: KRA + Skills sharing one page. Caps keep them within 810px:
+   8 KRA items (4 per column) + 6 skill rows (3 per column). #}
+{% if key_responsibilities or skills_grouped %}
+<div class="page">
+  {% if key_responsibilities %}
+  {% set _kra = key_responsibilities[:8] %}
+  <div class="section-header">KRA (Key Responsibility Area)</div>
+  <div class="kra-grid">
+    {% set _half = (_kra|length + 1) // 2 %}
+    <div class="kra-col">
+      {% for k in _kra[:_half] %}
+      <div class="kra-item">{{ k | safe }}</div>
+      {% endfor %}
+    </div>
+    <div class="kra-col">
+      {% for k in _kra[_half:] %}
+      <div class="kra-item">{{ k | safe }}</div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if skills_grouped %}
+  <div class="section-header">Skills</div>
+  <div class="skills-grid">
+    {% for row in skills_grouped[:6] %}
+    <div class="skill-item">
+      <span class="skill-label">{{ row.label }}:</span> {{ row.value | safe }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {{ page_footer() }}
+</div>
+{% endif %}
+
+{# ──────── PAGE 3+ — One project per page ──────── #}
+{% for j in (experience or []) %}
+<div class="page">
+  <div class="section-header">{% if loop.first %}Professional Experience{% else %}Project Highlights &amp; Accomplishment{% endif %}</div>
+
+  <div class="project-icon-wrap">
+    <div class="project-icon">SL<sub>e</sub></div>
+    <div class="project-name"><span class="label">Project Name :</span> {{ j.company or "" }}</div>
+  </div>
+
+  <div class="project-row">
+    <div>
+      {% if j.summary or j.description %}
+      <div class="summary-label">Summary</div>
+      <p class="summary-text">{{ (j.summary or j.description) | safe }}</p>
+      {% endif %}
+
+      {% if j.bullets %}
+      <div class="responsibilities-label">Responsibilities:</div>
+      <ul class="bullet-list">
+        {% for b in j.bullets[:8] %}<li>{{ b | safe }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+
+    <div class="meta-block">
+      {% if j.team_size %}<p><span class="meta-label">Team Size:</span> {{ j.team_size }}</p>{% endif %}
+      {% if j.tech %}
+      <div class="tech-stack-header">Tech Stack</div>
+      <p><span class="meta-label">Tech used :</span> {{ (j.tech | join(', ')) | safe }}</p>
+      {% elif j.title %}
+      <p><span class="meta-label">Role :</span> {{ j.title }}</p>
+      {% endif %}
+      {% if j.start or j.end %}
+      <p><span class="meta-label">Duration :</span> {{ j.start or "" }}{% if j.end %} – {{ j.end }}{% else %} – Present{% endif %}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  {{ page_footer() }}
+</div>
+{% endfor %}
+
+</body>
+</html>

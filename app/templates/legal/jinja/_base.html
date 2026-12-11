@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}Legal document{% endblock %}</title>
+<style>
+  @page { size: A4; margin: 22mm 22mm 22mm 22mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica", "Arial", sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #111;
+  }
+  h1 { font-size: 18pt; margin: 0 0 6mm; }
+  h2 { font-size: 13pt; margin: 6mm 0 2mm; }
+  .meta { font-size: 9.5pt; color: #555; margin: 0 0 6mm; }
+  .clause { margin-bottom: 3mm; }
+  table.kv { border-collapse: collapse; width: 100%; margin: 4mm 0; }
+  table.kv td { border: 1px solid #c0c0c0; padding: 2mm 3mm; font-size: 11pt; vertical-align: top; }
+  table.kv td.k { width: 42%; background: #f3f4f6; font-weight: 600; }
+  .sign-block {
+    page-break-before: always;
+    padding-top: 10mm;
+  }
+  .sign-block .lbl { font-weight: 600; margin-bottom: 1mm; }
+  .sign-box {
+    width: 64mm; height: 20mm; border: 1px solid #c9c9c9;
+    margin: 1mm 0 3mm; background: #fafafa;
+  }
+  .footer-note {
+    margin-top: 10mm; font-size: 9pt; color: #666;
+    border-top: 1px solid #e5e7eb; padding-top: 3mm;
+  }
+  /* Watermark — template-only PDFs are placeholder legal language. Remove
+     before production by clearing this block. */
+  .dummy-banner {
+    display: inline-block;
+    font-size: 9pt; color: #b45309; background: #fef3c7;
+    padding: 1mm 3mm; border-radius: 2mm; margin-bottom: 4mm;
+  }
+</style>
+</head>
+<body>
+{% block body %}{% endblock %}
+</body>
+</html>

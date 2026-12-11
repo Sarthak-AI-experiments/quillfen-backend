@@ -1,0 +1,65 @@
+{% extends "_base.html" %}
+{% block title %}BGV consent — {{ candidate_name }}{% endblock %}
+{% block body %}
+<div class="dummy-banner">DUMMY TEMPLATE — replace with the real legal text before going live.</div>
+
+<h1>Background Verification Consent</h1>
+<div class="meta">Issued by Acme Software Pvt Ltd</div>
+
+<p>
+  I, the undersigned, voluntarily authorise Acme Software Pvt Ltd (the
+  &ldquo;Company&rdquo;) and its designated background-verification partners to
+  collect, verify, and process my personal and professional details for the
+  purpose of pre-employment screening.
+</p>
+
+<table class="kv">
+  <tbody>
+    <tr><td class="k">Full name</td><td>{{ candidate_name or "—" }}</td></tr>
+    <tr><td class="k">Father / guardian's name</td><td>{{ inputs.father_or_guardian_name or "—" }}</td></tr>
+    <tr><td class="k">Date of birth</td><td>{{ inputs.date_of_birth or "—" }}</td></tr>
+    <tr><td class="k">Permanent address</td><td>{{ inputs.permanent_address or "—" }}</td></tr>
+  </tbody>
+</table>
+
+<h2>1. Scope</h2>
+<p class="clause">
+  The verification may cover, without limitation: identity (Aadhaar / PAN /
+  passport), address, education history, employment history, professional
+  references, and criminal-record checks where permitted by law.
+</p>
+
+<h2>2. Use of information</h2>
+<p class="clause">
+  Information collected will be used solely for screening purposes and stored
+  in accordance with the Company's data-protection policy. It will not be
+  shared with third parties except the appointed verification partner and
+  regulators where legally required.
+</p>
+
+<h2>3. Right to withdraw</h2>
+<p class="clause">
+  I understand that I may withdraw this consent at any time by writing to the
+  Company's HR team. Withdrawal of consent may, however, affect the Company's
+  ability to proceed with my engagement.
+</p>
+
+<h2>4. Acknowledgement</h2>
+<p class="clause">
+  I confirm that the information I have provided is true and accurate to the
+  best of my knowledge, and I authorise the Company and its agents to verify
+  any of the details above.
+</p>
+
+<div class="sign-block">
+  <div class="lbl">Signed by candidate</div>
+  <div>Name: {{ candidate_name }}</div>
+  <div class="sign-box"></div>
+  <div>Signed on: ___________________________</div>
+</div>
+
+<div class="footer-note">
+  This consent is governed by the laws of India. For questions about how your
+  data is handled, contact the Company's HR team.
+</div>
+{% endblock %}

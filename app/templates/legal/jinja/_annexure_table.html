@@ -1,0 +1,11 @@
+<table class="ann">
+  <thead><tr><th>Component</th><th class="n">Monthly (₹)</th><th class="n">Annual (₹)</th></tr></thead>
+  <tbody>
+    {% for l in annexure.lines %}<tr{% if l.kind == 'deduction' %} class="muted"{% endif %}><td>{{ l.name }}</td><td class="n">{{ l.monthly | inr_plain }}</td><td class="n">{{ l.annual | inr_plain }}</td></tr>{% endfor %}
+    {% for v in retention_items %}<tr><td>{{ v.name }}</td><td class="n">{{ v.monthly | inr_plain }}</td><td class="n">{{ v.amount | inr_plain }}</td></tr>{% endfor %}
+    <tr class="total"><td>{% if incentives %}Fixed Cost to Company{% else %}Total Cost to Company{% endif %}</td><td class="n">{{ fixed_total_monthly | inr_plain }}</td><td class="n">{{ fixed_total_annual | inr_plain }}</td></tr>
+    {% for v in incentives %}<tr><td>{{ v.name }} (variable, up to)</td><td class="n">—</td><td class="n">{{ v.amount | inr_plain }}</td></tr>{% endfor %}
+    {% if incentives %}<tr class="total"><td>Total Cost to Company (fixed + variable)</td><td class="n">—</td><td class="n">{{ total_ctc_annual | inr_plain }}</td></tr>{% endif %}
+  </tbody>
+</table>
+<p class="small">Statutory deductions — your own PF contribution, Professional Tax and income tax as applicable — apply to the monthly pay as per law.</p>

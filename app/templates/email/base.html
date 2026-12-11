@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>{{ heading }}</title>
+<style>
+  /* Mobile layer — the inline 600px layout is the safe base; these rules
+     tighten it on small screens (Gmail, Apple Mail, Outlook mobile all
+     honour embedded class-based media queries). */
+  @media only screen and (max-width: 600px) {
+    .em-container { width: 100% !important; min-width: 0 !important; }
+    .em-body-pad { padding: 14px 8px !important; }
+    .em-px { padding-left: 20px !important; padding-right: 20px !important; }
+    .em-h1 { font-size: 19px !important; }
+    .em-lead { font-size: 14px !important; }
+    .em-stat { font-size: 28px !important; }
+    .em-cta-table { width: 100% !important; }
+    .em-cta { display: block !important; }
+    .em-cta a { display: block !important; text-align: center !important; }
+    .em-detail-label { padding-right: 8px !important; }
+  }
+
+  /* Dark layer. Clients that honour prefers-color-scheme (Apple Mail, iOS,
+     Outlook macOS) get this designed palette. Gmail's app force-inverts
+     regardless of any declaration and ignores these rules — which is why the
+     logo below is chosen to survive inversion rather than fought with. */
+  @media (prefers-color-scheme: dark) {
+    .em-bg, body.em-bg { background-color: #10191b !important; }
+    .em-card { background-color: #172124 !important; border-color: #24343a !important; }
+    .em-panel { background-color: #1c282b !important; border-color: #26363b !important; }
+    .em-strong { color: #e8eef0 !important; }
+    .em-text { color: #b3c2c6 !important; }
+    .em-muted { color: #8fa2a7 !important; }
+    .em-divider { border-color: #24343a !important; }
+    .em-hr { background-color: #24343a !important; }
+    /* Swap the wordmark: the light one carries dark type that disappears on a
+       dark card. */
+    .em-logo-light { display: none !important; max-height: 0 !important; overflow: hidden !important; }
+    .em-logo-dark { display: block !important; max-height: none !important; }
+  }
+</style>
+</head>
+<body class="em-bg" style="margin:0;padding:0;background-color:#eef2f3;">
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">{{ preheader or heading }}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="em-bg" style="background-color:#eef2f3;">
+    <tr>
+      <td align="center" class="em-body-pad" style="padding:32px 12px;">
+        <!-- Hybrid width: the attribute pins 600 for old Outlook; the CSS
+             (fluid width capped at 600) is what every modern client uses,
+             so the card genuinely compresses on phones. -->
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" class="em-container" style="width:100%;max-width:600px;">
+
+          {#- No wordmark row (2026-08-31): Gmail ignores display:none on
+              images, so the light+dark logo pair rendered twice (alt text
+              "Acme One Acme One" with images blocked). The mail starts
+              from the real content; the footer keeps the identity. -#}
+
+          {%- if audience in ("vendor", "candidate", "prospect") %}
+          <!-- External mail opens with the company logo — ONE image (no light/dark pair, see the note above). -->
+          <tr>
+            <td style="padding:0 4px 14px;">
+              <img src="{{ (brand and brand.logo_url) or (app_url ~ '/brand-lockup.png') }}" alt="{{ (brand and brand.name) or 'Acme Software' }}" height="24" style="height:24px;width:auto;display:block;border:0;">
+            </td>
+          </tr>
+          {%- endif %}
+          <!-- Card -->
+          <tr>
+            <td class="em-card" style="background-color:#ffffff;border-radius:14px;border:1px solid #e2e9e9;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr><td style="height:5px;background-color:{{ tone_color }};border-radius:14px 14px 0 0;font-size:0;line-height:0;">&nbsp;</td></tr>
+
+                <tr>
+                  <td class="em-px" style="padding:28px 36px 4px;font-family:Arial,Helvetica,sans-serif;">
+                    {% if badge %}
+                    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+                      <td style="background-color:{{ tone_soft }};border-radius:999px;padding:5px 14px;font-family:Arial,Helvetica,sans-serif;font-size:12.5px;font-weight:bold;color:{{ tone_color }};">{{ badge }}{% if badge_label or kind_label %}&nbsp;&nbsp;{{ badge_label or kind_label }}{% endif %}</td>
+                    </tr></table>
+                    {% endif %}
+                    {% if audience != "system" %}<p class="em-muted" style="margin:16px 0 2px;font-size:13px;color:#8aa0a4;">Hi {{ recipient_name or "there" }},</p>{% endif %}
+                    <h1 class="em-h1 em-strong" style="margin:0 0 10px;font-size:22px;line-height:1.3;color:#16232a;">{{ heading_html or heading }}</h1>
+                    {% if lead %}<p class="em-lead em-text" style="margin:0;font-size:15px;line-height:1.65;color:#3d4c53;">{{ lead }}</p>{% endif %}
+                  </td>
+                </tr>
+
+                {% if stat_value %}
+                <tr>
+                  <td class="em-px" style="padding:18px 36px 0;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="em-panel" style="background-color:#f6f9f9;border:1px solid #e7eeee;border-radius:10px;">
+                      <tr>
+                        <td align="center" style="padding:18px 12px;font-family:Arial,Helvetica,sans-serif;">
+                          <div class="em-stat" style="font-size:34px;font-weight:bold;color:{{ tone_color }};line-height:1;">{{ stat_value }}</div>
+                          <div style="font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#8aa0a4;margin-top:7px;">{{ stat_label }}</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                {% endif %}
+
+                {% if details %}
+                <tr>
+                  <td class="em-px" style="padding:18px 36px 0;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                      {% for label, value in details %}
+                      <tr>
+                        <td class="em-detail-label" style="padding:8px 16px 8px 0;font-family:Arial,Helvetica,sans-serif;font-size:11.5px;color:#8aa0a4;text-transform:uppercase;letter-spacing:0.6px;white-space:nowrap;vertical-align:top;border-bottom:1px solid #f0f4f4;">{{ label }}</td>
+                        <td align="right" class="em-strong em-divider" style="padding:8px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#16232a;font-weight:bold;border-bottom:1px solid #f0f4f4;">{{ value }}</td>
+                      </tr>
+                      {% endfor %}
+                    </table>
+                  </td>
+                </tr>
+                {% endif %}
+
+                {% if note %}
+                <tr>
+                  <td class="em-px" style="padding:18px 36px 0;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+                      <td style="width:4px;background-color:{{ tone_color }};border-radius:10px 0 0 10px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td style="background-color:{{ tone_soft }};border-radius:0 10px 10px 0;padding:12px 16px;font-family:Arial,Helvetica,sans-serif;">
+                        <div style="font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:{{ tone_color }};font-weight:bold;margin-bottom:4px;">{{ note_label }}</div>
+                        <div class="em-strong" style="font-size:14.5px;line-height:1.6;color:#16232a;font-style:italic;">&ldquo;{{ note }}&rdquo;</div>
+                      </td>
+                    </tr></table>
+                  </td>
+                </tr>
+                {% endif %}
+
+                <tr>
+                  <td class="em-px" style="padding:26px 36px 6px;font-family:Arial,Helvetica,sans-serif;">
+                    {% if cta_url %}
+                    <table role="presentation" cellpadding="0" cellspacing="0" class="em-cta-table"><tr>
+                      <td class="em-cta" style="background-color:{{ tone_color }};border-radius:9px;">
+                        <a href="{{ cta_url }}" style="display:inline-block;padding:12px 26px;font-family:Arial,Helvetica,sans-serif;font-size:14.5px;font-weight:bold;color:#ffffff;text-decoration:none;">{{ cta_label }} &rarr;</a>
+                      </td>
+                    </tr></table>
+                    {% endif %}
+                    {% if secondary_url %}
+                    <p style="margin:12px 0 0;font-size:13px;"><a href="{{ secondary_url }}" style="color:{{ tone_color }};font-weight:bold;text-decoration:none;">&#9889; {{ secondary_label }}</a></p>
+                    {% endif %}
+                  </td>
+                </tr>
+
+                {% if reply_hint %}
+                <tr>
+                  <td class="em-px em-text" style="padding:16px 36px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#4a5b5f;">
+                    &#9993; {{ reply_hint }}
+                  </td>
+                </tr>
+                {% endif %}
+                <tr><td class="em-px" style="padding:18px 36px 0;"><div class="em-hr" style="height:1px;background-color:#eef2f2;font-size:0;line-height:0;">&nbsp;</div></td></tr>
+                <tr>
+                  <td class="em-px em-muted" style="padding:14px 36px 24px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#93a5a9;">
+                    {% if audience == "internal" %}
+                      You&rsquo;re receiving this because of your notification settings.
+                      {% if prefs_url %}<a href="{{ prefs_url }}" style="color:#0d7377;">Manage notification emails</a>{% endif %}
+                    {% elif audience != "system" %}
+                      {# An outsider has no settings — tell them who wrote and how to reply. #}
+                      {% if sender_name %}Sent by {{ sender_name }}{% if sender_email %} &middot;
+                        <a href="mailto:{{ sender_email }}" style="color:#0d7377;">{{ sender_email }}</a>{% endif %}.{% endif %}
+                      {% if unsubscribe_url %}<br><a href="{{ unsubscribe_url }}" style="color:#93a5a9;">Unsubscribe</a>{% endif %}
+                    {% endif %}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Outer footer -->
+          <tr>
+            <td align="center" style="padding:16px 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#a9b8bb;">
+              {# Linking the app is pointless for someone without an account. #}
+              {% if audience in ("internal", "system") %}
+                Acme One{% if app_host %} &middot; <a href="{{ app_url }}" style="color:#a9b8bb;text-decoration:none;">{{ app_host }}</a>{% endif %}
+              {% else %}
+                {{ (brand and (brand.footer or brand.name)) or "Acme Software" }}
+              {% endif %}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,83 @@
+name: Deploy CRM API to Staging
+# Auto-deploy: staging -> crm-api-staging (single instance, no live-interview hold).
+# Merge main into staging to test; merge staging into main to ship.
+
+on:
+  push:
+    branches:
+      - staging
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-staging-api
+  cancel-in-progress: true
+
+env:
+  AWS_REGION: us-west-2
+  EB_APPLICATION_NAME: crm-api
+  EB_ENVIRONMENT_NAME: crm-api-staging
+  S3_BUCKET: crm-deployments-us
+
+jobs:
+  deploy:
+    name: Build and Deploy (staging)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Build deploy bundle
+        run: |
+          zip -qr deploy.zip . -x '.git/*' 'venv/*' '__pycache__/*' 'tests/*' '.pytest_cache/*' 'deploy.zip'
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Upload to S3
+        run: |
+          VERSION_LABEL="stg-${{ github.sha }}-$(date +%Y%m%d%H%M%S)"
+          aws s3 cp deploy.zip s3://${{ env.S3_BUCKET }}/api/$VERSION_LABEL.zip
+          echo "VERSION_LABEL=$VERSION_LABEL" >> $GITHUB_ENV
+
+      - name: Create application version
+        run: |
+          aws elasticbeanstalk create-application-version \
+            --application-name ${{ env.EB_APPLICATION_NAME }} \
+            --version-label ${{ env.VERSION_LABEL }} \
+            --source-bundle S3Bucket=${{ env.S3_BUCKET }},S3Key=api/${{ env.VERSION_LABEL }}.zip \
+            --description "staging ${{ github.sha }}" --process
+          for i in {1..30}; do
+            STATUS=$(aws elasticbeanstalk describe-application-versions --application-name ${{ env.EB_APPLICATION_NAME }} \
+              --version-labels ${{ env.VERSION_LABEL }} --query "ApplicationVersions[0].Status" --output text)
+            [ "$STATUS" = "PROCESSED" ] && break
+            [ "$STATUS" = "FAILED" ] && { echo "version processing failed"; exit 1; }
+            sleep 5
+          done
+
+      - name: Deploy to Elastic Beanstalk
+        # Version only — never option settings here (see deploy.yml).
+        run: |
+          aws elasticbeanstalk update-environment \
+            --application-name ${{ env.EB_APPLICATION_NAME }} \
+            --environment-name ${{ env.EB_ENVIRONMENT_NAME }} \
+            --version-label ${{ env.VERSION_LABEL }}
+          DEADLINE=$(( $(date +%s) + 1500 ))
+          while [ $(date +%s) -lt $DEADLINE ]; do
+            read -r STATUS HEALTH <<<"$(aws elasticbeanstalk describe-environments \
+              --environment-names ${{ env.EB_ENVIRONMENT_NAME }} --query 'Environments[0].[Status,Health]' --output text)"
+            echo "status=$STATUS health=$HEALTH"
+            if [ "$STATUS" = "Ready" ]; then
+              [ "$HEALTH" = "Green" ] && exit 0
+              # a single instance flaps Red for a minute while it restarts
+              for i in $(seq 1 8); do sleep 15; HEALTH=$(aws elasticbeanstalk describe-environments \
+                --environment-names ${{ env.EB_ENVIRONMENT_NAME }} --query 'Environments[0].Health' --output text)
+                [ "$HEALTH" = "Green" ] && exit 0; done
+              echo "::error::environment stayed $HEALTH"; exit 1
+            fi
+            sleep 15
+          done
+          echo "::error::timed out waiting for the environment"; exit 1

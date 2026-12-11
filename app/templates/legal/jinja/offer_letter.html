@@ -1,0 +1,104 @@
+{% extends "_base.html" %}
+{% block title %}Offer letter — {{ candidate_name }}{% endblock %}
+{% block body %}
+<div class="dummy-banner">DUMMY TEMPLATE — replace with the real legal text before going live.</div>
+
+<h1>Offer of Employment</h1>
+<div class="meta">
+  Issued by Acme Software Pvt Ltd<br>
+  Date: {{ today | default("—") }}
+</div>
+
+<p>Dear {{ candidate_name or "Candidate" }},</p>
+
+<p>
+  We are pleased to extend you an offer of employment at Acme Software Pvt Ltd
+  (the &ldquo;Company&rdquo;) on the terms summarised below.
+</p>
+
+<table class="kv">
+  <tbody>
+    <tr><td class="k">Role</td><td>{{ inputs.role_title or "—" }}</td></tr>
+    {% if inputs.department %}
+    <tr><td class="k">Department</td><td>{{ inputs.department }}</td></tr>
+    {% endif %}
+    {% if inputs.location %}
+    <tr><td class="k">Work location</td><td>{{ inputs.location }}</td></tr>
+    {% endif %}
+    {% if inputs.work_arrangement %}
+    <tr><td class="k">Work arrangement</td><td>{{ inputs.work_arrangement | capitalize }}</td></tr>
+    {% endif %}
+    <tr><td class="k">Joining date</td><td>{{ inputs.joining_date or "—" }}</td></tr>
+    {% if inputs.reporting_manager %}
+    <tr><td class="k">Reporting manager</td><td>{{ inputs.reporting_manager }}</td></tr>
+    {% endif %}
+    <tr><td class="k">Annual CTC</td><td>{{ ctc_display }}</td></tr>
+    <tr><td class="k">Probation</td><td>{{ inputs.probation_months | default(6) }} months</td></tr>
+    <tr><td class="k">Notice period</td><td>{{ inputs.notice_period_days | default(60) }} days</td></tr>
+  </tbody>
+</table>
+
+<h2>1. Position</h2>
+<p class="clause">
+  You shall serve as <strong>{{ inputs.role_title or "the role above" }}</strong> and perform
+  the duties customarily associated with that position and any reasonable tasks
+  assigned by your reporting manager.
+</p>
+
+<h2>2. Compensation</h2>
+<p class="clause">
+  Your annual Cost-to-Company is {{ ctc_display }}, subject to statutory
+  deductions and the Company's standard payroll cycle. A detailed compensation
+  breakdown will be provided separately on or before your joining date.
+</p>
+
+<h2>3. Probation and confirmation</h2>
+<p class="clause">
+  You will serve a probation period of
+  {{ inputs.probation_months | default(6) }} months from your joining date,
+  during which either party may terminate this engagement with seven (7) days'
+  written notice. On successful confirmation, the notice period under
+  Section 4 applies.
+</p>
+
+<h2>4. Notice period</h2>
+<p class="clause">
+  Either party may terminate this engagement after confirmation by giving
+  {{ inputs.notice_period_days | default(60) }} days' written notice or salary
+  in lieu thereof, except in cases of misconduct or breach of policy.
+</p>
+
+<h2>5. Confidentiality and IP</h2>
+<p class="clause">
+  Your obligations regarding confidential information, intellectual property,
+  and conflict of interest are governed by the separate Non-Disclosure
+  Agreement and Master Service Agreement, both of which form an integral part
+  of this offer.
+</p>
+
+<h2>6. Conditions</h2>
+<p class="clause">
+  This offer is conditional upon (a) successful completion of background
+  verification, (b) submission of all required onboarding documents, and
+  (c) you not being bound by any non-compete or restrictive covenant that
+  would prevent you from performing the role.
+</p>
+
+<h2>7. Acceptance</h2>
+<p class="clause">
+  Please countersign below to accept this offer.
+</p>
+
+<div class="sign-block">
+  <div class="lbl">Accepted by candidate</div>
+  <div>Name: {{ candidate_name }}</div>
+  <div class="sign-box"></div>
+  <div>Signed on: ___________________________</div>
+</div>
+
+<div class="footer-note">
+  For Acme Software Pvt Ltd — Authorised signatory. This document is
+  governed by the laws of India and any disputes shall be subject to the
+  exclusive jurisdiction of the courts of Bengaluru, Karnataka.
+</div>
+{% endblock %}

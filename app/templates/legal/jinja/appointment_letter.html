@@ -1,0 +1,44 @@
+{% extends "letter_base.html" %}
+{% block title %}Appointment Letter — {{ subject.name }}{% endblock %}
+{% block body %}
+<h1>Letter of Appointment</h1>
+<div class="to"><span class="k">To</span><br><b>{{ subject.name }}</b>{% if letter.employee_code %} · Employee ID {{ letter.employee_code }}{% endif %}{% if subject.email %}<br>{{ subject.email }}{% endif %}</div>
+<p>Dear {{ subject.first_name }},</p>
+<p>Further to our offer{% if offer_ref %} (ref. {{ offer_ref }}){% endif %} and your acceptance, we are pleased to appoint you as <b>{{ p.designation }}</b>{% if p.department %} in our {{ p.department }} team{% endif %} at <b>{{ entity.legal_name }}</b>, with effect from <b>{{ joining_date }}</b>{% if p.employment_type == 'fixed_term' and fixed_term_end %}, on a fixed-term basis ending {{ fixed_term_end }}{% endif %}.
+  {% if work_location and work_location.kind == 'remote' %}You will work remotely{% elif work_location and work_location.kind == 'client' and work_location.address %}Your place of work is the client location at {{ work_location.address }}{% elif work_location and work_location.address %}Your place of work is <b>{{ work_location.label }}</b>, {{ work_location.address }}{% elif p.place_of_posting %}You will be based in {{ p.place_of_posting }}{% endif %}{% if p.reporting_manager %}, reporting to {{ p.reporting_manager }}{% endif %}.</p>
+
+<h2>Compensation</h2>
+<p>Your total annual Cost to Company is <b>{{ total_ctc }}</b> ({{ total_ctc_words }} rupees only){% if incentives %}, comprising fixed pay of {{ fixed_ctc }} and variable pay of up to {{ variable_total_fmt }}{% endif %}. The component-wise structure is given in Annexure B. Fixed pay is paid monthly, subject to statutory deductions. {% if p.epf %}Provident Fund applies as per the EPF Act.{% endif %} Gratuity and other statutory benefits apply as per law. You are covered under the company's group medical insurance from your date of joining, at no cost to you, as per the policy in force. Compensation is reviewed annually as per company policy. Income tax on your compensation is your responsibility; the company deducts tax at source as required by law.</p>
+{% for t in variable_paragraphs %}<p class="cond">{{ t }}</p>{% endfor %}
+
+<h2>Terms</h2>
+<p>This appointment takes effect on your joining. If you do not report by the date above without our written agreement, this letter lapses.</p>
+{% if p.employment_type == 'fixed_term' %}
+<p>Your continuation through the term is subject to satisfactory performance on the engagement you are assigned to. Either side may end this engagement with {{ p.notice_days }} days' written notice; the company may accept payment in lieu, and unserved notice is recoverable from your final settlement. The engagement ends on the date above without further notice unless renewed in writing.</p>
+{% elif p.probation_months %}
+<p>You will be on probation for {{ p.probation_months }} months from your date of joining, extendable once at the company's discretion. During probation, either side may end the employment with {{ p.notice_probation_days }} days' written notice; after confirmation, {{ p.notice_days }} days' notice applies, and the company may accept payment in lieu. Confirmation is communicated in writing.</p>
+{% else %}
+<p>Either side may end the employment with {{ p.notice_days }} days' written notice, and the company may accept payment in lieu.</p>
+{% endif %}
+<p>You may be deputed to client premises or projects in India as the company requires, and may be transferred between the company's offices. While deputed you remain employed and paid solely by {{ entity.short_name }} and follow the client's working hours, security and confidentiality rules. For 12 months after leaving, you will not accept employment or engagement with a client you were deployed to, or solicit the company's employees or clients, without our written consent.</p>
+<p>You will perform the duties of your role and any related duties reasonably assigned to you, and comply with the company's policies and code of conduct as amended from time to time. Your working hours, leave and holidays follow those policies. You will devote your full working time to the company and will not take up other employment or engagement without written consent.</p>
+<p>You will keep confidential all information about the company, its clients and their business, during and after your employment, and all work you create in the course of employment belongs to the company. The Employment Agreement in Annexure A and the confidentiality undertaking you sign on joining form part of these terms.</p>
+<p>This appointment is subject to the documents you have submitted being genuine and to satisfactory background verification. Any misstatement may lead to termination. The company may also end your employment without notice for proven misconduct, breach of confidentiality, or unauthorised absence of more than seven consecutive working days, which is treated as abandonment of service.</p>
+<p>On leaving, you will return all company and client property, data and access. Your full and final settlement follows exit clearance; any dues, advances or recoverable amounts are adjusted against it. You will retire on reaching 60 years of age.</p>
+<p>Keep your address, contact and bank details current with HR; notices sent to your address on record are treated as served. These terms are governed by Indian law, with courts at Delhi having jurisdiction, and may be changed only in writing signed by the company.</p>
+{% if p.letter_note %}<p>{{ p.letter_note }}</p>{% endif %}
+<p>You may accept these terms online through the link in our email, or by signing and returning a copy of this letter.{% if entity.hr_email %} For any questions, write to {{ entity.hr_email }}.{% endif %} We welcome you to {{ entity.short_name }} and wish you a rewarding career with us.</p>
+{% endblock %}
+{% block annexure %}
+<div class="page"></div>
+<div class="lh">{% if logo_src %}<img src="{{ logo_src }}" alt="{{ entity.short_name }}">{% else %}<b>{{ entity.legal_name }}</b>{% endif %}<div class="ref">Ref: {{ letter.ref_no or 'DRAFT' }}<br>Annexure A</div></div>
+<h1>Annexure A — Employment Agreement</h1>
+{% include "_employment_agreement.html" %}
+<div class="page"></div>
+<div class="lh">{% if logo_src %}<img src="{{ logo_src }}" alt="{{ entity.short_name }}">{% else %}<b>{{ entity.legal_name }}</b>{% endif %}<div class="ref">Ref: {{ letter.ref_no or 'DRAFT' }}<br>Annexure B</div></div>
+<h1>Annexure B — Compensation Structure</h1>
+<table class="kv"><tr><td class="k">Name</td><td>{{ subject.name }}</td></tr><tr><td class="k">Designation</td><td>{{ p.designation }}</td></tr><tr><td class="k">Effective from</td><td>{{ joining_date }}</td></tr></table>
+{% include "_annexure_table.html" %}
+<div class="ack"><p>I have read and understood the terms of this appointment and its annexures, and I accept them.</p>
+  <div class="sigrow"><div><div class="line"></div>Signature</div><div><div class="line"></div>Date</div><div><div class="line named">{{ subject.name }}</div>Name</div></div></div>
+{% endblock %}

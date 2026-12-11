@@ -1,0 +1,34 @@
+{% extends "letter_base.html" %}
+{# A standalone consent the employee signs: the company's PAN India deployment and relocation wording as issued by HR.
+   Only the particulars are filled in; there is no company sign-off. #}
+{% block title %}PAN India Deployment & Relocation Consent — {{ subject.name }}{% endblock %}
+{% block body %}
+<h1>PAN India Deployment &amp; Relocation Consent</h1>
+<table class="kv"><tr><td class="k">Employee name</td><td>{{ subject.name }}{% if letter.employee_code %} · Employee ID {{ letter.employee_code }}{% endif %}</td></tr><tr><td class="k">Designation</td><td>{{ p.designation }}{% if p.department %} · {{ p.department }}{% endif %}</td></tr><tr><td class="k">Date</td><td>{{ letter_date }}</td></tr></table>
+<div class="agr">
+<h2>1. Deployment consent</h2>
+<p>I acknowledge and agree to participate in interviews and selection processes for on-site project opportunities across Pan India, including locations outside Delhi-NCR.</p>
+<p>I confirm my willingness to relocate to the assigned project location, subject to successful selection and deployment.</p>
+
+<h2>2. Relocation incentive</h2>
+<ul class="pts">
+  <li>Employees selected for eligible on-site deployments outside Delhi-NCR may be entitled to a relocation incentive.</li>
+  <li>The incentive amount and payment terms will be communicated separately by the company.</li>
+</ul>
+
+<h2>3. Employee confirmation</h2>
+<p>I hereby confirm that:</p>
+<ul class="pts">
+  <li>I am willing to relocate for suitable on-site project opportunities across India.</li>
+  <li>I understand that the final deployment location will depend on client and project requirements.</li>
+  <li>I agree to complete the necessary relocation arrangements within the mutually agreed timeline.</li>
+</ul>
+
+<div class="keep">
+<h2>4. Acknowledgement</h2>
+<p>I have read and understood the above terms and voluntarily provide my consent for Pan-India recruitment and deployment opportunities.</p>
+<div class="ack" style="border-top:0;margin-top:0;padding-top:0"><div class="sigrow"><div><div class="line"></div>Signature</div><div><div class="line"></div>Date</div><div><div class="line named">{{ subject.name }}</div>Employee name</div></div></div>
+</div>
+</div>
+{% endblock %}
+{% block signoff %}{% endblock %}

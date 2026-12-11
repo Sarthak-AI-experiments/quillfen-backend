@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  migrations:
+    name: Validate migrations (upgrade + downgrade)
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_USER: postgres
+          POSTGRES_DB: crm_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@localhost:5432/crm_test
+      JWT_SECRET_KEY: test-secret-not-for-prod
+      FRONTEND_URL: http://localhost:3000
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Import smoke-test
+        run: python -c "from app.main import app; print('routes:', len(app.routes))"
+
+      # The blank-email regression (2026-08-31): base.html lost its </style>
+      # when the dark layer landed, and every client parsed the whole body as
+      # CSS — 14 emails went out invisible before anyone noticed.
+      - name: Email template structure
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          s = Path("app/templates/email/base.html").read_text()
+          assert s.count("<style>") == 1 and s.count("</style>") == 1, "style block must open and close exactly once"
+          assert s.find("</style>") < s.find("</head>"), "</style> must precede </head>"
+          body = s[s.find("<body"):]
+          for tag in ("div", "table", "td", "tr"):
+              assert body.count(f"<{tag}") == body.count(f"</{tag}>"), f"unbalanced <{tag}>"
+          print("email template structure OK")
+          EOF
+
+      - name: migration chain has exactly one head
+        run: |
+          HEADS=$(alembic heads | grep -c "(head)")
+          if [ "$HEADS" != "1" ]; then
+            echo "::error::Multiple alembic heads — merge or re-parent:"
+            alembic heads
+            exit 1
+          fi
+
+      - name: alembic upgrade head
+        run: alembic upgrade head
+
+      - name: alembic downgrade base
+        # Round-trip the migrations to make sure every downgrade() is valid too.
+        run: alembic downgrade base
+
+      - name: alembic upgrade head (re-run)
+        run: alembic upgrade head
+
+      - name: alembic check (no model drift)
+        # Fails if the SQLAlchemy models have diverged from the migration history.
+        # On 1.13+ `alembic check` exits non-zero on drift, so we just rely on its
+        # exit code rather than grepping (the success message contains the word
+        # "detected" too, which makes substring matching fragile).
+        run: alembic check

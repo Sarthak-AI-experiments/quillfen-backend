@@ -1,0 +1,28 @@
+{% extends "letter_base.html" %}
+{% block title %}Increment Letter — {{ subject.name }}{% endblock %}
+{% block body %}
+<h1>{% if p.new_designation %}Promotion and Compensation Revision{% else %}Compensation Revision{% endif %}</h1>
+<div class="to"><span class="k">To</span><br><b>{{ subject.name }}</b>{% if letter.employee_code %} · Employee ID {{ letter.employee_code }}{% endif %}<br>{{ p.current_designation }}{% if p.department %}, {{ p.department }}{% endif %}</div>
+<p>Dear {{ subject.first_name }},</p>
+<p>{% if p.reason == 'promotion' %}In recognition of your performance and growing responsibilities, we are pleased to promote you to <b>{{ p.new_designation or p.current_designation }}</b> and revise your compensation{% elif p.reason == 'retention' %}In recognition of your contribution and to reflect your value to the company, we are pleased to revise your compensation{% else %}Following the annual performance review, we are pleased to revise your compensation{% endif %} with effect from <b>{{ effective_date }}</b>{% if arrears %}. The difference for the period from that date until the current payroll will be paid as arrears with your next salary{% endif %}.</p>
+<table class="kv">
+  <tr><td class="k">Current annual CTC</td><td>{{ old_ctc }}</td></tr>
+  <tr><td class="k">Revised annual CTC</td><td><b>{{ total_ctc }}</b>{% if incentives %} (fixed {{ fixed_ctc }} + variable up to {{ variable_total_fmt }}){% endif %}</td></tr>
+  <tr><td class="k">Increase</td><td>{{ increase_fmt }} ({{ increase_pct }}%)</td></tr>
+  {% if p.new_designation and p.new_designation != p.current_designation %}<tr><td class="k">Designation</td><td>{{ p.current_designation }} → <b>{{ p.new_designation }}</b></td></tr>{% endif %}
+</table>
+{% for t in variable_paragraphs %}<p>{{ t }}</p>{% endfor %}
+<p>The revised component-wise structure is given in Annexure A. All other terms and conditions of your employment remain unchanged.</p>
+<p>Please treat this letter as confidential. Kindly sign and return a copy as your acknowledgement.</p>
+{% if p.letter_note %}<p>{{ p.letter_note }}</p>{% endif %}
+<p>We thank you for your contribution and look forward to your continued success with {{ entity.short_name }}.</p>
+{% endblock %}
+{% block annexure %}
+<div class="page"></div>
+<div class="lh">{% if logo_src %}<img src="{{ logo_src }}" alt="{{ entity.short_name }}">{% else %}<b>{{ entity.legal_name }}</b>{% endif %}<div class="ref">Ref: {{ letter.ref_no or 'DRAFT' }}<br>Annexure A</div></div>
+<h1>Annexure A — Revised Compensation Structure</h1>
+<table class="kv"><tr><td class="k">Name</td><td>{{ subject.name }}</td></tr><tr><td class="k">Designation</td><td>{{ p.new_designation or p.current_designation }}</td></tr><tr><td class="k">Effective from</td><td>{{ effective_date }}</td></tr></table>
+{% include "_annexure_table.html" %}
+<div class="ack"><p>I acknowledge receipt of this letter and the revised compensation structure.</p>
+  <div class="sigrow"><div><div class="line"></div>Signature</div><div><div class="line"></div>Date</div><div><div class="line named">{{ subject.name }}</div>Name</div></div></div>
+{% endblock %}

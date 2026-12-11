@@ -1,0 +1,67 @@
+{# Annexure A of the appointment letter: the company's standard Employment Agreement, wording as issued by HR.
+   Only the particulars are filled in; any HR has not entered print as rules to fill by hand. #}
+{% set blank = '____________________' %}
+<div class="agr">
+<h2>Agreement</h2>
+<p>This Employment Agreement (“Agreement”) sets out the terms governing the relationship between <b>{{ entity.legal_name }}</b> (“Company”) and <b>{{ subject.name }}</b> (“Employee”). The Agreement is effective from <b>{{ joining_date }}</b>.</p>
+
+<h2>By and between</h2>
+<h3>Employer</h3>
+<p>{{ entity.legal_name }}, a private limited company incorporated under the Companies Act, 2013, having its registered office at 49- A, Block - BB west Shalimar Bagh, Delhi 110088. Also at H-141 2nd floor, Block -H, Sector- 63, (UP) Noida 201301. (hereinafter referred to as the “Company”, which expression shall, unless repugnant to the context, include its successors and assigns).</p>
+<h3>Employee</h3>
+<p>{{ subject.name }}, son/daughter of {{ agreement.father_name or blank }}, date of birth {{ agreement.dob or blank }}, residing at {{ agreement.address or blank }}, Mobile: {{ agreement.phone or blank }}, (hereinafter referred to as the “Employee”).</p>
+
+<h2>1. Purpose of agreement</h2>
+<p>The Company wishes to engage the Employee, and the Employee agrees to serve the Company, subject to the terms and conditions of this Agreement and the policies set out in Annexure B.</p>
+
+<h2>2. Interpretation</h2>
+<p>For the purposes of this Agreement:</p>
+<ol class="sub">
+  <li><b>“Employment”</b> means the period during which the Employee is engaged with the Company in accordance with this Agreement.</li>
+  <li><b>“Onboarding Period”</b> refers to the initial period during which the Employee undergoes technical onboarding, process orientation, knowledge transfer, and familiarisation with the Company’s engineering practices, tools, delivery frameworks, and project environment, including upskilling in updated tools and technologies required for internal projects or client-side deployments. The duration of the Onboarding Period shall be {{ agreement.onboarding_months or '____' }} month{{ '' if agreement.onboarding_months == 1 else 's' }} from the date of joining.</li>
+  <li><b>“Lock-in Period”</b> means the minimum period of service the Employee commits to the Company, totaling {{ agreement.lock_in_months or '____' }} months including the Onboarding Period.</li>
+  <li><b>“Company Policies”</b> refers to the policies, rules, and procedures applicable to employees, as outlined in Annexure B.</li>
+</ol>
+
+<h2>3. Position and responsibilities</h2>
+<p>The Employee shall join the Company as <b>{{ p.designation }}</b> and shall perform duties assigned by the Company with diligence, professionalism, and integrity. The Company may modify the Employee’s responsibilities, reporting structure, or work location based on business requirements, provided such modifications align with the Employee’s skills and experience.</p>
+
+<h2>4. Probation period</h2>
+<p>The first six (6) months of employment shall constitute the Probationary Period. During probation, the Employer may terminate the Employee’s employment without notice and without assigning any reason. Until written confirmation is issued, the Employee shall continue to be deemed a Probationer.</p>
+
+<h2>5. Lock-in period, notice period &amp; onboarding</h2>
+<ol class="sub">
+  <li>The Employee agrees to serve the Company for a minimum period of {{ agreement.lock_in_months or '____' }} months from the date of joining, which includes the Onboarding Period.</li>
+  <li>If the Employee resigns or leaves employment before completing the Lock-in Period, the Employee shall:
+    <ol class="roman">
+      <li>Serve a notice period of three (3) months, or pay salary equivalent to the unserved portion of the notice period; and</li>
+      <li>Repay ₹150,000 to the Company as damages for onboarding costs.</li>
+    </ol></li>
+  <li>The amount of ₹150,000 represents the Company’s investment in the Employee’s onboarding and integration program.</li>
+  <li>The Employee shall return all Company assets in good condition before or at the time of separation. Compensation for unreturned or damaged assets shall be in addition to the amount mentioned above.</li>
+</ol>
+
+<h2>6. Company policies</h2>
+<p>The Employee shall comply with all Company policies and procedures, including future revisions communicated by the Company.</p>
+
+<h2>7. Remedies</h2>
+<p>A breach of this Agreement may cause loss or damage to the Company. The Company may claim damages for losses arising from the Employee’s breach, including damages related to onboarding and integration costs.</p>
+
+<h2>8. Amendments</h2>
+<p>Any amendment to this Agreement shall be valid only if made in writing and signed by both parties or their authorised representatives.</p>
+
+<h2>9. Severability</h2>
+<p>If any provision of this Agreement is held invalid or unenforceable, the remaining provisions shall remain in full force and effect.</p>
+
+<h2>10. Governing law &amp; jurisdiction</h2>
+<p>This Agreement shall be governed by the laws of India.<br>All disputes arising out of or in connection with this Agreement shall be subject to the exclusive jurisdiction of the courts in Delhi, India.</p>
+
+<div class="keep">
+<h2>11. Acceptance &amp; signatures</h2>
+<p>IN WITNESS WHEREOF, the parties have executed this Agreement as of the dates mentioned below.</p>
+<div class="parties">
+  <div><div class="line"></div>Signature:<br><span class="nm">Name: {{ subject.name }}</span><br><span class="nm">Date: {{ letter_date }}</span></div>
+  <div><div class="for">For <b>{{ entity.legal_name }}</b></div><div class="line short"></div><span class="nm">{{ entity.signatory_name }}</span><br><span class="nm">{{ entity.signatory_title }}</span><br><span class="nm">Date: {{ letter_date }}</span></div>
+</div>
+</div>
+</div>

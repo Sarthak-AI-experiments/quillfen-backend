@@ -1,0 +1,219 @@
+name: Deploy CRM API to Elastic Beanstalk
+# Auto-deploy: main -> prod (crm-api-prod-lb — load-balanced, rolling-with-additional-batch: zero-downtime)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      force_deploy:
+        description: "Deploy even if an AI screening interview is live (cuts their call)"
+        type: boolean
+        default: false
+
+env:
+  AWS_REGION: us-west-2
+  EB_APPLICATION_NAME: crm-api
+  EB_ENVIRONMENT_NAME: crm-api-prod-lb
+  S3_BUCKET: crm-deployments-us
+
+jobs:
+  deploy:
+    name: Build and Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Migration chain must have exactly one head
+        run: |
+          # Parallel work has forked the alembic chain three times; a fork
+          # reaches prod as `alembic upgrade head` exit 255 AFTER new code is
+          # staged — a Red window. Catch it here, before anything ships.
+          HEADS=$(python -m alembic heads | grep -c "(head)")
+          echo "alembic heads: $HEADS"
+          if [ "$HEADS" != "1" ]; then
+            echo "::error::Multiple alembic heads — merge or re-parent before deploying:"
+            python -m alembic heads
+            exit 1
+          fi
+
+      - name: Verify deploy assets
+        run: |
+          # Belt-and-suspenders: fail fast if the migration hook didn't make it into
+          # the build. EB silently ignores non-executable hooks, so if the hook is
+          # missing or chmod'd wrong we'd deploy without running migrations.
+          test -x .platform/hooks/predeploy/01_migrate.sh
+          test -d alembic/versions
+          ls alembic/versions/*.py | head
+
+      - name: Generate deployment package
+        run: |
+          # `.platform/` is intentionally INCLUDED — it carries the predeploy
+          # migration hook. Only exclude things we never want shipped.
+          zip -r deploy.zip . \
+            -x ".git/*" \
+            -x ".github/*" \
+            -x "*.DS_Store" \
+            -x "*.log" \
+            -x "__pycache__/*" \
+            -x "*/__pycache__/*" \
+            -x "*.pyc" \
+            -x ".env" \
+            -x ".env.*" \
+            -x "venv/*" \
+            -x "*.md" \
+            -x "docker-compose*" \
+            -x "Dockerfile"
+          # Confirm the hook actually landed in the zip.
+          unzip -l deploy.zip | grep -q ".platform/hooks/predeploy/01_migrate.sh" \
+            || (echo "ERROR: migration hook missing from deploy.zip" && exit 1)
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Upload to S3
+        run: |
+          VERSION_LABEL="ver-${{ github.sha }}-$(date +%Y%m%d%H%M%S)"
+          aws s3 cp deploy.zip s3://${{ env.S3_BUCKET }}/api/$VERSION_LABEL.zip
+          echo "VERSION_LABEL=$VERSION_LABEL" >> $GITHUB_ENV
+
+      - name: Create Elastic Beanstalk application version
+        run: |
+          aws elasticbeanstalk create-application-version \
+            --application-name ${{ env.EB_APPLICATION_NAME }} \
+            --version-label ${{ env.VERSION_LABEL }} \
+            --source-bundle S3Bucket=${{ env.S3_BUCKET }},S3Key=api/${{ env.VERSION_LABEL }}.zip \
+            --description "Deployed via GitHub Actions - ${{ github.sha }}" \
+            --process
+
+          echo "Waiting for version to be processed..."
+          for i in {1..30}; do
+            STATUS=$(aws elasticbeanstalk describe-application-versions \
+              --application-name ${{ env.EB_APPLICATION_NAME }} \
+              --version-labels ${{ env.VERSION_LABEL }} \
+              --query "ApplicationVersions[0].Status" --output text)
+            echo "Status: $STATUS"
+            if [ "$STATUS" = "PROCESSED" ]; then
+              echo "Version processed successfully"
+              break
+            fi
+            sleep 2
+          done
+
+      - name: Wait for environment to be Ready
+        # Two pushes minutes apart used to fail the second with "Environment
+        # … is in an invalid state for this operation. Must be Ready." Wait
+        # (up to 15 min) for the previous update to finish instead.
+        run: |
+          for i in $(seq 1 90); do
+            STATUS=$(aws elasticbeanstalk describe-environments \
+              --application-name ${{ env.EB_APPLICATION_NAME }} \
+              --environment-names ${{ env.EB_ENVIRONMENT_NAME }} \
+              --query "Environments[0].Status" --output text)
+            echo "EB status: ${STATUS}"
+            [ "${STATUS}" = "Ready" ] && exit 0
+            sleep 10
+          done
+          echo "Environment not Ready after 15 minutes"; exit 1
+
+      - name: Hold while an AI screening interview is live
+        # A deploy restarts uvicorn on the single instance and cuts every live
+        # interview socket. Ask the running API how many interviews are live
+        # (socket wrote within 10 min) and wait — up to 45 min — for zero.
+        # Parked sessions (candidate dropped) don't hold the deploy. A manual
+        # run with force_deploy=true skips the hold. If the guard endpoint is
+        # unreachable or not yet configured, warn and continue rather than
+        # blocking every deploy on the guard itself.
+        if: ${{ github.event.inputs.force_deploy != 'true' }}
+        env:
+          GUARD_URL: https://crm-backend.example.com/api/ops/live-screenings
+          GUARD_TOKEN: ${{ secrets.DEPLOY_GUARD_TOKEN }}
+        run: |
+          if [ -z "$GUARD_TOKEN" ]; then echo "::warning::DEPLOY_GUARD_TOKEN not set — skipping live-interview hold"; exit 0; fi
+          for i in $(seq 1 45); do
+            BODY=$(curl -sS -m 15 -H "X-Deploy-Guard: $GUARD_TOKEN" "$GUARD_URL" || true)
+            LIVE=$(echo "$BODY" | jq -r '.live // empty' 2>/dev/null || true)
+            if [ -z "$LIVE" ]; then
+              echo "::warning::guard endpoint gave no answer ($BODY) — continuing"; exit 0
+            fi
+            if [ "$LIVE" = "0" ]; then echo "No live interviews — clear to deploy ($BODY)"; exit 0; fi
+            echo "[$i/45] $LIVE interview(s) live — holding 60s ($BODY)"
+            sleep 60
+          done
+          echo "::error::An interview has been live for 45 min — re-run with force_deploy=true to override"
+          exit 1
+
+      - name: Deploy to Elastic Beanstalk
+        run: |
+          aws elasticbeanstalk update-environment \
+            --application-name ${{ env.EB_APPLICATION_NAME }} \
+            --environment-name ${{ env.EB_ENVIRONMENT_NAME }} \
+            --version-label ${{ env.VERSION_LABEL }}
+          # Version only — never option settings here. A setting alongside the
+          # version makes EB run a rolling *configuration* update first, which
+          # launches an instance without the app and hangs the deploy.
+          # DEPLOY_GUARD_TOKEN, ServiceRole and IamInstanceProfile are set on
+          # the environment itself.
+
+          echo "Waiting for deployment..."
+          # Poll manually instead of `aws elasticbeanstalk wait` because the
+          # CLI waiter has a fixed ~5 min timeout that's too short for first
+          # deploys that download Chromium + install yum packages.
+          DEADLINE=$(( $(date +%s) + 1800 ))  # 30 min
+          while :; do
+            read STATUS HEALTH < <(aws elasticbeanstalk describe-environments \
+              --environment-names ${{ env.EB_ENVIRONMENT_NAME }} \
+              --query 'Environments[0].[Status,Health]' --output text)
+            echo "  status=$STATUS health=$HEALTH"
+            if [ "$STATUS" = "Ready" ]; then
+              if [ "$HEALTH" = "Red" ]; then
+                # Health flaps Red for ~1 min while the instance restarts.
+                # Give it up to 2 min to settle before declaring failure.
+                SETTLED=""
+                # Rolling deploy: the retiring instance drains for 2 min and
+                # EB reports Red until it is gone — settle for up to 4 min.
+                for i in $(seq 1 16); do
+                  sleep 15
+                  read _ HEALTH < <(aws elasticbeanstalk describe-environments \
+                    --environment-names ${{ env.EB_ENVIRONMENT_NAME }} \
+                    --query 'Environments[0].[Status,Health]' --output text)
+                  echo "  settling... health=$HEALTH"
+                  if [ "$HEALTH" != "Red" ]; then SETTLED=1; break; fi
+                done
+                if [ -z "$SETTLED" ]; then
+                  echo "Deployment finished but environment stayed Red for 4 min"
+                  exit 1
+                fi
+              fi
+              echo "Deployment completed! (health=$HEALTH)"
+              break
+            fi
+            if [ $(date +%s) -gt $DEADLINE ]; then
+              echo "Timed out after 30 min waiting for deploy"
+              exit 1
+            fi
+            sleep 15
+          done
+
+      - name: Get environment URL
+        run: |
+          URL=$(aws elasticbeanstalk describe-environments \
+            --application-name ${{ env.EB_APPLICATION_NAME }} \
+            --environment-names ${{ env.EB_ENVIRONMENT_NAME }} \
+            --query "Environments[0].CNAME" --output text)
+          echo "Deployed to: http://$URL"

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ name or "Resume" }}</title>
+<style>
+  /* ─ Page setup ───────────────────────────────────────────────── */
+  @page {
+    size: A4;
+    /* Top margin is large enough for the running brand band (~26mm) */
+    margin: 30mm 12mm 14mm 12mm;
+    @top-center {
+      content: element(brandHeader);
+      width: 100%;
+    }
+    @bottom-left {
+      content: "www.nicesoftwaresolutions.com";
+      font-family: "Calibri", "Segoe UI", "Helvetica", "Arial", sans-serif;
+      font-size: 9pt;
+      color: #6b7280;
+    }
+  }
+  /* The brand band is registered as a running element so WeasyPrint repeats
+     it on every page automatically. In screen/HTML preview, no @page rules
+     apply, so it falls back to displaying inline like a normal header. */
+  @media print {
+    .brand-running {
+      position: running(brandHeader);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Calibri", "Segoe UI", "Helvetica", "Arial", sans-serif;
+    font-size: 10pt;
+    line-height: 1.4;
+    color: #1f2937;
+  }
+
+  /* Added/changed content highlight (preview only — never rendered in PDF/DOCX) */
+  mark {
+    background: #fef3c7;
+    color: inherit;
+    padding: 0 1px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.25);
+  }
+  @media print { mark { background: transparent; box-shadow: none; } }
+
+  /* ─ Brand band ───────────────────────────────────────────────── */
+  .brand {
+    display: table;
+    width: 100%;
+    background: #1f2954;
+    color: #ffffff;
+    padding: 7mm 8mm;
+    margin-bottom: 5mm;
+  }
+  .brand .who { display: table-cell; vertical-align: middle; width: 70%; }
+  .brand .who h1 {
+    margin: 0;
+    font-size: 24pt;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .brand .who .role {
+    margin-top: 1.5mm;
+    font-size: 11pt;
+    color: #cdd5e8;
+    font-weight: 400;
+  }
+  .brand .logo-wrap {
+    display: table-cell; vertical-align: middle; width: 30%; text-align: right;
+  }
+  .brand .logo { height: 14mm; object-fit: contain; }
+
+  /* ─ Two-column layout ───────────────────────────────────────── */
+  .layout {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .layout .left {
+    display: table-cell;
+    vertical-align: top;
+    width: 32%;
+    padding: 4mm 4mm 4mm 4mm;
+    background: #eaeef7;
+  }
+  .layout .right {
+    display: table-cell;
+    vertical-align: top;
+    width: 68%;
+    padding: 0 0 0 6mm;
+  }
+
+  /* Sidebar — orange labels (with blue override for the tech-expertise block) */
+  .sb-block { margin-bottom: 4mm; }
+  .sb-label {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #d97706;
+    margin-bottom: 1mm;
+    line-height: 1.2;
+  }
+  .sb-label.sb-label-blue { color: #1f2954; }
+  .sb-value, .sb-list li {
+    font-size: 9.5pt;
+    color: #1f2937;
+    line-height: 1.45;
+  }
+  .sb-sub {
+    font-size: 9pt;
+    color: #4b5563;
+  }
+  .sb-list {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+  }
+  .sb-list li.bullet {
+    position: relative;
+    padding-left: 4.5mm;
+    margin-bottom: 0.6mm;
+  }
+  .sb-list li.bullet:before {
+    content: "■";
+    position: absolute;
+    left: 0;
+    top: 0.2mm;
+    color: #1f2937;
+    font-size: 6.5pt;
+    line-height: 1.45;
+  }
+  .sb-bold { font-weight: 700; color: #1f2937; }
+
+  /* Right column section headings */
+  h2.section {
+    margin: 0 0 2mm;
+    font-size: 18pt;
+    font-weight: 700;
+    color: #1f2954;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  h2.section.compact {
+    font-size: 14pt;
+  }
+  .section-body { margin-bottom: 5mm; }
+
+  p.profile {
+    margin: 0;
+    font-size: 10pt;
+    text-align: justify;
+    line-height: 1.5;
+    color: #1f2937;
+  }
+
+  /* Square-bullet list (right column body) */
+  ul.sq {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  ul.sq li {
+    position: relative;
+    padding-left: 5mm;
+    font-size: 9.5pt;
+    line-height: 1.5;
+    margin-bottom: 1mm;
+    color: #1f2937;
+  }
+  ul.sq li:before {
+    content: "■";
+    position: absolute;
+    left: 0;
+    top: 0.4mm;
+    color: #1f2937;
+    font-size: 6.5pt;
+    line-height: 1.5;
+  }
+
+  /* ─ Technical Skills table ───────────────────────────────────── */
+  .skills-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5mm;
+    border: 1px solid #cbd0d9;
+  }
+  .skills-table td {
+    border: 1px solid #cbd0d9;
+    padding: 1.2mm 3mm;
+    font-size: 9pt;
+    line-height: 1.3;
+    vertical-align: top;
+  }
+  .skills-table td.label {
+    width: 35%;
+    font-weight: 700;
+    color: #1f2954;
+    background: #eaeef7;
+  }
+  .skills-table td.value { color: #1f2937; }
+
+  /* ─ Skills wrapper sits below the two-column overview ───────── */
+  .skills-wrap {
+    margin: 0 0 3mm;
+    padding: 0 4mm 0 4mm;
+  }
+  .skills-wrap h2.section {
+    font-size: 14pt;
+    margin-bottom: 1mm;
+  }
+
+  /* ─ Footer (visible in HTML preview; PDF uses @page @bottom-left) ─ */
+  .doc-footer {
+    margin: 6mm 4mm 0 4mm;
+    padding-top: 3mm;
+    font-size: 9pt;
+    color: #6b7280;
+  }
+  @media print {
+    .doc-footer { display: none; }   /* PDF uses @page @bottom-left */
+  }
+
+  /* ─ Project blocks (page 2+) ─────────────────────────────────── */
+  .project { margin: 0 0 5mm; page-break-inside: avoid; break-inside: avoid; }
+  .project-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5mm;
+    border: 1px solid #cbd0d9;
+  }
+  .project-table td {
+    border: 1px solid #cbd0d9;
+    padding: 2mm 3mm;
+    font-size: 9.5pt;
+    vertical-align: top;
+  }
+  .project-table td.lbl {
+    width: 28%;
+    background: #eaeef7;
+    color: #1f2954;
+    font-weight: 700;
+  }
+  .project-table td .v-strong { font-weight: 700; color: #1f2937; }
+  .project-table td .v-dates {
+    font-style: italic;
+    color: #4b5563;
+    font-size: 9pt;
+  }
+  .resp-label {
+    margin: 1.2mm 0 1mm;
+    font-weight: 700;
+    color: #1f2937;
+    font-size: 10pt;
+  }
+</style>
+</head>
+<body>
+
+<header class="brand brand-running">
+  <div class="who">
+    <h1>{{ name or "Candidate Name" }}</h1>
+    {% if title %}<div class="role">{{ title }}</div>{% endif %}
+  </div>
+  <div class="logo-wrap">
+    {% if logo_data_uri %}<img class="logo" src="{{ logo_data_uri }}" alt="NSS">{% endif %}
+  </div>
+</header>
+
+<section class="layout">
+  <!-- LEFT SIDEBAR — fully dynamic -->
+  <div class="left">
+    {% if years_experience %}
+    <div class="sb-block">
+      <div class="sb-label">Total Experience</div>
+      <div class="sb-value">{{ years_experience }}</div>
+    </div>
+    {% endif %}
+
+    {% if education %}
+    <div class="sb-block">
+      <div class="sb-label">Education</div>
+      <div class="sb-value">
+        {% for ed in education %}
+          {% if ed.level %}<div class="sb-sub">{{ ed.level }}</div>{% endif %}
+          <div class="sb-bold">{{ ed.degree }}</div>
+          {% if ed.institution %}<div>{{ ed.institution }}</div>{% endif %}
+          {% if ed.year %}<div>({{ ed.year }})</div>{% endif %}
+          {% if not loop.last %}<div style="height:1.5mm"></div>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if key_achievements %}
+    <div class="sb-block">
+      <div class="sb-label">Key Achievements</div>
+      <div class="sb-value">
+        {% for r in key_achievements[:5] %}
+          {% if ":" in r %}
+            <div><span class="sb-bold">{{ r.split(":")[0] }}:</span> {{ r.split(":", 1)[1].strip() }}</div>
+          {% else %}
+            <div>{{ r }}</div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if title or skills %}
+    <div class="sb-block">
+      <div class="sb-label sb-label-blue">Technical and functional expertise</div>
+      <ul class="sb-list">
+        {% if title %}<li class="bullet"><span class="sb-bold">{{ title }}</span></li>{% endif %}
+        {% for s in (skills or [])[:10] %}<li class="bullet">{{ s | safe }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div class="right">
+    {% if summary %}
+      <h2 class="section">Profile</h2>
+      <div class="section-body">
+        <p class="profile">{{ summary }}</p>
+      </div>
+    {% endif %}
+
+    {% if experience %}
+      <h2 class="section">Professional expertise</h2>
+      <div class="section-body">
+        <ul class="sq">
+          {% for j in experience %}
+            {% for b in (j.bullets or [])[:4] %}<li>{{ b | safe }}</li>{% endfor %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% if skills_grouped or skills %}
+    <h2 class="section">Technical Skills</h2>
+    <table class="skills-table">
+      {% if skills_grouped %}
+        {% for row in skills_grouped %}
+        <tr>
+          <td class="label">{{ row.label }}</td>
+          <td class="value">{{ row.value | safe }}</td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td class="label">Skills</td>
+          <td class="value">{{ (skills or []) | join(", ") }}</td>
+        </tr>
+      {% endif %}
+    </table>
+    {% endif %}
+
+  </div>
+</section>
+
+{% if experience %}
+<div style="margin-top: 4mm;">
+{% for j in experience %}
+<div class="project">
+  <table class="project-table">
+    <tr>
+      <td class="lbl">Project Details</td>
+      <td>
+        <span class="v-strong">Project Name:</span>
+        <span class="v-strong">{{ j.company or "" }}</span>
+        {% if j.start or j.end %}
+          <span class="v-dates">  &lt;{{ j.start or "" }}{% if j.end %} – {{ j.end }}{% else %} – Present{% endif %}&gt;</span>
+        {% endif %}
+      </td>
+    </tr>
+    <tr>
+      <td class="lbl">Employer Name: <span style="font-weight:400">{{ j.location or "NSS" }}</span></td>
+      <td><span class="v-strong">Role:</span> {{ j.title or "" }}</td>
+    </tr>
+  </table>
+  <div class="resp-label">Responsibilities</div>
+  {% if j.bullets %}
+  <ul class="sq">
+    {% for b in j.bullets %}<li>{{ b | safe }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% endfor %}
+</div>
+{% endif %}
+
+{% if certifications or projects %}
+<h2 class="section compact">{% if certifications and projects %}Certifications &amp; Projects{% elif certifications %}Certifications{% else %}Projects{% endif %}</h2>
+{% if certifications %}
+<ul class="sq">
+  {% for c in certifications %}<li>{{ c }}</li>{% endfor %}
+</ul>
+{% endif %}
+{% if projects %}
+{% for p in projects %}
+<div style="margin-bottom:2mm;">
+  <div class="sb-bold">{{ p.name }}</div>
+  <div style="font-size:9pt; color:#4b5563;">{{ p.description }}</div>
+  {% if p.tech %}<div style="font-size:8.5pt; color:#1f2954; margin-top:0.6mm;">{{ p.tech | join(" · ") }}</div>{% endif %}
+</div>
+{% endfor %}
+{% endif %}
+{% endif %}
+
+<div class="doc-footer">www.nicesoftwaresolutions.com</div>
+
+</body>
+</html>

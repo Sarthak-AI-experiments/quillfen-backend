@@ -1,0 +1,914 @@
+{
+ "nda": {
+  "paras": [
+   {
+    "text": "MUTUAL NON-DISCLOSURE AGREEMENT",
+    "numbered": false,
+    "level": null,
+    "bold": true
+   },
+   {
+    "text": "This Non-Disclosure Agreement (\u201cAgreement\u201d) is entered into as of Aug 26th, 2026, between ______________ and its assigns/affiliates (\u201cVendor\u201d) and Acme Software Private Limited, including its assigns/affiliates (\u201cClient\u201d). The Client and Vendor are individually referred to as a \u201cParty\u201d and collectively as the \u201cParties\u201d.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Purpose: Parties wish to enter into discussions, evaluations and due diligence enquiries in connection with the Vendor's provision of recruitment and placement services to the Client, whereby the Vendor sources, screens and presents candidates (\"Resources\") for full-time employment (\"FTE\") with the Client, as contemplated under the Master Services Agreement between the Parties, and any Statement(s) of Work issued thereunder.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Confidential Information: As used herein, \u201cConfidential Information\u201d shall mean any information disclosed by one Party (\u201cDisclosing Party\u201d) to the other Party (\u201cReceiving Party\u201d), in any form whether tangible or intangible,  including without limitation documents, business plans, source code, software, technical/ financial/ marketing/ customer/ business information, specifications, analysis, designs, drawings, data, computer programs, any information relating to personnel or affiliates of a Party, and any information relating to candidates or Resources shared in connection with the recruitment and placement services (including resumes, candidate profiles, compensation and Annual CTC details, background-verification records, and other personal data), and includes information disclosed  by third parties at the direction of a Disclosing Party and marked as confidential. If any information is disclosed orally, it shall within seven (7) days of disclosure be identified as confidential and shall be summarized and designated in writing by the Disclosing Party and delivered within thirty (30) days of disclosure to the Receiving Party to qualify it as Confidential Information.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "Exceptions: Confidential Information shall however, exclude any information which (i) is/ was publicly known or comes into public domain without any breach of this Agreement; (ii) is received by the Receiving Party from a third party, without breach by the Receiving Party or such third party of this Agreement or any other confidentiality or non-use obligation towards Disclosing Party; (iii)\u00a0was already in the possession of Receiving Party, without confidentiality restrictions, at the time of disclosure by the Disclosing Party; (iv) is permitted for disclosure by the Disclosing Party in writing; (v) is independently developed by the Receiving Party without use of Confidential Information; and/or (vi) is required to be disclosed pursuant to applicable law including an order or requirement of a court, administrative agency or governmental body, provided that the Receiving Party shall promptly notify the Disclosing Party of the facts thereof to enable the Disclosing Party to seek a protective order or otherwise prevent or restrict disclosure of such information, and upon written request of the Disclosing Party, shall reasonably cooperate with the Disclosing Party to obtain such protective order or other appropriate remedy.  In the event that no such protective order or other remedy is obtained, or the Disclosing Party waives compliance (in whole or in part) with the terms and conditions of this Agreement, the Receiving Party shall disclose only that portion of the Confidential Information that is required to be disclosed and shall use all reasonable efforts to ensure that all Confidential Information that is disclosed shall be accorded confidential treatment.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "Non-use and Non-disclosure: Unless otherwise agreed to in writing by the Disclosing Party, the Receiving Party agrees (i) not to use any Confidential Information for any purpose except to evaluate and engage in discussions concerning a potential business opportunity (hereinafter defined as \u201cBusiness Purpose\u201d); (ii) not to disclose any Confidential Information to third parties or any of Receiving Party\u2019s personnel (except to those of its or its affiliates\u2019 personnel, directors, advisors who need to know such information concerning the Business Purpose); and (iii) not to reverse engineer, disassemble or decompile any prototypes, software or other tangible objects which embody the Disclosing Party's Confidential Information, and which are provided to the Receiving Party hereunder.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "Maintenance of Confidentiality Information: The Receiving Party agrees that it shall take all reasonable measures to protect the secrecy of and avoid unauthorized disclosure and use of the Confidential Information and shall take at least those measures that Receiving Party takes to protect its own Confidential Information and shall ensure that its or its affiliates\u2019 employees, directors, contractors, advisors, who need to have access to Confidential Information sign or have signed a non-use and non-disclosure agreement in content substantially similar to the provisions hereof, prior to any disclosure of Confidential Information to such personnel and Receiving Party as the principal party shall continue to be responsible and liable for breach of confidentiality of any of the Confidential Information by any such personnel, employees, directors, contractors, advisors. The Receiving Party shall not make copies of Confidential Information unless the same is reasonably necessary. The Receiving Party shall immediately notify the Disclosing Party in writing of any breach of its obligations under this Agreement by it or by any of its Representatives. The Receiving Party shall in good faith provide all support and assistance to the Disclosing Party as may be required, in taking necessary remedial action to minimize the effects of such breach.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "No Obligation: Nothing herein shall obligate either Party to proceed with the Business Purpose nor to disclose any Confidential Information, and each Party reserves the right subject to Clause 8 and Clause 12 herein, in its sole discretion, to terminate the discussions contemplated by this Agreement concerning the Business Purpose. This Agreement shall not create any partnership or other binding business relationship between the Parties.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "No Warranty: ALL CONFIDENTIAL INFORMATION IS PROVIDED \u201cAS IS\u201d. NEITHER PARTY MAKES ANY WARRANTIES, EXPRESS, IMPLIED OR OTHERWISE, REGARDING ITS ACCURACY, COMPLETENESS OR PERFORMANCE.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "Return/ Destruction: All Confidential Information and all copies thereof which are in the possession of the Receiving Party shall be promptly returned to the Disclosing Party within ten (10) days of termination or expiry of this Agreement or destroyed in the manner so specified at that time by the Disclosing Party. The Receiving Party may retain only such copies as are reasonably required to comply with applicable law and document retention requirements imposed by law; provided that the Receiving Party need not delete Confidential Information from its automatic back-up systems, but such Confidential Information on such systems will remain subject to the terms of this Agreement notwithstanding the expiration or termination of this Agreement.\u00a0 Such confidential Information must be maintained in confidence and in compliance with all provisions of this Agreement for an indefinite period, notwithstanding any termination of this Agreement or expiration of any time period referenced in Clause 12 below.\u00a0 Any destruction will be by shredding or secure erasure using current, commercially reasonable methods. The Receiving Party will provide a destruction certificate within 15 (fifteen) days to the Disclosing Party on termination or expiry.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "No License: Nothing in this Agreement is intended to grant any rights to either Party under any intellectual property rights, mask work rights of Company, nor shall this Agreement grant Receiving Party any rights in or to Confidential Information, except as expressly set forth herein.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "Non-Solicitation: The Vendor agrees that, during the term of this Agreement and for a period of five  (5) years after its termination or expiry, it shall not, directly or indirectly, solicit, hire, or engage any employees, contractors, or consultants of the Client, nor solicit or attempt to solicit any clients or business partners of the Client for competing purposes.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "Waiver: No failure or delay by a party hereto in exercising any right, power or privilege hereunder shall operate as a waiver hereof, nor shall any single or partial exercise thereof preclude any other further exercise thereof or the exercise of any right, power, or privilege hereunder.  The waiver of any breach or default hereunder shall not constitute the waiver of any subsequent breach or default.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "Non-Exclusive Disclosure of Confidential Information: The disclosure of confidential Information by the Disclosing Party to the Receiving Party is non-exclusive, and the Disclosing Party may disclose the Confidential Information to others at any time.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "Term: The term of this Agreement shall be one (1) year from the Effective Date, unless terminated by either Party with thirty (30) days\u2019 prior written notice thereof. The obligations stated in this Agreement shall survive for three (3) years post termination or expiry of the Agreement, whichever is earlier.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "Remedies: The Receiving Party agrees that any violation of this Agreement will cause irreparable injury to the Disclosing Party, entitling the Disclosing Party to obtain injunctive relief in addition to all legal remedies.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "Successors and Assigns: This Agreement, and any and all rights and obligations hereunder, may not be assigned or otherwise transferred by the Vendor (whether by contract, acquisition, reorganization, bankruptcy, merger, operation of law or otherwise), in whole or in part, without the prior written consent of the Client, which consent may be granted or withheld at the Client\u2019s sole discretion. Subject to the foregoing, this Agreement shall be binding upon and inure to the benefit of the Parties hereto and their respective successors and permitted assigns.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "Notices: All notices, requests, consents, claims, demands, waivers and other communications hereunder shall be in writing and shall be deemed to have been given: (a) when delivered by hand (with written confirmation of receipt); (b) when received by the addressee if sent by a nationally recognized overnight courier (receipt requested); (c) on the date sent by e-mail (with confirmation of transmission) if sent during normal business hours of the recipient, and on the next business day if sent after normal business hours of the recipient; or (d) on the third day after the date mailed, by certified or registered mail, return receipt requested, postage prepaid. Such communications must be sent to the respective Parties at the addresses set forth below:",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "To the Client: Acme Software Private Limited",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "Address:  Corporate office address, City, State - 000000",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Email: partnerships@example.com",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Attention: Authorised Signatory",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "To the Vendor:",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "Address:",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Email:",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Attention:",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Miscellaneous: This Agreement shall be governed by the laws of India without reference to conflict of laws principles and shall be subject to the  jurisdiction of courts Uttar Pradesh. This document contains the entire agreement between the Parties with respect to the subject matter hereof and supersedes all prior commitments/ understanding in this regard. This Agreement may not be amended, nor any obligation be waived, except by a written agreement signed by both Parties hereto. This Agreement may be executed in several counterparts (physical or electronic form), each of which shall be deemed an original, but all of which together shall constitute one and the same instrument.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   }
+  ],
+  "tables": [
+   [
+    [
+     "Acme Software Private Limited",
+     "Acme Software Private Limited",
+     "Vendor  Name",
+     "Vendor  Name"
+    ],
+    [
+     "By:",
+     "Date:",
+     "By:",
+     "Date:"
+    ],
+    [
+     "Name and Title: Authorised Signatory -Operations               Manager",
+     "Name and Title: Authorised Signatory -Operations               Manager",
+     "Name and Title:",
+     "Name and Title:"
+    ],
+    [
+     "Address:  Corporate office address, City, State - 000000",
+     "Address:  Corporate office address, City, State - 000000",
+     "Address:",
+     "Address:"
+    ]
+   ]
+  ]
+ },
+ "msa": {
+  "paras": [
+   {
+    "text": "MASTER SERVICES AGREEMENT",
+    "numbered": false,
+    "level": null,
+    "bold": true
+   },
+   {
+    "text": "This Master Service Agreement (the \u2018Agreement\u2019) is made on Aug  26th,  2026 between",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "having its registered office at                                                      (herein referred to as \u201cVendor\u201d, the expression of which shall mean and include their all legal entities and authorized representative),",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "and",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Acme Software Private Limited with registration no. U00000XX0000PTC000002 having its registered office at Corporate office address, City, State - 000000, (herein referred to as \u201cClient\u201d), both are collectively, herein referred as \u201cParties\u201d.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "WHEREAS, the Vendor holds itself out as an expert in IT recruitment and staffing, and in reliance on that expertise, the Company wishes to engage the Vendor to source, screen and place suitably qualified candidates (\"Resource(s)\") with the Company as full-time employees (\"FTE\") of the Company, upon the terms and conditions specified herein, and described in the applicable Statement of Work (exhibited as Exhibit A) and other exhibits attached hereto, for the benefit of the Company and its direct and indirect affiliates.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "WHEREAS, the Vendor is willing to accept and perform the required recruitment and placement services in accordance with the terms and conditions set out herein.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "NOW THEREFORE, in consideration of the mutual covenants, agreements, warranties and representations made and contained herein, the receipt and sufficiency of which are hereby acknowledged, and intending to be legally bound hereby, the Parties hereby agree that services will be performed in accordance with the terms and conditions hereunder, exhibits, and all the documentation referred to herein and attached hereto:",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Definitions",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "The following definitions apply to this Agreement:",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "\u201cAgreement\u201d means this Master Services Agreement, including these terms and conditions, all Exhibits, and Statements of Work and any other documents that are incorporated herein by reference, as may be amended by the Parties in accordance with the requirements herein.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "\u201cCharges\u201d means the amounts due and payable to the Vendor by the Company under this Agreement.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "\u201cClaim\u201d is any civil, criminal, administrative, arbitral or investigative action or proceeding.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "\u201cConfidential Information\u201d means any and all information and know-how that Company and/or its agents may from time to time disclose to the Vendor in connection with this Agreement or which otherwise becomes known to the Vendor during the time of this Agreement, whether orally, in writing, digitally, in the form of machine readable code or embodied in hardware or any other physical medium which relates to the business, including but not limited to the business plans, data, know-how, designs, illustrations, financial information, specifications, technical and marketing information, financial records, etc. and computer software together with all information derived from any such information and any other information clearly designated by Company as being confidential to it or which ought reasonably be considered to be confidential.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "\u201cDamages\u201d means any direct or indirect monetary sum, including the demand, payment, obligation, assessment, or loss thereof, in conjunction with liability, fines, costs including court costs, deficiencies, expenses including any legal or other expense reasonably incurred in connection with investigating, defending, or responding to the same, such as attorney\u2019s fees or penalties, provided for under the law or this Agreement.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "\u201cForce Majeure Event\u201d is any failure or delay by Company or Vendor in performing its obligations under the Agreement provided that such failure or delay: (i) is not due to its own act, failure to act, negligence or willful misconduct, (ii) could not have been overcome by the exercise of due diligence by the non-performing Party, (iii) could not have been prevented by reasonable precautions of the non-performing Party, (iv) could not have been avoided by the non-performing Party through the use of alternate sources, work-around plans or other means including but not limited to such non-performing Party\u2019s compliance with its business continuity and disaster recovery plans, and (v) is caused by fire, flood, earthquake, elements of nature or acts of God, public utility or electrical failure, acts of war, terrorism, riots, civil disorders, rebellions or revolutions, strikes, lockouts, or labor difficulties, imposition of martial law or any similar cause meeting all of the foregoing requirements that is beyond the reasonable control of the non performing Party.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "\u201cClient\u201d or \u201cCompany\u201d means Acme Software Private Limited, including its affiliates, and refers to the entity receiving services under this Agreement or otherwise engaged through Company\u2019s systems or facilities for the provision of Services or prospective provision of such.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "\u201cIntellectual Property Rights\u201d pertain to and include all patents, patent applications, trademarks, inventions, know-how, designs, mask works, processes, methodologies, service marks, copyrights and copyrightable works, trade secrets including Confidential Information, data, designs, manuals, training materials and documentations, formulas, knowledge of manufacturing processes, methods, prices, financial and accounting data, products and product specifications and all other intellectual property rights as these terms are understood under law, including any modifications, adaptations, adjustments, enhancements, updates, improvements, alterations and error corrections thereto and other derivative works thereof.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "\u201cLaw\u201d means with respect to any Party, in each case to the extent applicable to such Party, its property, any of the Services or, in connection with this Agreement, any federal, state, county or local law, ordinance, statute, rule, regulation, regulatory guidance, code, guideline, policy, notice, treaty, judgment, order, decree, injunction, permit, issuance or other determination or finding of any Governmental Authority, or self-regulatory organization.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "\u201cServices\u201d are the recruitment and placement services provided by Vendor to Company, including sourcing, screening and presenting Resources for full-time employment with the Company, as more fully set forth in the applicable Statement of Work/Project Agreement.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "\u201cTaxes\u201d are any value-added, country or local sales, use or similar taxes assessed by any taxing authority, and any telecommunications excise taxes.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "\u201cTerm\u201d of this Agreement will commence on the Effective Date and will remain in force through the Expiration Date, unless otherwise terminated in accordance with provisions of this Agreement.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "Agreement and SOW:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "This agreement contains the general contractual terms and conditions applicable to the services to be provided by the Vendor to Company or its customers.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "Statement of Work/Project Agreement (\u201cSOW\u201d)",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "The Parties shall, from time to time during the term of this Agreement, enter into individual SOWs to govern the specific services to be performed by Vendor under this Agreement and the terms hereof.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "The Company will determine the contents of each SOW in accordance with the terms set forth in this Agreement. Each SOW shall be executed by an Authorized Representative of each Company and Vendor. Each SOW shall be deemed to be a part of this Agreement and governed by the provisions hereof and the additional provisions set forth in such SOW.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Services:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "The Vendor agrees to source, screen and present suitably qualified Resources for full-time employment with the Company, specified in this Agreement and the SOW. During the term, the Company may identify open positions for which the Vendor is to source and present Resources, along with any terms and conditions that are additional to the terms and conditions of this Agreement and SOW, including the role, seniority, and Annual CTC band for the position. These terms and conditions will govern all requisitions issued under this Agreement. Upon the Company's selection of a Resource and such Resource's acceptance of the Company's offer of employment, the Resource shall become a full-time, direct employee of the Company as of the agreed date of joining (\"DOJ\"), and shall thereafter be governed solely by the Company's employment terms, HR policies and code of conduct, and not by any instruction or control of the Vendor.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "Once a Resource joins the Company as an FTE, the Resource's working hours, extended hours, weekend or holiday work, and all other terms of employment shall be governed exclusively by the Company's HR policies applicable to its full-time employees, and not by this Agreement.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "Vendor will perform the recruitment and placement services using reasonable skill and care and consistent with good industry recruitment practice, presenting only candidates who meet the qualifications, experience and role requirements agreed with the Company in the SOW. The Vendor shall conduct its sourcing and screening activities professionally and in compliance with all applicable laws, including equal-opportunity and data-protection requirements applicable to candidate information.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "The estimated timeline for sourcing and presenting suitable Resources for a given position will be detailed in the SOW, and the Vendor agrees to meet any agreed timelines. If no timescales are agreed, the Vendor will perform the same within a reasonable time period and will devote sufficient effort to sourcing and screening candidates, together with such additional time, if any, as may be necessary for successful placement.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "The Vendor represents that he has complied with all state and local laws regarding business permits and licenses that may be required to carry out the work to be performed under this agreement.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "Vendor would intimate Acme Software immediately if a shortlisted or selected candidate withdraws from the hiring process or declines/rescinds acceptance of an offer, at any stage prior to the DOJ.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "If a placed Resource resigns or is terminated for performance or conduct reasons within ninety (90) days of the DOJ (\"Guarantee Period\"), the Vendor will source and present a suitable replacement Resource at no additional placement fee. The Guarantee Period and replacement terms for each position shall be as specified in the applicable SOW. This replacement guarantee is the Company's sole and exclusive remedy for a Resource's exit within the Guarantee Period, and no placement fee already paid shall be refunded except as expressly agreed in the SOW.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "Acme Software shall retain the right to ask Vendor for any document of deployed resources anytime including but not limited to BGV (background verification), education & professional experience records & certificates. The Vendor would submit the same within 15 working days of such request.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "Once a Resource has joined the Company as an FTE, the Resource's notice period, resignation, and termination shall be governed solely by the Company's employment terms and applicable law, and the Vendor shall have no obligation or liability in respect of the Resource's continued employment beyond the Guarantee Period and replacement obligation set out in Clause 3.7.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "Charges and Payment:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "Company shall pay the Vendor a one-time placement fee for each Resource who successfully joins the Company as an FTE, calculated as a percentage of, or a fixed amount referenced to, such Resource's Annual CTC (Cost to Company), as specified in the applicable SOW. No fee shall be payable in respect of a candidate who is sourced or interviewed but does not join the Company.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "Vendor shall issue an invoice to the Company upon the Resource's DOJ, and the Company shall pay the Vendor all undisputed amount specified in the SOW within 90 days of receipt of the invoice. Invoice must be sent to the Company at the email address specified under the SOW. Payments will be subject to tax withholding at source.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "The Vendor acknowledges that the Company shall neither pay nor withhold federal, state or local income tax or payroll tax of any kind on behalf of the Vendor or the employee of the Vendor.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "Vendor understands that he is solely responsible to pay all the taxes/charges/securities/contributions/penalties/interest, according to law.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "Status:",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "The Vendor's relationship with the Company, in respect of the Vendor's own personnel and business, will be that of an Independent Contractor, and nothing in this Agreement should be construed to create a partnership, joint venture or employer-employee relationship between the Vendor and the Company; the Vendor is not the agent of the Company; and the Vendor is not authorized to make any representations, contracts or commitments on behalf of the Company. The Vendor and its own personnel will not be entitled to any of the benefits that the Company makes available to its employees, such as group insurance, profit sharing or retirement benefits (and waive the right to receive any such benefits).Each Resource placed by the Vendor and who joins the Company shall, with effect from the DOJ, be a full-time, direct employee of the Company, and not an employee, agent, or contractor of the Vendor. Such Resource shall be entitled to all compensation, benefits, leave and other terms applicable to the Company's full-time employees under the Company's HR policies, and shall be subject to the Company's direction, supervision and control in the same manner as any other employee of the Company. The Vendor shall have no employer-employee relationship with, and no rights of direction or control over, any Resource from and after the DOJ.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Confidential Information & Data Protection:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "Both the parties agree that during the term of this Agreement and thereafter, except as expressly authorized in writing by the other party, it will not use or permit the use of confidential information in any manner or for any purpose not expressly set forth in this Agreement; will not disclose, lecture upon, publish, or permit others to disclose, lecture upon, or publish any such confidential information to any third party without first obtaining the disclosing party\u2019s express written consent on a case-by-case basis; and will not remove any tangible embodiment of any confidential information without the other party\u2019s prior written consent.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "In accordance with the Data Protection Act, the Vendor will maintain administrative, physical and technical safeguards for the protection of the security, confidentiality and integrity of any personal data.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "Term and Termination:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "Terms- The term of this Agreement will commence on the effective date hereof and will continue until terminated in accordance with the terms and conditions of this Agreement or by mutual consent between the parties.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "Termination- Either party has the right to terminate this Agreement immediately in the event that the other party has materially breached this Agreement and fails to cure such breach within thirty days of receipt of notice by the non-breaching party, setting forth in reasonable detail the nature of breach. The Company has the right to terminate this Agreement or any SOW, if any consent, license or authorization held by the Vendor is revoked or modified such that the Vendor is no longer able to comply with its obligations under this Agreement or if the Vendor become insolvent or declares itself the bankrupt or stops carrying on all or a significant part of its business, or indicates in any ways that it intends to do so. Parties also have the right to terminate this Agreement by mutual consent, on the day, they have agreed to terminate in writing.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "All the SOW issued hereunder will terminate or expire, as applicable, upon the termination of this Agreement.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "Upon the termination of this Agreement or upon either party\u2019s request at any other time, the receiving party will deliver to the disclosing party all the property together with all copies thereof, including any confidential information.",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "Indemnification:",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "The Vendor hereby indemnifies and shall keep indemnified the Company from and against all claims, actions, suits, costs, expenses, loss or damage (including but not limited to legal costs) which may be brought against, or incurred or suffered by, the Company in connection with the disclosed information arising directly or indirectly from the unauthorized disclosure or use of the disclosed information by the Vendor or from any other breach of the terms of this Agreement.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Assignment:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "The Vendor shall not be allowed to assign or transfer this Agreement in completely or in part, without the prior written consent of the Company, as the case may be. Any attempt to assign this Agreement without intimation to the Company, shall be invalid.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Representation & Warranties:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "Warranties-",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "The Vendor represents and warrants to the Company that it is the legal and beneficial owner of all right, title and interest in and to its products, having good title thereto, or that it is a licensee of the products with the authority to utilize the products as contemplated by this Agreement; and",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "The products and their use and operation, to customer\u2019s knowledge, do not infringe or misappropriate any patent, copyright, trade secret or other intellectual property rights of any third party.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Representations-",
+    "numbered": true,
+    "level": 1,
+    "bold": false
+   },
+   {
+    "text": "The Vendor agrees at all times to act in good faith towards the Company. The Vendor confirms that it has obtained and will during the term of this Agreement obtain and comply with all applicable licenses and consents required to perform the services. In the event that the services do not conform to the agreed SOW, or if the end user customer raises a concern with the services, the Company will notify the Vendor in writing and the Vendor shall have the time period as agreed to re-perform the services, in that case, the Company have the right to withhold any payment due to the Vendor until the services are signed off.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "The Vendor represents that during the term of this Agreement he will never, directly or indirectly (or through a third party), become the customer of the Company.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Inventions, works, trademarks:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "The terms \u201cWork\u201d, \u201cTrademark\u201d and \u201cinvention\u201d include anything created by the Vendor, whether alone or with others, and whether they be Vendor\u2019s employees or agents of the Company, while performing under the terms of this Agreement and for six months following its termination.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Non-Compete:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "The Vendor shall not, directly or indirectly, disclose to any person, firm or corporation the names or addresses of any of the customers or clients of the Company or any other information pertaining to them. Vendor furthermore, shall not call on, solicit, take away, or attempt to call on, solicit, or take away any customer or clients of the Company with whom the Vendor became acquainted during the term of this Agreement, as parts of direct or indirect result of engagement with the Company, and this will remain in force during the period of this Agreement and for a period of three years after the termination of this Agreement.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Non-Solicitation Agreement:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "13.1 The Vendor & Client shall not offer or seek to offer any type of employment or contract work, directly or indirectly, to any existing employee of any of the Company to this Agreement during the course of these discussions, negotiations or consequent business relationship and/or subsistence of this Agreement, and thereafter for a period of three years after the termination of this Agreement.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "13.2 The Vendor shall not, directly or indirectly, solicit, engage, or attempt to establish a business relationship with any of the Clients of the Company during the subsistence of this Agreement and for a period of three years after its termination.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "13.3. Each Resource placed under this Agreement shall, from the DOJ, be considered a direct employee of Acme Software (Company), and all matters relating to the Resource's payroll, compensation, or organizational concerns shall be addressed directly between the Resource and Acme Software, without any involvement of, or reference to, the Vendor.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Notices:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "Any notice required or permitted by this Agreement shall be in writing and shall be delivered as follows, with notice deemed given as indicated: (i) by personal delivery when received personally; or (ii) by overnight courier upon written verification of receipt; or (iii) by telecopy or facsimile transmission upon acknowledgment of receipt of electronic transmission; or (iv) by registered mail or speed post, return receipt requested, upon verification of receipt.  Notice shall be sent to the addresses set forth above or such other address as either party may specify in SOW.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Force Majeure:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "Neither party will be liable, except as specified in this clause, for any failure to perform, delay in performing or imperfect performance of any obligation under this Agreement, except for failure to pay the charges, to the extent that such failure, delay or imperfect performance is caused by a Force Majeure Events. If Force Majeure does occur, the Party whose ability to perform is affected shall be excused from performance, to the extent of the restriction or interference. The Party being affected shall give prompt notice within a period of five (5) days from the date of Force Majeure occurrence, providing a description to the other party of such Force Majeure, the cause of the Force Majeure and, the nature and extent of performance impacted thereby. Provided such Party shall use reasonable efforts to avoid or remove such cause of non-performance and shall continue performance of its obligations herein whenever such causes are removed.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Governing Law:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "This Agreement shall be governed by, and construed and enforced in accordance with the laws of the State of  Uttar Pradesh, India shall have jurisdiction over this Agreement.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Dispute Resolution:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "The parties to this Agreement shall seek to resolve any dispute arising between them, in relation to this Agreement by mutual consultation, to be commenced by delivery of a written notice by one party to the other describing the dispute which has arisen.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Any disputes or differences between the parties in relation to this Agreement that cannot be settled amicably, shall be referred for binding and final determination by arbitration in Uttar Pradesh, India under the Arbitration and Conciliation Act, 1996, provided that to the extent any such rule conflicts with the provisions of this section, this section shall control.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "The Arbitration shall be conducted by a Sole Arbitrator appointed with the joint consent of both parties and shall be a person with experience of the interpretation of contracts and a working knowledge of the subject matter of this Agreement. No Arbitrator, shall be a present or former employee or agent of, or consultant or counsel to, any party or affiliate thereof. The Seat and Venue of the Arbitration shall be Uttar Pradesh, India.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "The costs of the arbitration, including the arbitrator\u2019s fees and expenses, will be shared equally by the parties. Both the parties shall keep confidential all the matters relating to arbitration proceedings including any award made by the arbitrator and any court proceedings relating to this agreement.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Severability:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "If any provision of this Agreement is held by a court of law to be illegal, invalid or unenforceable, the legality, validity, and enforceability of the remaining provisions of this Agreement shall not be affected or impaired thereby.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Third Party Rights:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "Except as expressly provided elsewhere in this Agreement, a person who is not a party to this Agreement shall not have any rights under the Indian Contract Act, 1872 to enforce any term of this Agreement. This does not affect any right or remedy of a third party which exists, or is available, apart from that Act.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Anti-Bribery and Corruption:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "Both the parties shall comply with all the applicable laws, regulations, codes and sanctions relating to anti-bribery and anti-corruption including but not limited to the Prevention of Corruption Act, 1988, The Foreign Contribution (Regulation) Act, 2010 and Indian Penal Code, 1860.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "The Parties and any of their employees, officers and affiliates thereof, will not and shall procure that any employees or officers thereof, will not request, agree to receive, accept, or solicit (either directly or through a third party) the payment of any financial or other advantage to improperly perform any function or activity required under this Agreement.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Variation or Changes:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "No variation of this Agreement or of any of the documents referred to in it shall be effective unless it is in writing and signed by the parties (or their authorized representatives).",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Entire Agreement:",
+    "numbered": true,
+    "level": 0,
+    "bold": true
+   },
+   {
+    "text": "This Agreement together with SOW (together with any variations and/or amendments) constitutes the entire understanding between the parties concerning the subject matter hereof and supersedes all prior or contemporaneous discussions, agreements and representations, whether oral or written and whether or not made by Company and Vendor. Neither party places any reliance on any representation, warranty or other statement relating to the subject matter of this Agreement save as expressly set out in this agreement.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "IN WITNESS WHEREOF, the parties have executed this Agreement as of the date first written above.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   }
+  ],
+  "tables": [
+   [
+    [
+     "Acme Software Private Limited",
+     "Acme Software Private Limited",
+     "Vendor  Name",
+     "Vendor  Name"
+    ],
+    [
+     "By:",
+     "Date:",
+     "By:",
+     "Date:"
+    ],
+    [
+     "Name and Title: Authorised Signatory -Operations               Manager",
+     "Name and Title: Authorised Signatory -Operations               Manager",
+     "Name and Title:",
+     "Name and Title:"
+    ],
+    [
+     "Address:  Corporate office address, City, State - 000000",
+     "Address:  Corporate office address, City, State - 000000",
+     "Address:",
+     "Address:"
+    ]
+   ]
+  ]
+ },
+ "sow": {
+  "paras": [
+   {
+    "text": "STATEMENT OF WORK",
+    "numbered": false,
+    "level": null,
+    "bold": true
+   },
+   {
+    "text": "THIS STATEMENT OF WORK (\u201cSOW\u201d) is governed by the general terms and conditions specified in the Agreement dated 24th Aug 2026 (the \u201cAgreement\u201d) between _________ and ACME SOFTWARE PRIVATE LIMITED, Corporate office address, City, State - 000000",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "______________ would be referred to in the SOW as Vendor and Acme Software Private Limited would be referred to as Client. The purpose of this document is to provide the Service Provider all the necessary details about the project scope and the development approach to be adopted for this project.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "1. OVERVIEW",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "The effective date of this Statement of Work (SOW) shall be 13th Aug 2026.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "This SOW is governed by the terms and conditions of the Agreement executed between the Parties.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "In the event of any conflict, inconsistency, or discrepancy between the provisions of this SOW and the Agreement, the provisions of this SOW shall prevail to the extent of such conflict.",
+    "numbered": true,
+    "level": 0,
+    "bold": false
+   },
+   {
+    "text": "2. SOW DETAILS:",
+    "numbered": false,
+    "level": null,
+    "bold": true
+   },
+   {
+    "text": "Work Location: Indore",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Billing Terms:The Supplier shall submit an invoice to the Client at the end of each month. The Client will process the invoice and release payment within 45 days from the date of invoice submission by the Supplier.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "Notice Period: If the Supplier has to make a change request or replace the resource(s) provided under this SOW,",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "the Supplier shall provide a written notice of Thirty (30) days to the Client.",
+    "numbered": false,
+    "level": null,
+    "bold": false
+   },
+   {
+    "text": "IN WITNESS WHEREOF, THE PARTIES HAVE ENTERED INTO THIS SOW",
+    "numbered": false,
+    "level": null,
+    "bold": true
+   },
+   {
+    "text": "For Client                                               For vendor",
+    "numbered": false,
+    "level": null,
+    "bold": true
+   }
+  ],
+  "tables": [
+   [
+    [
+     "Title",
+     "Description"
+    ],
+    [
+     "Contractor Name",
+     "Vendor Name"
+    ],
+    [
+     "Contractor Description",
+     "IT Development/Services work to be provided by Vendor Name in the role of AI Engineer , performing all assigned duties and responsibilities in their full professional capacity for the duration specified in this SOW."
+    ],
+    [
+     "Onboarding date:\nBilling Start Date:\nBilling End Date:",
+     "13th Aug 2026\n 20th Aug 2026\n12th Feb 2027"
+    ],
+    [
+     "Consideration",
+     "The contractor will be awarded 1,55,000/Month for her full-time effort for the project."
+    ]
+   ],
+   [
+    [
+     "Authorized Signatory",
+     "Authorized Signatory"
+    ],
+    [
+     "Acme Software Pvt. Ltd. \nName: Authorised Signatory \nTitle: Head - Partnerships\nDate:",
+     "Name: \nTitle: \nDate:"
+    ]
+   ]
+  ]
+ }
+}

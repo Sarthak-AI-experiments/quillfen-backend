@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}Letter{% endblock %}</title>
+<style>
+  @page { size: A4; margin: 14mm 18mm 22mm 18mm; @bottom-center { content: element(footer); } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Helvetica", "Arial", sans-serif; font-size: 10pt; line-height: 1.42; color: #111; }
+  .lh { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid {{ entity.brand_color or '#1649FF' }}; padding-bottom: 3mm; margin-bottom: 6mm; }
+  .lh img { height: 11mm; }
+  .lh .ref { font-size: 9pt; color: #555; text-align: right; line-height: 1.4; }
+  h1 { font-size: 14pt; margin: 0 0 4mm; letter-spacing: -.01em; }
+  h2 { font-size: 9pt; text-transform: uppercase; letter-spacing: .06em; color: #444; margin: 4mm 0 1.2mm; }
+  p { margin: 0 0 2.6mm; }
+  .to { margin: 0 0 4mm; line-height: 1.35; }
+  .to .k { color: #555; font-size: 9pt; }
+  table.kv { border-collapse: collapse; width: 70%; margin: 1mm 0 3mm; }
+  table.kv td { padding: 0.7mm 0; vertical-align: top; }
+  table.kv td.k { width: 40%; color: #555; white-space: nowrap; padding-right: 4mm; }
+  table.ann { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; }
+  table.ann th, table.ann td { border: 1px solid #cfcfcf; padding: 1.3mm 2.6mm; font-size: 9.3pt; }
+  table.ann th { background: #f3f4f6; text-align: left; font-weight: 600; }
+  table.ann td.n, table.ann th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.ann tr.total td { font-weight: 700; background: #fafafa; }
+  table.ann tr.muted td { color: #555; }
+  .small { font-size: 9pt; color: #555; }
+  .cond { border-left: 2px solid #d97706; padding-left: 3mm; }
+  .sign { margin-top: 8mm; }
+  .sign .for { margin-bottom: 12mm; }
+  .ack { margin-top: 8mm; border-top: 1px solid #ddd; padding-top: 3mm; }
+  .ack .sigrow { display: flex; gap: 10mm; margin-top: 14mm; font-size: 8.5pt; color: #555; page-break-inside: avoid; }
+  .sign { page-break-inside: avoid; }
+  .ack .sigrow > div { flex: 1; }
+  .ack .line { height: 5mm; border-bottom: 1px solid #333; margin-bottom: 1.5mm; }
+  .ack .line.named { color: #111; font-size: 10pt; }
+  .page { page-break-before: always; }
+  .keep { page-break-inside: avoid; }
+  .agr h2 { color: #111; page-break-after: avoid; }
+  .agr h3 { font-size: 10pt; margin: 2mm 0 1mm; }
+  .agr ol.sub { list-style-type: lower-alpha; margin: 0 0 2.6mm; padding-left: 6mm; }
+  .agr ol.sub > li { margin-bottom: 1.4mm; }
+  .agr ol.roman { list-style-type: lower-roman; margin: 1mm 0 0; padding-left: 6mm; }
+  .agr ul.pts { margin: 0 0 2.6mm; padding-left: 6mm; }
+  .agr ul.pts > li { margin-bottom: 1.2mm; }
+  .agr .parties { display: flex; gap: 14mm; margin-top: 4mm; font-size: 9pt; color: #555; }
+  .agr .parties > div { flex: 1; }
+  .agr .parties .for { color: #111; font-size: 10pt; }
+  .agr .parties .line { height: 14mm; border-bottom: 1px solid #333; margin-bottom: 1.5mm; }
+  .agr .parties .line.short { height: 9mm; }
+  .agr .parties .nm { color: #111; font-size: 10pt; }
+  footer { position: running(footer); font-size: 8pt; color: #666; text-align: center; line-height: 1.4; border-top: 1px solid #e5e7eb; padding-top: 2mm; }
+</style>
+</head>
+<body>
+<footer>
+  <b>{{ entity.legal_name | upper }}</b>{% if entity.cin %} · CIN {{ entity.cin }}{% endif %}<br>
+  {% if entity.registered_address %}Registered Office: {{ entity.registered_address }}{% endif %}
+  {% if entity.office_address %}<br>{{ entity.office_label or 'Office' }}: {{ entity.office_address }}{% endif %}<br>
+  {% if entity.hr_email %}Email: {{ entity.hr_email }}{% endif %}{% if entity.website %} · Web: {{ entity.website }}{% endif %}
+</footer>
+<div class="lh">
+  {% if logo_src %}<img src="{{ logo_src }}" alt="{{ entity.short_name }}">{% else %}<b>{{ entity.legal_name }}</b>{% endif %}
+  <div class="ref">Ref: {{ letter.ref_no or 'DRAFT' }}<br>Date: {{ letter_date }}</div>
+</div>
+{% block body %}{% endblock %}
+{% block signoff %}
+<div class="sign">
+  <div class="for">For <b>{{ entity.legal_name }}</b></div>
+  <div><span class="small">Authorised Signatory</span><br>{{ entity.signatory_name }}<br><span class="small">{{ entity.signatory_title }}</span></div>
+</div>
+{% endblock %}
+{% block annexure %}{% endblock %}
+</body>
+</html>

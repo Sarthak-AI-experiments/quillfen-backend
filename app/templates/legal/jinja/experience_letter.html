@@ -1,0 +1,16 @@
+{% extends "letter_base.html" %}
+{% block title %}Experience Letter — {{ subject.name }}{% endblock %}
+{% block body %}
+<h1>Experience Certificate</h1>
+<p><b>To whom it may concern</b></p>
+<p>This is to certify that <b>{{ subject.name }}</b>{% if letter.employee_code %} (Employee ID {{ letter.employee_code }}){% endif %} was employed with <b>{{ entity.legal_name }}</b> from <b>{{ joining_date }}</b> to <b>{{ last_working_day }}</b>, a period of {{ tenure }}.</p>
+{% if p.designations and p.designations|length > 1 %}
+<p>During this period {{ subject.first_name }} held the following positions:</p>
+<table class="kv">{% for d in p.designations %}<tr><td class="k">{{ d.from_fmt }}{% if d.to_fmt %} – {{ d.to_fmt }}{% endif %}</td><td>{{ d.title }}</td></tr>{% endfor %}</table>
+{% else %}
+<p>{{ subject.first_name }} held the position of <b>{{ p.designation }}</b>{% if p.department %} in the {{ p.department }} team{% endif %} at the time of leaving.</p>
+{% endif %}
+{% if p.role_summary %}<p>{{ p.role_summary }}</p>{% endif %}
+{% if p.conduct == 'satisfactory' %}<p>During the tenure with us, {{ subject.first_name }}'s conduct and performance were found to be satisfactory.</p>{% endif %}
+<p>We wish {{ subject.first_name }} success in all future endeavours.</p>
+{% endblock %}

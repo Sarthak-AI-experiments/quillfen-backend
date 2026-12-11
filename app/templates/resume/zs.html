@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ name or "Resume" }}</title>
+<style>
+  /* ─ Page setup ───────────────────────────────────────────────── */
+  @page {
+    size: A4;
+    margin: 18mm 18mm 16mm 18mm;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    /* Source format uses a serif (Times-style) body face. */
+    font-family: "Times New Roman", "Liberation Serif", "Cambria", serif;
+    font-size: 11pt;
+    line-height: 1.4;
+    color: #111111;
+  }
+
+  /* ─ Page break helper ───────────────────────────────────────── */
+  .page-break { page-break-before: always; break-before: page; }
+
+  /* ─ Page 1: Assessment form title + banner ──────────────────── */
+  h1.form-title {
+    margin: 0 0 3mm;
+    font-size: 14pt;
+    font-weight: 700;
+    text-align: center;
+    color: #111111;
+  }
+  .banner {
+    margin: 0 0 5mm;
+    text-align: center;
+  }
+  .banner img {
+    width: 100%;
+    max-height: 38mm;
+    object-fit: cover;
+    display: block;
+  }
+  /* Fallback when the banner image isn't present yet. */
+  .banner.placeholder {
+    height: 32mm;
+    background:
+      linear-gradient(135deg, #f3a64c 0 4mm, transparent 4mm 8mm) repeat,
+      #f5f5f5;
+    border: 1px solid #d8d8d8;
+  }
+
+  .form-note {
+    color: #c0392b;
+    font-weight: 700;
+    font-size: 10pt;
+    margin: 0 0 3mm;
+  }
+
+  /* ─ Assessment table ────────────────────────────────────────── */
+  table.assessment {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  table.assessment td {
+    border: 1px solid #8a8a8a;
+    padding: 2mm 3mm;
+    font-size: 11pt;
+    vertical-align: top;
+  }
+  table.assessment td.k {
+    width: 45%;
+    font-weight: 700;
+    background: #e2efda;            /* light green — matches the source */
+  }
+
+  /* ─ Resume header (page 2+) ─────────────────────────────────── */
+  header.doc-header {
+    margin-bottom: 4mm;
+  }
+  header.doc-header h1 {
+    margin: 0;
+    font-size: 26pt;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  header.doc-header .role {
+    font-size: 16pt;
+    font-weight: 700;
+    margin-top: 1mm;
+  }
+  header.doc-header .loc {
+    font-size: 12pt;
+    font-weight: 700;
+    margin-top: 2mm;
+  }
+
+  /* ─ Section heading band (light gray, centred, serif) ────────── */
+  h2.section {
+    margin: 4mm 0 2mm;
+    font-size: 13pt;
+    font-weight: 700;
+    color: #111111;
+    background: #d9d9d9;            /* light gray — matches source */
+    padding: 1.6mm 3mm;
+    text-align: center;
+    page-break-after: avoid;
+    border: 1px solid #b9bec7;
+  }
+
+  /* ─ Skill Set table ─────────────────────────────────────────── */
+  table.skills {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1mm;
+  }
+  table.skills td {
+    border: 1px solid #b9bec7;
+    padding: 2mm 3mm;
+    font-size: 11pt;
+    vertical-align: top;
+  }
+  table.skills td.cat {
+    width: 30%;
+    font-weight: 700;
+  }
+
+  /* ─ Work experience blocks ──────────────────────────────────── */
+  .company-line {
+    font-size: 12pt;
+    font-weight: 700;
+    margin: 2mm 0 2mm;
+  }
+  .project {
+    margin-top: 3mm;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .project .pname {
+    font-size: 14pt;
+    font-weight: 700;
+    margin: 1mm 0 1mm;
+  }
+  .project .lbl {
+    font-weight: 700;
+  }
+  .project .meta-line {
+    font-size: 11pt;
+    margin-bottom: 1mm;
+  }
+  .project .desc {
+    font-size: 11pt;
+    line-height: 1.45;
+    margin: 0 0 1.5mm;
+  }
+  .project .rr-label {
+    font-weight: 700;
+    margin: 1.2mm 0 1mm;
+    font-size: 12pt;
+  }
+
+  /* ─ Bullets — square markers, matches source ──────────────────── */
+  ul.dot {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+  }
+  ul.dot li {
+    position: relative;
+    padding-left: 5mm;
+    font-size: 11pt;
+    line-height: 1.45;
+    margin-bottom: 1mm;
+  }
+  ul.dot li:before {
+    content: "▪";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #111111;
+    font-size: 9pt;
+  }
+
+  /* Highlight added content (preview only) */
+  mark {
+    background: #fef3c7;
+    color: inherit;
+    padding: 0 1px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.25);
+  }
+  @media print { mark { background: transparent; box-shadow: none; } }
+
+  /* ─ Education ───────────────────────────────────────────────── */
+  .edu .deg { font-weight: 700; font-size: 11pt; }
+  .edu .ins { font-size: 11pt; }
+</style>
+</head>
+<body>
+
+{# ─── Page 1: Candidate Assessment Form ─────────────────────── #}
+<h1 class="form-title">Candidate Assessment Form</h1>
+
+{% if banner_data_uri %}
+<div class="banner"><img src="{{ banner_data_uri }}" alt=""></div>
+{% else %}
+<div class="banner placeholder" aria-hidden="true"></div>
+{% endif %}
+
+{% set form = assessment_form or {} %}
+<table class="assessment">
+  <tbody>
+    <tr><td class="k">Name of the Candidate (as per Aadhar Card)</td><td>{{ form.full_name or name or "" }}</td></tr>
+    <tr><td class="k">Skillset</td><td>{{ form.skillset or "" }}</td></tr>
+    <tr><td class="k">Total Years of Experience</td><td>{{ form.total_years or "" }}</td></tr>
+    <tr><td class="k">Relevant Years of Experience</td><td>{{ form.relevant_years or "" }}</td></tr>
+    <tr><td class="k">Email ID</td><td>{{ form.email or email or "" }}</td></tr>
+    <tr><td class="k">Mobile No</td><td>{{ form.mobile or phone or "" }}</td></tr>
+    <tr><td class="k">Current Company</td><td>{{ form.current_company or "" }}</td></tr>
+    <tr><td class="k">Notice Period</td><td>{{ form.notice_period or "" }}</td></tr>
+    <tr><td class="k">Date of Availability to Join</td><td>{{ form.availability_date or "" }}</td></tr>
+    <tr><td class="k">Highest Education Qualification</td><td>{{ form.highest_education or "" }}</td></tr>
+    <tr><td class="k">Current Location</td><td>{{ form.current_location or location or "" }}</td></tr>
+    <tr><td class="k">Ready to relocate (Yes/No)</td><td>{{ form.ready_to_relocate or "" }}</td></tr>
+    <tr><td class="k">Ready to work in Shift (Yes/No)</td><td>{{ form.ready_to_shift or "" }}</td></tr>
+    <tr><td class="k">Has the candidate ever worked with ZS (Yes/No)</td><td>{{ form.worked_with_zs or "" }}</td></tr>
+    <tr><td class="k">If Yes &ndash; provide ZS Emp ID</td><td>{{ form.zs_emp_id or "" }}</td></tr>
+    <tr><td class="k">Primary Skill:</td><td>{{ form.primary_skill or "" }}</td></tr>
+    <tr><td class="k">Secondary Skill 1</td><td>{{ form.secondary_skill_1 or "" }}</td></tr>
+    <tr><td class="k">Secondary Skill 2</td><td>{{ form.secondary_skill_2 or "" }}</td></tr>
+    <tr><td class="k">Additional Details</td><td>{{ form.additional_details or "" }}</td></tr>
+  </tbody>
+</table>
+
+<div style="margin-top:4mm;">
+  <span class="form-note">*Resume content to be attached below and should not contain logo/watermark of your firm.</span>
+</div>
+
+{# ─── Page 2+: Resume body ─────────────────────────────────── #}
+<div class="page-break"></div>
+
+<header class="doc-header">
+  <h1>{{ name or "Candidate Name" }}</h1>
+  {% if title %}<div class="role">{{ title }}</div>{% endif %}
+  {% if location %}<div class="loc">{{ location }}</div>{% endif %}
+</header>
+
+{# Professional Summary #}
+{% if summary %}
+<h2 class="section">Professional Summary</h2>
+<ul class="dot">
+  <li>{{ summary | safe }}</li>
+</ul>
+{% endif %}
+
+{# Skill Set table — fixed category rows matching the source format #}
+{% if skills_grouped or skills %}
+<h2 class="section">Skill Set</h2>
+{% set sk = {} %}
+{% if skills_grouped %}
+  {% for row in skills_grouped %}
+    {% set _ = sk.update({ (row.label or '') | lower : row.value }) %}
+  {% endfor %}
+{% endif %}
+<table class="skills">
+  <tbody>
+    <tr>
+      <td class="cat">Technologies</td>
+      <td>{{ sk.get('technologies') or (skills | join(', ')) if skills else '' }}</td>
+    </tr>
+    <tr>
+      <td class="cat">Technical Skills</td>
+      <td>{{ sk.get('technical skills') or 'NA' }}</td>
+    </tr>
+    <tr>
+      <td class="cat">OS</td>
+      <td>{{ sk.get('os') or sk.get('operating systems') or '' }}</td>
+    </tr>
+    <tr>
+      <td class="cat">Tools</td>
+      <td>{{ sk.get('tools') or '' }}</td>
+    </tr>
+    <tr>
+      <td class="cat">Frameworks</td>
+      <td>{{ sk.get('frameworks') or 'NA' }}</td>
+    </tr>
+    <tr>
+      <td class="cat">Databases</td>
+      <td>{{ sk.get('databases') or '' }}</td>
+    </tr>
+  </tbody>
+</table>
+{% endif %}
+
+{# Work Experience — grouped by employer #}
+{% if experience %}
+<h2 class="section">Work Experience</h2>
+{% set ns = namespace(prev_company='') %}
+{% for j in experience %}
+  {% set employer = j.location or j.employer or '' %}
+  {% set period_l = j.start or '' %}
+  {% set period_r = j.end or 'Present' %}
+  {% if employer and employer != ns.prev_company %}
+    {% set ns.prev_company = employer %}
+    <div class="company-line">
+      {{ employer | upper }}{% if period_l or period_r %} ({{ period_l }}{% if period_l %} – {% endif %}{{ period_r }}){% endif %}
+    </div>
+  {% endif %}
+
+  <div class="project">
+    <div class="meta-line"><span class="lbl">Project:</span></div>
+    <div class="pname">{{ j.company or "" }}</div>
+
+    {% if j.summary or j.description %}
+    <div class="meta-line"><span class="lbl">Description:</span></div>
+    <div class="desc">{{ (j.summary or j.description) | safe }}</div>
+    {% endif %}
+
+    {% if j.bullets %}
+    <div class="rr-label">Responsibilities:</div>
+    <ul class="dot">
+      {% for b in j.bullets %}<li>{{ b | safe }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if j.tech %}
+    <div class="meta-line" style="margin-top:1.5mm;">
+      <span class="lbl">Tech Stack:</span>
+      {{ (j.tech | join(", ")) | safe }}
+    </div>
+    {% endif %}
+  </div>
+{% endfor %}
+{% endif %}
+
+{# Education #}
+{% if education %}
+<h2 class="section">Education</h2>
+<div class="edu">
+  {% for ed in education %}
+    <div class="deg">{{ ed.degree }}</div>
+    {% if ed.institution %}<div class="ins">{{ ed.institution }}</div>{% endif %}
+    {% if ed.year %}<div class="ins">({{ ed.year }})</div>{% endif %}
+    {% if not loop.last %}<div style="height:2mm"></div>{% endif %}
+  {% endfor %}
+</div>
+{% endif %}
+
+{# Certifications (optional) #}
+{% if certifications %}
+<h2 class="section">Certifications</h2>
+<ul class="dot">
+  {% for c in certifications %}<li>{{ c | safe }}</li>{% endfor %}
+</ul>
+{% endif %}
+
+</body>
+</html>

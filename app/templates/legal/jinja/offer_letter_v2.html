@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Offer of Employment — {{ candidate.name }}</title>
+<style>
+  @page { size: A4; margin: 13mm 17mm 20mm 17mm;
+    @bottom-center { content: element(footer); } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Helvetica", "Arial", sans-serif; font-size: 9.5pt; line-height: 1.32; color: #111; }
+  .lh { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid {{ entity.brand_color or '#1649FF' }}; padding-bottom: 2.5mm; margin-bottom: 4mm; }
+  .lh img { height: 11mm; }
+  .lh .ref { font-size: 9pt; color: #555; text-align: right; line-height: 1.4; }
+  h1 { font-size: 13.5pt; margin: 0 0 2mm; letter-spacing: -.01em; }
+  h2 { font-size: 9pt; text-transform: uppercase; letter-spacing: .06em; color: #444; margin: 3mm 0 1mm; }
+  p { margin: 0 0 1.9mm; }
+  .cond { border-left: 2px solid #d97706; padding-left: 3mm; margin-bottom: 1.6mm; }
+  ul.vars { margin: 0 0 1.9mm 0; padding: 0 0 0 3mm; border-left: 2px solid #d97706; list-style: none; } ul.vars li { margin: 0 0 1mm; }
+  .keep { page-break-inside: avoid; }
+  table.kv { border-collapse: collapse; width: 60%; margin: 0.5mm 0 2mm; }
+  table.kv td { padding: 0.6mm 0; vertical-align: top; font-size: 9.8pt; }
+  table.kv td.k { width: 42%; color: #555; }
+  table.ann { border-collapse: collapse; width: 100%; margin: 1.5mm 0 2.2mm; }
+  table.ann th, table.ann td { border: 1px solid #cfcfcf; padding: 1mm 2.4mm; font-size: 9.1pt; }
+  table.ann th { background: #f3f4f6; text-align: left; font-weight: 600; }
+  table.ann td.n, table.ann th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.ann tr.total td { font-weight: 700; background: #fafafa; }
+  table.ann tr.muted td { color: #555; }
+  .small { font-size: 8.7pt; color: #555; }
+  .sign { margin-top: 6mm; }
+  .sign .for { margin-bottom: 11mm; }
+  .accept { margin-top: 4mm; border-top: 1px solid #ddd; padding-top: 2.5mm; }
+  .accept .sigrow { display: flex; gap: 10mm; margin-top: 10mm; font-size: 8.5pt; color: #555; page-break-inside: avoid; }
+  .accept .sigrow > div { flex: 1; }
+  .accept .line { height: 5mm; border-bottom: 1px solid #333; margin-bottom: 1.5mm; }
+  .accept .line.named { color: #111; font-size: 9.8pt; }
+  .page { page-break-before: always; }
+  footer { position: running(footer); font-size: 8pt; color: #666; text-align: center; line-height: 1.4; border-top: 1px solid #e5e7eb; padding-top: 2mm; }
+  ol.docs { margin: 1mm 0 0 5mm; padding: 0; columns: 2; column-gap: 8mm; font-size: 9pt; } ol.docs li { margin-bottom: 0.4mm; break-inside: avoid; }
+</style>
+</head>
+<body>
+<footer>
+  <b>{{ entity.legal_name | upper }}</b>{% if entity.cin %} · CIN {{ entity.cin }}{% endif %}<br>
+  {% if entity.registered_address %}Registered Office: {{ entity.registered_address }}{% endif %}
+  {% if entity.office_address %}<br>{{ entity.office_label or 'Office' }}: {{ entity.office_address }}{% endif %}<br>
+  {% if entity.hr_email %}Email: {{ entity.hr_email }}{% endif %}{% if entity.website %} · Web: {{ entity.website }}{% endif %}
+</footer>
+
+{# ── page 1: the letter ─────────────────────────────────────────────── #}
+<div class="lh">
+  {% if logo_src %}<img src="{{ logo_src }}" alt="{{ entity.short_name }}">{% else %}<b>{{ entity.legal_name }}</b>{% endif %}
+  <div class="ref">Ref: {{ offer.ref_no or 'DRAFT' }}<br>Date: {{ letter_date }}</div>
+</div>
+
+<h1>Offer of Employment</h1>
+<p class="small" style="margin-bottom:3mm"><b style="color:#111">{{ candidate.name }}</b>{% if candidate.email %} · {{ candidate.email }}{% endif %}</p>
+<p>Dear {{ candidate.first_name }},</p>
+<p>Following our discussions, we are pleased to offer you the position of <b>{{ offer.designation }}</b>{% if offer.department %} in our {{ offer.department }} team{% endif %} at <b>{{ entity.legal_name }}</b>{% if offer.employment_type != 'fixed_term' %}, on a full-time basis{% endif %}.
+  {% if work_location and work_location.kind == 'remote' %}You will work remotely{% elif work_location and work_location.kind == 'client' and work_location.address %}Your place of work will be the client location at <b>{{ work_location.address }}</b>{% elif work_location and work_location.address %}Your place of work will be <b>{{ work_location.label }}</b>, {{ work_location.address }}{% else %}You will be based in <b>{{ offer.place_of_posting or entity.city }}</b>{% endif %}{% if offer.reporting_manager %}, reporting to {{ offer.reporting_manager }}{% endif %}.
+  {% if offer.employment_type == 'fixed_term' and fixed_term_end %}This is a fixed-term engagement from <b>{{ joining_date }}</b> to <b>{{ fixed_term_end }}</b>, renewable by mutual agreement.{% else %}Your date of joining will be <b>{{ joining_date }}</b>.{% endif %}
+  Joining instructions will be shared before then. If you cannot join on the agreed date, please tell us in advance; otherwise the offer lapses on that date.</p>
+
+<h2>Compensation</h2>
+<p>Your total annual Cost to Company will be <b>{{ total_ctc }}</b> ({{ total_ctc_words }} rupees only){% if incentives %}, comprising fixed pay of {{ fixed_ctc }} and variable pay of up to {{ variable_total_fmt }}{% endif %}. The component-wise structure is given in Annexure A. Fixed pay is paid monthly.</p>
+{% if variable_paragraphs %}<ul class="vars">{% for t in variable_paragraphs %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+{% if bonus and not bonus_merged %}
+<p class="cond">You will receive a joining bonus of <b>{{ bonus.amount_fmt }}</b>, paid {{ bonus.schedule_text }}. If you resign or are dismissed for cause within {{ bonus.clawback_months }} months of joining, the full bonus is repayable and may be recovered from your final settlement.</p>
+{% endif %}
+
+<h2>Terms</h2>
+{% if offer.employment_type == 'fixed_term' %}
+<p>Your continuation through the term is subject to satisfactory performance on the engagement you are assigned to. Either side may end this engagement with {{ offer.notice_days }} days' written notice; the company may accept payment in lieu, and unserved notice is recoverable from your final settlement. If the client engagement ends early, the company may end the contract with 30 days' notice or pay in lieu. The engagement ends on the date above without further notice unless renewed in writing.</p>
+{% elif offer.probation_months %}
+<p>You will be on probation for {{ offer.probation_months }} months from your date of joining, extendable once at the company's discretion. During probation, either side may end the employment with {{ offer.notice_probation_days }} days' written notice; after confirmation, {{ offer.notice_days }} days' notice applies, and the company may accept payment in lieu.</p>
+{% else %}
+<p>Either side may end the employment with {{ offer.notice_days }} days' written notice, and the company may accept payment in lieu.</p>
+{% endif %}
+{% if offer.deputation %}
+<p>You may be deputed to client premises or projects in India as the company requires, and may be transferred between the company's offices. While deputed you remain employed and paid solely by {{ entity.short_name }} and follow the client's working hours and site rules.</p>
+{% endif %}
+
+<h2>Conditions</h2>
+<p>This offer is conditional on satisfactory verification of your identity, education, employment history and references, and on the documents listed in Annexure B being produced on or before joining. Any misstatement or non-cooperation voids this offer or, after joining, your employment.</p>
+<p>You will sign the company's employment agreement and confidentiality undertaking on joining; until then, please keep this offer confidential.</p>
+{% if offer.letter_note %}<p>{{ offer.letter_note }}</p>{% endif %}
+
+<div class="keep">
+<h2>Acceptance</h2>
+<p>This offer is valid until <b>{{ validity_date }}</b>. You may accept online through the link in our email, or by signing and returning this letter.{% if entity.hr_email %} For any questions about this offer, write to {{ entity.hr_email }}.{% endif %} We look forward to working with you.</p>
+
+<div class="sign">
+  <div class="for">For <b>{{ entity.legal_name }}</b></div>
+  <div><span class="small">Authorised Signatory</span><br>{{ entity.signatory_name }}<br><span class="small">{{ entity.signatory_title }}</span></div>
+</div>
+</div>
+
+{# ── page 2: annexure A ─────────────────────────────────────────────── #}
+<div class="page"></div>
+<div class="lh">
+  {% if logo_src %}<img src="{{ logo_src }}" alt="{{ entity.short_name }}">{% else %}<b>{{ entity.legal_name }}</b>{% endif %}
+  <div class="ref">Ref: {{ offer.ref_no or 'DRAFT' }}<br>Annexures A and B</div>
+</div>
+<h1>Annexure A — Compensation Structure</h1>
+<table class="kv">
+  <tr><td class="k">Name</td><td>{{ candidate.name }}</td></tr>
+  <tr><td class="k">Designation</td><td>{{ offer.designation }}</td></tr>
+  <tr><td class="k">Date of joining</td><td>{{ joining_date }}</td></tr>
+</table>
+<table class="ann">
+  <thead><tr><th>Component</th><th class="n">Monthly (₹)</th><th class="n">Annual (₹)</th></tr></thead>
+  <tbody>
+    {% for l in annexure.lines %}
+    <tr{% if l.kind == 'deduction' %} class="muted"{% endif %}><td>{{ l.name }}</td><td class="n">{{ l.monthly | inr_plain }}</td><td class="n">{{ l.annual | inr_plain }}</td></tr>
+    {% endfor %}
+    {% for v in retention_items %}<tr><td>{{ v.name }}</td><td class="n">{{ v.monthly | inr_plain }}</td><td class="n">{{ v.amount | inr_plain }}</td></tr>{% endfor %}
+    <tr class="total"><td>{% if incentives %}Fixed Cost to Company{% else %}Total Cost to Company{% endif %}</td><td class="n">{{ fixed_total_monthly | inr_plain }}</td><td class="n">{{ fixed_total_annual | inr_plain }}</td></tr>
+    {% for v in incentives %}<tr><td>{{ v.name }} (variable, up to)</td><td class="n">—</td><td class="n">{{ v.amount | inr_plain }}</td></tr>{% endfor %}
+    {% if incentives %}<tr class="total"><td>Total Cost to Company (fixed + variable)</td><td class="n">—</td><td class="n">{{ total_ctc_annual | inr_plain }}</td></tr>{% endif %}
+  </tbody>
+</table>
+<p class="small">Statutory deductions — your own PF contribution, Professional Tax and income tax as applicable — apply to the monthly pay as per law.</p>
+<p class="small">{% if offer.epf %}Provident Fund applies as per the EPF Act.{% else %}This position is not covered under the Employees' Provident Fund scheme.{% endif %} Gratuity and other statutory benefits apply as per law. You will be covered under the company's group medical insurance from your date of joining, at no cost to you, as per the policy in force. Compensation is reviewed annually as per company policy.</p>
+{% if bonus and bonus.payouts | length > 1 %}
+<table class="ann">
+  <thead><tr><th>Joining bonus</th><th class="n">Amount (₹)</th></tr></thead>
+  <tbody>{% for p in bonus.payouts %}<tr><td>{{ p.label }}</td><td class="n">{{ p.amount | inr_plain }}</td></tr>{% endfor %}
+  <tr class="total"><td>Total joining bonus</td><td class="n">{{ bonus.amount | inr_plain }}</td></tr></tbody>
+</table>
+{% endif %}
+
+<h2>Annexure B — Documents to submit on or before joining</h2>
+<ol class="docs">{% for d in entity.documents_checklist %}<li>{{ d }}</li>{% endfor %}</ol>
+
+<div class="accept">
+  <p>I have read and understood the terms of this offer and its annexures, and I accept them.</p>
+  <div class="sigrow">
+    <div><div class="line"></div>Signature</div>
+    <div><div class="line"></div>Date</div>
+    <div><div class="line named">{{ candidate.name }}</div>Name</div>
+  </div>
+</div>
+</body>
+</html>

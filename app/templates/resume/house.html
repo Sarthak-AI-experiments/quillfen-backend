@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ name or "Resume" }}</title>
+<style>
+  /* ─ Page setup ───────────────────────────────────────────────── */
+  @page {
+    size: A4;
+    margin: 14mm 15mm 13mm 15mm;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Calibri", "Segoe UI", "Helvetica", "Arial", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.42;
+    color: #222222;
+  }
+
+  /* Palette — navy accent, near-black body, gray meta. */
+  /* navy #1F3864 · body #222222 · muted #555555 */
+
+  /* ─ Header (centred, no graphics) ────────────────────────────── */
+  .doc-header {
+    text-align: center;
+    margin-bottom: 4mm;
+  }
+  .doc-header h1 {
+    margin: 0;
+    font-size: 17pt;
+    font-weight: 700;
+    color: #1F3864;
+    line-height: 1.15;
+    letter-spacing: 0.2pt;
+  }
+  .doc-header .sub {
+    font-size: 10.5pt;
+    font-weight: 400;
+    color: #555555;
+    line-height: 1.35;
+    margin-top: 1mm;
+  }
+
+  /* ─ Section heading — caps + navy hairline rule ──────────────── */
+  h2.section {
+    margin: 4.5mm 0 2mm;
+    padding-bottom: 0.8mm;
+    border-bottom: 0.5pt solid #1F3864;
+    font-size: 11pt;
+    font-weight: 700;
+    color: #1F3864;
+    text-transform: uppercase;
+    letter-spacing: 0.3pt;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* ─ Bullet list ──────────────────────────────────────────────── */
+  ul.dot {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+  }
+  ul.dot li {
+    position: relative;
+    padding-left: 4.5mm;
+    font-size: 10pt;
+    line-height: 1.45;
+    margin-bottom: 1mm;
+  }
+  ul.dot li:before {
+    content: "\2022";
+    position: absolute;
+    left: 0.6mm;
+    top: 0;
+    color: #1F3864;
+    font-size: 10pt;
+  }
+
+  /* ─ Technical Skills — label/value lines, no table ───────────── */
+  .skill-line {
+    font-size: 10.5pt;
+    line-height: 1.45;
+    margin-bottom: 1mm;
+  }
+  .skill-line .lbl {
+    font-weight: 700;
+    color: #1F3864;
+  }
+
+  /* ─ Project block ────────────────────────────────────────────── */
+  /* Projects run long (10+ bullets), so let a block flow across a page
+     rather than pushing the whole thing over and leaving a gap. The heading
+     and its first lines are kept together instead. */
+  .project {
+    margin-top: 3.5mm;
+  }
+  /* Title left, duration right — mirrors the right tab stop in the docx. */
+  .project .phead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4mm;
+    margin-bottom: 1mm;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  .project .pname {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #1F3864;
+  }
+  .project .pdate {
+    font-size: 10pt;
+    color: #555555;
+    white-space: nowrap;
+  }
+  .project .meta-line {
+    font-size: 10pt;
+    line-height: 1.45;
+    margin-bottom: 1.2mm;
+  }
+  .project .meta-line .lbl {
+    font-weight: 700;
+    color: #555555;
+  }
+  .project .meta-line.tech { color: #555555; }
+  .project .desc { color: #222222; }
+
+  /* Highlight added content (preview only) */
+  mark {
+    background: #fef3c7;
+    color: inherit;
+    padding: 0 1px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.25);
+  }
+  @media print { mark { background: transparent; box-shadow: none; } }
+
+  /* ─ Education ────────────────────────────────────────────────── */
+  .edu .line { font-size: 10.5pt; color: #222222; line-height: 1.45; }
+  .edu .yr { color: #555555; }
+</style>
+</head>
+<body>
+
+{# ─── Header: name over "title | skills | years" ─────────────── #}
+<header class="doc-header">
+  <h1>{{ name or "Candidate Name" }}</h1>
+  {% set strip = headline_skills or (skills_grouped and skills_grouped[0].value) %}
+  {% if title or strip or years_experience %}
+  <div class="sub">
+    {%- set parts = [] -%}
+    {%- if title %}{% set _ = parts.append(title) %}{% endif -%}
+    {%- if strip %}{% set _ = parts.append(strip) %}{% endif -%}
+    {%- if years_experience %}{% set _ = parts.append(years_experience) %}{% endif -%}
+    {{ parts | join(" | ") | safe }}
+  </div>
+  {% endif %}
+</header>
+
+{# ─── Professional Summary ───────────────────────────────────────
+   Bulleted. If the model returned a `summary` paragraph instead, split
+   it into sentences so the section still reads as bullets. #}
+{% if summary_bullets or summary %}
+<h2 class="section">Professional Summary</h2>
+<ul class="dot">
+  {% if summary_bullets %}
+    {% for b in summary_bullets %}<li>{{ b | safe }}</li>{% endfor %}
+  {% else %}
+    {% for b in summary.split('. ') if b.strip() %}<li>{{ b | safe }}{% if not b.endswith('.') %}.{% endif %}</li>{% endfor %}
+  {% endif %}
+</ul>
+{% endif %}
+
+{# ─── Technical Skills — "Label: value" lines ─────────────────── #}
+{% if skills_grouped %}
+<h2 class="section">Technical Skills</h2>
+{% for row in skills_grouped %}
+<div class="skill-line"><span class="lbl">{{ row.label }}:</span> {{ row.value | safe }}</div>
+{% endfor %}
+{% endif %}
+
+{# ─── Projects ───────────────────────────────────────────────────
+   Order matches the source layout: heading (+ duration on the same
+   line), Description, Tech Stack, then the responsibility bullets. #}
+{% if experience %}
+<h2 class="section">Projects</h2>
+{% for j in experience %}
+<div class="project">
+  <div class="phead">
+    <span class="pname">Project {{ loop.index }}: {{ j.company or "" }}</span>
+    {% if j.start or j.end %}
+    <span class="pdate">{{ j.start or "" }}{% if j.end %} &ndash; {{ j.end }}{% else %} &ndash; Present{% endif %}</span>
+    {% endif %}
+  </div>
+
+  {% if j.summary or j.description %}
+  <div class="meta-line desc"><span class="lbl">Description:</span> {{ (j.summary or j.description) | safe }}</div>
+  {% endif %}
+
+  {% if j.tech %}
+  <div class="meta-line tech">
+    <span class="lbl">Tech Stack:</span>
+    {{ (j.tech | join(", ")) | safe }}
+  </div>
+  {% endif %}
+
+  {% if j.bullets %}
+  <ul class="dot">
+    {% for b in j.bullets %}<li>{{ b | safe }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% endfor %}
+{% endif %}
+
+{# ─── Education ──────────────────────────────────────────────── #}
+{% if education %}
+<h2 class="section">Education</h2>
+<div class="edu">
+  {% for ed in education %}
+    <div class="line">
+      {{ ed.degree }}{% if ed.institution %}, {{ ed.institution }}{% endif %}
+      {%- if ed.year %} <span class="yr">({{ ed.year }})</span>{% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+</body>
+</html>

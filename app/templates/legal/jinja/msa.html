@@ -1,0 +1,75 @@
+{% extends "_base.html" %}
+{% block title %}Master Service Agreement — {{ candidate_name }}{% endblock %}
+{% block body %}
+<div class="dummy-banner">DUMMY TEMPLATE — replace with the real legal text before going live.</div>
+
+<h1>Master Service Agreement</h1>
+<div class="meta">
+  Between Acme Software Pvt Ltd (&ldquo;Company&rdquo;) and
+  {{ candidate_name or "the Service Provider" }} (&ldquo;Service Provider&rdquo;)
+</div>
+
+<table class="kv">
+  <tbody>
+    <tr><td class="k">Engagement type</td><td>{{ inputs.engagement_type | default("FTE") }}</td></tr>
+    <tr><td class="k">Governing jurisdiction</td>
+        <td>{{ inputs.governing_jurisdiction | default("Bengaluru, Karnataka") }}, India</td></tr>
+  </tbody>
+</table>
+
+<h2>1. Engagement</h2>
+<p class="clause">
+  Service Provider agrees to perform the services described in any Statement
+  of Work or appointment letter issued by the Company. Each engagement is
+  governed by the terms of this Agreement.
+</p>
+
+<h2>2. Compensation</h2>
+<p class="clause">
+  The Company shall compensate the Service Provider per the terms of the
+  applicable offer letter or Statement of Work, subject to statutory
+  deductions and the Company's internal payroll policy.
+</p>
+
+<h2>3. Intellectual property</h2>
+<p class="clause">
+  All work product, inventions, code, designs, and documentation created by
+  Service Provider in the course of providing services shall be the
+  exclusive property of the Company.
+</p>
+
+<h2>4. Conduct</h2>
+<p class="clause">
+  Service Provider shall adhere to the Company's code of conduct, information
+  security policy, and anti-harassment policy at all times during the
+  engagement.
+</p>
+
+<h2>5. Term and termination</h2>
+<p class="clause">
+  The Agreement remains in effect until terminated by either party in writing
+  with notice as specified in the applicable offer letter.
+</p>
+
+<h2>6. Confidentiality</h2>
+<p class="clause">
+  Service Provider's confidentiality obligations are set out in the separate
+  Non-Disclosure Agreement, which is incorporated by reference.
+</p>
+
+<h2>7. Governing law</h2>
+<p class="clause">
+  This Agreement is governed by the laws of India. Disputes shall be referred
+  to the exclusive jurisdiction of the courts of
+  {{ inputs.governing_jurisdiction | default("Bengaluru, Karnataka") }}.
+</p>
+
+<p>By signing below, Service Provider acknowledges that they have read, understood, and agreed to the terms of this Agreement.</p>
+
+<div class="sign-block">
+  <div class="lbl">Signed by Service Provider</div>
+  <div>Name: {{ candidate_name }}</div>
+  <div class="sign-box"></div>
+  <div>Signed on: ___________________________</div>
+</div>
+{% endblock %}

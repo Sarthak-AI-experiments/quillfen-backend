@@ -1,0 +1,18 @@
+{% extends "letter_base.html" %}
+{% block title %}Relieving Letter — {{ subject.name }}{% endblock %}
+{% block body %}
+<h1>Relieving Letter</h1>
+<div class="to"><span class="k">To</span><br><b>{{ subject.name }}</b>{% if letter.employee_code %} · Employee ID {{ letter.employee_code }}{% endif %}<br>{{ p.designation }}{% if p.department %}, {{ p.department }}{% endif %}</div>
+<p>Dear {{ subject.first_name }},</p>
+<p>This is with reference to your resignation dated <b>{{ resignation_date }}</b>. We accept your resignation and relieve you of your duties with effect from the close of business on <b>{{ last_working_day }}</b>.</p>
+<table class="kv">
+  <tr><td class="k">Date of joining</td><td>{{ joining_date }}</td></tr>
+  <tr><td class="k">Last working day</td><td>{{ last_working_day }}</td></tr>
+  <tr><td class="k">Designation at exit</td><td>{{ p.designation }}</td></tr>
+</table>
+<p>{% if p.notice == 'served' %}You have served your notice period in full.{% elif p.notice == 'pay_in_lieu' %}The shortfall in your notice period has been settled by payment in lieu.{% else %}The company has waived the balance of your notice period.{% endif %}
+  All company assets have been returned and your access to company systems has been deactivated; the handover of your responsibilities is complete.</p>
+<p>{% if p.fnf == 'processed_on' and fnf_date %}Your full and final settlement has been processed on {{ fnf_date }}.{% else %}Your full and final settlement will be credited within 30 days of your last working day.{% endif %}</p>
+<p>Your obligations of confidentiality towards the company and its clients continue after your employment, as set out in your employment agreement.</p>
+<p>We thank you for your contribution to {{ entity.short_name }} and wish you the very best in your future endeavours.</p>
+{% endblock %}
