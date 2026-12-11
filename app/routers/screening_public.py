@@ -343,7 +343,7 @@ def identity_check(body: IdentityIn, request: Request, db: Session = Depends(get
         # The check-in photo IS the identity reference: every mid-interview frame
         # is compared against it (person_swap / multi_person). A recruiter-
         # supplied photo only adds a lobby comparison; the form no longer asks
-        # for one (Satish 2026-09-16).
+        # for one (2026-09-16).
         result = {"status": "no_reference", "confidence": None, "people_count": None,
                   "notes": "Check-in photo taken; every frame during the interview is checked against it."}
     else:
@@ -785,7 +785,7 @@ def shared_report_data(token: str = Query(...), db: Session = Depends(get_db)):
         .filter_by(session_id=sess.id)
         .filter(ScreeningMedia.deleted_at.is_(None)).all()
     )
-    # CLIENT EDITION (Satish 2026-09-16): the share-link reader is a hiring
+    # CLIENT EDITION (2026-09-16): the share-link reader is a hiring
     # manager at the client. They get the verdict, requirement coverage,
     # strengths/concerns/probes, communication in words, ONE integrity
     # sentence, the recording and the transcript. No rubric, no raw signal

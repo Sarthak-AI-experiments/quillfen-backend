@@ -4,7 +4,7 @@ Step 6 created the deployment object and the selection trigger; this is the
 surface that makes it usable. Without it, rows accumulate that nobody can see
 or act on.
 
-The SOW rules, which shape every endpoint here (Satish, 2026-08-29):
+The SOW rules, which shape every endpoint here (2026-08-29):
   - a FRESH SOW every time, never an edit of a signed one
   - an extension is a NEW deployment linked to its predecessor
   - SOW expiry IS the deployment end date
@@ -61,7 +61,7 @@ def _sow_for(db: Session, deployment_id: str) -> Optional[Document]:
 
 
 def _include_financial(db: Session, current: dict) -> bool:
-    """Rates are BD-only (Satish, Q5/Q7): the API omits money fields unless
+    """Rates are BD-only (Q5/Q7): the API omits money fields unless
     the caller can EDIT vendors — viewers get the same shape, minus the money,
     and never know it's missing."""
     if current.get("is_admin"):

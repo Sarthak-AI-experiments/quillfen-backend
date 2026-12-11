@@ -103,7 +103,6 @@ from app.routers import (
     vendor_registrations_router, vendor_register_public_router,
     careers_router,
     practice_links_router, practice_public_router,
-    api_keys_router,
     permissions_router,
     tickets_router,
     people_router,
@@ -191,7 +190,6 @@ for r in (
     vendor_registrations_router, vendor_register_public_router,
     careers_router,
     practice_links_router, practice_public_router,
-    api_keys_router,
     permissions_router,
     tickets_router,
     people_router,
@@ -206,10 +204,6 @@ for r in (
     app.include_router(r, prefix="/api")
 
 
-# Partner API: its own app with its own docs, mounted under /api/v1. The CORS
-# middleware above wraps it too. See app.routers.api_v1.
-from app.routers.api_v1 import v1_app  # noqa: E402
-app.mount("/api/v1", v1_app)
 
 
 @app.get("/")

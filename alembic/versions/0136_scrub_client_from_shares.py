@@ -1,7 +1,7 @@
 """Vendor shares never carry the client's name in the title.
 
 The email subject and the portal heading are the snapshot title. Twelve
-shares went out with 'AI Scientist - Persistent'. Strip the client name (and
+shares went out with 'AI Scientist - Initech'. Strip the client name (and
 its distinctive first word) from stored titles; descriptions are left to the
 team, who may mention a client on purpose.
 """

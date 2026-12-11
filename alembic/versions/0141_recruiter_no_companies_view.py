@@ -1,6 +1,6 @@
 """Recruiter: no `companies` view — the Sales section disappears for HR.
 
-Follow-up to 0140 (Satish, 2026-09-16): recruiters should not see Leads or
+Follow-up to 0140 (2026-09-16): recruiters should not see Leads or
 Companies at all; they only need client NAMES where they pick one. Names
 now come from GET /companies/options (open to every signed-in employee), so
 the Recruiter profile's `companies.view` drops from `all` to `none`. The

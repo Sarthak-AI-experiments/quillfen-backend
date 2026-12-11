@@ -1,6 +1,6 @@
 """Employee codes.
 
-HR ran Zoho People with a 9-digit auto-number (…189001125 → 189001129, the last one issued, Satish 2026-09-17).
+HR ran Zoho People with a 9-digit auto-number (…189001125 → 189001129, the last one issued, 2026-09-17).
 We continue that series: the next code is one more than the highest 9-digit code on file — on people or on letters —
 never below the Zoho floor. Only 9-digit numeric codes take part, so a hand-typed legacy code cannot derail the series.
 Assigned when an appointment letter is generated (drafts don't burn numbers); HR can always type one instead.

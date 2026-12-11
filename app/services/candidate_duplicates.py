@@ -4,7 +4,7 @@ Tiered on purpose: the two mistakes cost differently. Wrongly treating two
 people as one hides a real candidate and is hard to undo; missing a duplicate
 embarrasses us in front of a client. So certainty blocks nothing on its own —
 the service reports, callers decide, a human always gets the last word
-(Satish, 2026-08-28: warn on exact email, never auto-merge).
+(2026-08-28: warn on exact email, never auto-merge).
 
 Tiers:
   strong   — same email, or same normalised phone, or a byte-identical CV
@@ -181,7 +181,7 @@ def sha256_of_s3_object(s3_key: str) -> Optional[str]:
 @dataclass
 class FirstContact:
     """Who put this person forward first, and when. 'First submission wins'
-    (Satish, 2026-08-28) is a commercial rule, so the answer must be a
+    (2026-08-28) is a commercial rule, so the answer must be a
     timestamp on the record rather than an argument in a meeting.
 
     Built from data already captured at submission time — no ledger table:

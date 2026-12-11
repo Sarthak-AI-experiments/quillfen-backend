@@ -1,5 +1,5 @@
 """Rename "Project Incentive" → "Performance Variable".
-Satish 2026-09-28: the component is used for both Developers and Business Developers, so the
+2026-09-28: the component is used for both Developers and Business Developers, so the
 name and the condition attached to it must not read as a developer-deployment incentive.
 The code stays `project_incentive` (it is a key, not a label). Open offers store the name in
 their variable rows, so the rename is carried into them as 0147 did; issued PDFs are untouched.

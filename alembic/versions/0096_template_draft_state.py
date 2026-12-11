@@ -1,6 +1,6 @@
 """Agreement templates get a draft/published state.
 
-Satish, 2026-08-29: editing should be an override on the UI, with versions kept
+2026-08-29: editing should be an override on the UI, with versions kept
 internally so someone can revert — and versions should exist only for PUBLISHED
 templates, not for drafts.
 

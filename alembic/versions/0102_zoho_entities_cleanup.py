@@ -1,6 +1,6 @@
 """Drop the Zoho-style entities: leave_policies, comp_off_credits, L2 columns.
 
-Satish, 2026-08-30: "Team already tried earlier building the Zoho style
+2026-08-30: "Team already tried earlier building the Zoho style
 module so don't want those entities anywhere now." Approvals are single-step
 (manager, with HR able to decide anything — Q4); comp-off and the per-step
 workflow engine had no users and no UI. Data verified droppable before this

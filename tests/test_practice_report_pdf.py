@@ -27,8 +27,8 @@ def test_practice_sheet_renders_with_hindi_and_without_hiring_sections():
     now = datetime.now(timezone.utc)
     sess = SimpleNamespace(
         id="x", candidate_id="c1", status="completed", started_at=now, created_at=now, duration_sec=257,
-        overall_score=6.0, summary="Sarthak, good first call.", outcome_reason=None,
-        jd_snapshot={"title": "Volunteer Caller – LEJC"},
+        overall_score=6.0, summary="Rahul, good first call.", outcome_reason=None,
+        jd_snapshot={"title": "Volunteer Caller – ABCD"},
         blueprint={"mode": "practice", "persona": {"name": "श्री रामचंद्र", "role": "trustee"}},
         report={"coaching": {
             "readiness": "practise_more", "facts_covered": 1, "facts_total": 2, "objections_handled": 1,
@@ -42,11 +42,11 @@ def test_practice_sheet_renders_with_hindi_and_without_hiring_sections():
             "unsupported_claims": [{"quote": "चार सौ से ऊपर कैम्प", "why": "the brief gives no camp count"}],
             "asks": [{"text": "A line after pravachan", "made": True}]}},
     )
-    cand = SimpleNamespace(full_name="Sarthak <b>", primary_email="s@x.com")
+    cand = SimpleNamespace(full_name="Rahul <b>", primary_email="s@x.com")
     turn = SimpleNamespace(seq=1, question_text="नमस्ते, कौन बोल रहा है?", answer_text="सार्थक बोल रहा हूँ")
     html = build_report_html(_DB(cand, [turn]), sess)
     assert "Call Practice" in html and "COACHING SHEET" in html
-    assert "Sarthak &lt;b&gt;" in html                       # escaped
+    assert "Rahul &lt;b&gt;" in html                       # escaped
     assert "हाँ, पर कुछ परिवार" in html and "चार सौ से ऊपर कैम्प" in html
     assert "Noto Sans Devanagari" in html and "NotoSansDevanagari-Regular.ttf" in html
     for hiring_only in ("AI recommendation", "Rubric", "Proctoring coverage", "Identity verification", "Trust score"):

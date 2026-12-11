@@ -3,7 +3,7 @@
 bd_outreach_sends counts the daily per-BD cap and the same-template-14-day
 rule; email_outbox gains from_name/from_email so outreach goes out as the
 BD's name via the product identity (one@) with replies to the team inbox
-(bd@) — Satish's sender decision, 2026-08-31.
+(bd@) — the product owner's sender decision, 2026-08-31.
 """
 from alembic import op
 import sqlalchemy as sa

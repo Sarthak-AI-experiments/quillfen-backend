@@ -192,7 +192,7 @@ def send_jd_stale_nudges(db: Session) -> dict:
                 f"• {jd.code} — {who}'s link expires in {int(left)}d (Resend on their row)")
 
     # ── AUT-30: deployments running out ──────────────────────────────────────
-    # SOW expiry IS the deployment end date (Satish), so this one query covers
+    # SOW expiry IS the deployment end date, so this one query covers
     # both. Folded into the same morning email rather than a new beat job — a
     # second interruption about the same work helps nobody.
     horizon = today + timedelta(days=30)

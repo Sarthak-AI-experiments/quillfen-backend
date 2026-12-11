@@ -20,7 +20,7 @@ google-api-python-client==2.149.0
 cryptography==43.0.3
 celery[redis]==5.4.0
 # kombu 5.7 imports `packaging` in its redis transport without declaring it;
-# a fresh venv on 2026-11-05 (LEJC launch) had no `packaging` and the worker
+# a fresh venv on 2026-11-05 (new environment launch) had no `packaging` and the worker
 # crashed on import. Prod only works because something else dragged it in.
 packaging>=23
 # kombu 5.7 also refuses redis-py < 6.1 (pinned 5.2.0 below) — hold the
@@ -30,7 +30,7 @@ redis==5.2.0
 reportlab==4.2.5
 weasyprint==68.1
 jinja2>=3.1.0
-playwright>=1.50,<2     # appinventiv PDF rendering (headless Chromium)
+playwright>=1.50,<2     # screening report PDF (headless Chromium)
 qrcode[pil]==8.0
 openai>=1.55,<3
 google-genai>=1.0,<2

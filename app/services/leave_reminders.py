@@ -54,7 +54,7 @@ def send_pending_leave_reminders(db: Session) -> dict:
 
     reminded = 0
     for req in pending:
-        # One reminder per request, to the approver only, once it is 24 h old (Satish 2026-09-19).
+        # One reminder per request, to the approver only, once it is 24 h old (2026-09-19).
         # The initial "leave pending" mail already reached HR and the secondary manager.
         if req.last_reminder_at or not req.created_at or req.created_at > cutoff:
             continue

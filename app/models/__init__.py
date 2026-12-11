@@ -52,7 +52,6 @@ from app.models.screening import (
 )
 from app.models.jd import JobDescription, JDAssignment
 from app.models.practice_link import PracticeLink
-from app.models.api_key import ApiKey, ApiIdempotency
 from app.models.vendor_share import JDVendorShare
 from app.models.permission import (
     Profile, ProfilePermission,

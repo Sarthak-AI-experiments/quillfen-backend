@@ -3,7 +3,7 @@
 Close freezes the month, grades the hours ladder, snapshots the payroll
 numbers per person, and emails the CSV. Re-open stays possible until payroll
 runs on the 7th; closing again supersedes the export ("v2"). See the
-"Attendance on Autopilot" spec (Satish, 2026-08-30).
+"Attendance on Autopilot" spec (2026-08-30).
 """
 from alembic import op
 import sqlalchemy as sa

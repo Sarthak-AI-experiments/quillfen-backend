@@ -7,7 +7,7 @@ first typed value; this clears the blanks the old behaviour already left.
 from alembic import op
 
 revision = "0122_purge_empty_bd_rows"
-down_revision = "0121_remove_sarthak_lead_team"
+down_revision = "0121_lead_team_cleanup"
 branch_labels = None
 depends_on = None
 

@@ -1,4 +1,4 @@
-"""System project: "General work" — day-to-day activity needs no manual allocation (Satish 2026-09-18).
+"""System project: "General work" — day-to-day activity needs no manual allocation (2026-09-18).
 
 Idempotent: safe to re-run on an instance that already applied it.
 """

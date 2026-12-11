@@ -1,9 +1,9 @@
-"""Lead visibility roles: Ravi sees his juniors, Satyam sees everything.
+"""Lead visibility roles: the BD lead sees their juniors, the BD head sees everything.
 
 Grants ride PERMISSION SETS (additive overlays), not profile edits — base
 profiles stay whatever HR manages, and these two named grants raise only the
 leads scope. Team scope means self + direct/secondary reports, so the second
-statement wires the juniors to Ravi as secondary manager where no link to him
+statement wires the juniors to the BD lead as secondary manager where no link to him
 exists yet — without touching an existing primary manager (that's HR's data).
 Idempotent throughout: fixed ids, ON CONFLICT, guarded updates.
 """
@@ -45,8 +45,8 @@ def upgrade() -> None:
         """)
 
     # Team scope is only as real as the org links: juniors on the lead team
-    # who have no management link to Ravi get him as SECONDARY manager —
-    # never overwriting a primary, and never touching Ravi or Satyam.
+    # who have no management link to the BD lead get him as SECONDARY manager —
+    # never overwriting a primary, and never touching the BD lead or the BD head.
     op.execute(f"""
         UPDATE users u
            SET secondary_manager_id = {_RAVI}

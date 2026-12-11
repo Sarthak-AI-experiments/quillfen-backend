@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 ADMIN_URL = os.environ.get("GEOFENCE_TEST_ADMIN_URL", "postgresql://crm:crm@localhost:5432/postgres")
-TEST_DB = "crm_geofence_test"
+TEST_DB = os.environ.get("GEOFENCE_TEST_DB", "crm_geofence_test")
 TEST_URL = ADMIN_URL.rsplit("/", 1)[0] + "/" + TEST_DB
 IST = ZoneInfo("Asia/Kolkata")
 

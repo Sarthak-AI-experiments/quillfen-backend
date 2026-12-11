@@ -1,6 +1,6 @@
 """Variable components: On-Site Incentive rename, market wording, full repayment.
 
-Satish 2026-09-17: keep "Project Incentive", adopt "On-Site Incentive"; both
+2026-09-17: keep "Project Incentive", adopt "On-Site Incentive"; both
 bonuses repayable in full; incentives read as deployment conditions.
 Also carries the rename into offers still open (their variable rows store the
 name), so the letter finds the component sentence.

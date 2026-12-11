@@ -166,11 +166,6 @@ class ScreeningSession(Base):
     # Set when the session was self-started through a shareable practice link
     # (app.models.practice_link) rather than an emailed invite.
     practice_link_id = Column(String, ForeignKey("practice_links.id", ondelete="SET NULL"), nullable=True, index=True)
-    # Set when a partner created the session through /api/v1 (app.models.api_key).
-    api_key_id = Column(String, ForeignKey("api_keys.id", ondelete="SET NULL"), nullable=True, index=True)
-    # A re-run with a different round, via the API: the call this one replaced
-    # (cancelled when still open; its report stays on file).
-    replaces_session_id = Column(String, ForeignKey("screening_sessions.id", ondelete="SET NULL"), nullable=True)
     deleted_at = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
     updated_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())

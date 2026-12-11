@@ -3,7 +3,7 @@
 Three actors used to decide turn-taking without talking to each other: Nova
 Sonic's endpointer (answers after a ~2 s pause), the platform clock (handed
 the next practice question on a timer) and the browser (mutes the mic the
-moment any interviewer audio plays). The result, on a real call (LEJC,
+moment any interviewer audio plays). The result, on a real call (ABCD,
 2026-12-09): a caller paused mid-sentence, the next question arrived, their
 mic was muted under them, and a second question followed on its heels.
 
@@ -99,7 +99,7 @@ def asks_something(text: str) -> bool:
 
 # Things a practice persona says on its own that the caller must never hear:
 # a goodbye the platform did not call for, and 'time is up' on a question that
-# had no time limit (LEJC, 2026-12-10: 'this concludes our interview' at minute
+# had no time limit (field report, 2026-12-10: 'this concludes our interview' at minute
 # ten of thirty, and 'समय पूरा' three times after one-line answers).
 _ENDINGS = ("this concludes", "concludes our", "our interview", "बातचीत समाप्त", "यहीं समाप्त", "साक्षात्कार समाप्त",
             "इंटरव्यू समाप्त", "call समाप्त", "कॉल समाप्त")

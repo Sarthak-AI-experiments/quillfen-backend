@@ -40,7 +40,7 @@ class Company(Base):
     priority = Column(String, nullable=True)  # 'A' | 'B' | 'C'
 
     # ── Vendor commercial terms (vendors only; null on clients/leads) ────────
-    # Two vendor models with different economics (Satish, 2026-08-29):
+    # Two vendor models with different economics (2026-08-29):
     #   staffing    — supplies their own employee as a contractor, billed
     #                 MONTHLY for as long as the deployment runs. Needs a SOW
     #                 per deployment.
@@ -52,7 +52,7 @@ class Company(Base):
     # Invoice payment window. Varies per vendor; 45 days is the house norm and
     # is what the SOW template states.
     payment_terms_days = Column(Integer, nullable=True)
-    # One field on purpose (Satish: "I dont want to complecate it"): the value
+    # One field on purpose (Product owner: "I dont want to complecate it"): the value
     # is a percentage OR a flat amount, and commission_unit says which.
     commission_value = Column(Float, nullable=True)
     commission_unit = Column(String, nullable=True)  # 'percent' | 'amount'

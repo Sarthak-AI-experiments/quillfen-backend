@@ -73,7 +73,7 @@ def on_profile_selected(
 
     After placement the recruiter's job is done and the RM team runs the
     deployment, so both origins get the same record and the same kickoff
-    (Satish, 2026-08-30: vendor deployments carry the same weight as internal).
+    (2026-08-30: vendor deployments carry the same weight as internal).
 
     Deliberately does NOT commit: it runs inside the selection endpoint's
     transaction, so a failure here must not half-apply the selection itself.
@@ -283,7 +283,7 @@ def _notify_vendor_team(
 
     if kind == "recruitment":
         title = f"{cand.full_name} placed — {vendor.name} commission is due"
-        # Commissions aren't handled in the app (Satish, 2026-08-31) — the
+        # Commissions aren't handled in the app (2026-08-31) — the
         # record is kept for the books, but the settling happens outside.
         body = (
             f"They joined from {vendor.name}. Settle the commission with the "

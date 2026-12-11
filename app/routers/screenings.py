@@ -144,14 +144,14 @@ class SessionOut(BaseModel):
     max_questions: Optional[int] = None
     interview_report_id: Optional[str]
     cost_usd: Optional[float]
-    # Who sent the invite — the People/AI Screener adoption signal (Satish 2026-09-02).
+    # Who sent the invite — the People/AI Screener adoption signal (2026-09-02).
     created_by_id: Optional[str] = None
     created_by_name: Optional[str] = None
     # Set when the caller self-started through a shareable practice link (no email).
     practice_link_id: Optional[str] = None
     created_at: datetime
     updated_at: Optional[datetime] = None
-    # Candidate hover-card on the list (email is hover-only there, Satish 2026-09-02)
+    # Candidate hover-card on the list (email is hover-only there, 2026-09-02)
     candidate_phone: Optional[str] = None
     candidate_location: Optional[str] = None
     candidate_experience_years: Optional[int] = None
@@ -363,8 +363,8 @@ def existing_for_candidate(
 ):
     """Has this candidate been screened (for this requirement) before? Answers
     the invite form as soon as email + JD are typed, so the recruiter sees
-    'already invited on 11 Sep by Nikita · waiting' BEFORE pressing Send —
-    the 409 after the fact was the complaint (Satish 2026-09-16)."""
+    'already invited on 11 Sep by Pooja · waiting' BEFORE pressing Send —
+    the 409 after the fact was the complaint (2026-09-16)."""
     cand_ids: list[str] = []
     if candidate_id:
         cand_ids = [candidate_id]
@@ -916,7 +916,7 @@ def _invite_email_content(*, role_title: Optional[str], first_name: Optional[str
                           unsubscribe: Optional[str], resend: bool = False,
                           practice: bool = False) -> tuple[str, str, str]:
     """(subject, html, text) of the candidate invite. Pure, so the recruiter can
-    PREVIEW exactly what the candidate will get before sending (Satish
+    PREVIEW exactly what the candidate will get before sending (
     2026-09-16) and the send path can't drift from the preview."""
     role = role_title or "a role at Acme Software"
     details = [("Practice call" if practice else "Role", role), ("Takes about", f"{minutes} minutes")]
@@ -924,7 +924,7 @@ def _invite_email_content(*, role_title: Optional[str], first_name: Optional[str
         details.append(("Your slot", format_slot_ist(scheduled_at)))
     what = "call" if practice else "interview"
     # The same checklist the lobby enforces. A phone mic that the browser
-    # captures as silence (LEJC, 2026-11-16) is what this is for: the caller
+    # captures as silence (field report, 2026-11-16) is what this is for: the caller
     # must see the mic check pass before they join.
     checklist = "\n".join([
         f"<strong>Before you join</strong>",
@@ -1258,7 +1258,7 @@ def invite_link(
     current: dict = Depends(require("interviews", "create")),
     db: Session = Depends(get_db),
 ):
-    """The SAME link the candidate holds, for copy-to-WhatsApp (Satish
+    """The SAME link the candidate holds, for copy-to-WhatsApp (
     2026-09-16: waiting rows need a copy-link beside Resend). The DB stores only
     the token hash, but HS256 is deterministic: re-minting with the stored
     expiry reproduces the token; we prove it by comparing hashes before
@@ -1442,7 +1442,7 @@ def reattempt_session(
 class DecisionIn(BaseModel):
     decision: str            # proceed | hold | reject
     note: Optional[str] = None
-    # Hold has a consequence (Satish 2026-09-16): a reason and a revisit date.
+    # Hold has a consequence (2026-09-16): a reason and a revisit date.
     # On that date the report returns to the recruiter's queue.
     hold_reason: Optional[str] = None
     revisit_at: Optional[datetime] = None
@@ -1461,7 +1461,7 @@ def send_probes(
     db: Session = Depends(get_db),
 ):
     """Hand the AI's next-round questions to the human interviewer by email
-    (Satish 2026-09-16: 'Probe next round stops at the drawer'). Sends the
+    (2026-09-16: 'Probe next round stops at the drawer'). Sends the
     probes plus the not-probed requirements' suggested questions."""
     sess = db.get(ScreeningSession, session_id)
     if not sess or sess.deleted_at:
@@ -1513,7 +1513,7 @@ def decide_session(
     current: dict = Depends(require("interviews", "edit")),
     db: Session = Depends(get_db),
 ):
-    """The human call on a screened candidate, from the list row (Satish
+    """The human call on a screened candidate, from the list row (
     2026-09-02: 'Decide inline'). Any recruiter who can edit interviews may
     decide — it used to demand org-wide scope, which hid the buttons from the
     very recruiters the decision belongs to (2026-09-11). Writes to the SAME InterviewReport the

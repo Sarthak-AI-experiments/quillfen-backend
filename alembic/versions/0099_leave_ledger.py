@@ -1,6 +1,6 @@
 """leave_ledger + sandwich/LOP columns on leave_requests.
 
-Phase 2 of the leave rebuild (spec: "Attendance on Autopilot", Satish
+Phase 2 of the leave rebuild (spec: "Attendance on Autopilot", the product owner
 2026-08-30). Balances become events: every grant/consumption/adjustment is a
 ledger row and balance = sum — the Zoho-style statement becomes producible and
 January's encashment computable. For monthly-accrual paid leave types the

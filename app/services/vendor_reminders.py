@@ -1,7 +1,7 @@
 """Chasing the vendor paperwork nobody is looking at.
 
 Everything here shares one shape: find the thing that has been sitting too
-long, and tell the person who can move it. The intervals are Satish's
+long, and tell the person who can move it. The intervals are the product owner's
 (2026-08-29) and each one is a judgement about annoyance versus risk, so they
 are named constants rather than scattered literals.
 
@@ -466,7 +466,7 @@ def send_missing_sow_nudges(db: Session) -> dict:
 
 
 def send_checkin_due_nudges(db: Session) -> dict:
-    """30-day cadence (Satish, 2026-08-31): each RM owner gets ONE email
+    """30-day cadence (2026-08-31): each RM owner gets ONE email
     listing every active deployment of theirs with no check-in in 30 days —
     grouped like Remind-all, never per-deployment spam. Owner = rm_owner_id,
     falling back to whoever opened the deployment. Dedupe: once per owner per

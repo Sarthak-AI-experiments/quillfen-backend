@@ -1,11 +1,11 @@
 """One live company per (type, name).
 
-Case- and whitespace-insensitive: "Appinventiv", "appinventiv " and
-"APPINVENTIV" are the same client. The DB enforces the same rule with a
+Case- and whitespace-insensitive: "Globex", "globex " and
+"GLOBEX" are the same client. The DB enforces the same rule with a
 partial unique index (migration 0140) so a race cannot slip a second row in;
 this helper exists so every creation path answers with a clear 409 instead.
 
-Why (2026-09-16): production carried two Appinventiv clients — a Recruiter
+Why (2026-09-16): production carried two Globex clients — a Recruiter
 with `companies.view = own` could not see the unowned original when raising
 requirements and created another. Fourteen requirements ended up split
 across the pair.

@@ -4,7 +4,7 @@
 interview from JD x resume; it asks exactly this plan (kind=knowledge_check:
 sections of questions with an answer key) or plays exactly this practice call
 (kind=practice: persona, facts, asks and a pool of objections to draw from).
-First use: LEJC's Teal Kit — Level 1 direct questions, Level 2 objections.
+First use: a client's Teal Kit — Level 1 direct questions, Level 2 objections.
 """
 import sqlalchemy as sa
 from alembic import op

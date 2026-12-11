@@ -29,7 +29,7 @@ class User(Base):
     # HR employee code — continues the Zoho People series (9 digits); assigned by the appointment letter or typed by HR
     employee_code = Column(String(40), nullable=True, unique=True)
     # Attendance is derived from daily timesheet notes. Roles that never write notes (management, accounts,
-    # housekeeping) are marked not tracked so they read as 'not tracked', never 'absent' (Satish 2026-09-19).
+    # housekeeping) are marked not tracked so they read as 'not tracked', never 'absent' (2026-09-19).
     attendance_tracked = Column(Boolean, nullable=False, default=True, server_default="true")
     # Geofenced attendance (GF-01): the office fence this person reports to. Client-site
     # fences come from their active deployments instead (GF-02). Null = no office fence.

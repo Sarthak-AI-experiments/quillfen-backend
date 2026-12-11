@@ -1,7 +1,7 @@
 """Timesheets → Reports (2026-09-18).
 
 People first: the page is about day-to-day activity, attendance and consistency —
-not billing (Satish: "Billable is nothing in our case"). Projects are only an
+not billing (Product owner: "Billable is nothing in our case"). Projects are only an
 activity label. Days are the unit (full = 1, half = ½); hours are never shown.
 
 Two endpoints share one filter vocabulary and one definitions block:

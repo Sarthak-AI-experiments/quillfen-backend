@@ -186,164 +186,6 @@ _SKILLS_GROUPED = {
 }
 
 
-# ── NSS schema ────────────────────────────────────────────────────────────
-_NSS_EXPERIENCE_ITEM = {
-    "type": "object",
-    "properties": {
-        "company":  {
-            "type": "string",
-            "description": "PROJECT NAME only (e.g. 'Retail Loyalty Analytics'). "
-                           "NOT the employer brand and NOT the candidate's role. "
-                           "Employer goes in `location`. If source has no named "
-                           "project, invent a short descriptive label from the work.",
-        },
-        "title":    {"type": "string", "description": "Candidate's role on this engagement."},
-        "start":    {"type": "string"},
-        "end":      {"type": "string"},
-        "location": {"type": "string", "description": "Employer brand, e.g. 'NSS'. Repeat across all projects at the same employer."},
-        "bullets": {
-            "type": "array",
-            "items": {"type": "string"},
-            "description": "4-6 short bullets. Each bullet is one sentence, not a paragraph.",
-        },
-    },
-    "required": ["company", "title", "bullets"],
-    "additionalProperties": False,
-}
-
-NSS_QA_SCHEMA = _envelope(
-    rewritten_props={
-        **_CORE_HEADER_PROPS,
-        "key_achievements": {
-            "type": "array",
-            "items": {"type": "string"},
-            "description": "3-5 short factual highlights for the sidebar 'Key Achievements' "
-                           "block. Quantified wins when the source has numbers; otherwise "
-                           "scope/scale wins like 'Owned migration across 3 verticals' or "
-                           "'Led 4-person QA team'. NEVER invent percentages.",
-        },
-        "skills_grouped": _SKILLS_GROUPED,
-        "experience": {
-            "type": "array",
-            "description": "ALL work history. Each item rendered as a 2×2 mini-table "
-                           "(Project Details / Name + dates / Employer / Role) plus a "
-                           "Responsibilities bullet list. `bullets` MUST be an array, "
-                           "not a paragraph.",
-            "items": _NSS_EXPERIENCE_ITEM,
-        },
-        "education": _EDUCATION,
-        "certifications": {"type": "array", "items": {"type": "string"}},
-    },
-    rewritten_required=["name", "summary", "skills", "experience"],
-)
-
-
-# ── Appinventiv schema (16:9, KRA + Skills grid + per-project page) ──────
-_APPINVENTIV_EXPERIENCE_ITEM = {
-    "type": "object",
-    "properties": {
-        "company":   {
-            "type": "string",
-            "description": "PROJECT NAME only — the named engagement/project. Renders as "
-                           "the 'Project Name' header. DO NOT put the employer brand "
-                           "(e.g. 'Appinventiv', 'TCS') here — that goes in `location`. "
-                           "DO NOT put the candidate's role/title here either. If source "
-                           "has no named project at this employer, invent a short "
-                           "descriptive project label from the actual work.",
-        },
-        "title":     {"type": "string", "description": "Role on the engagement. Renders in the meta block."},
-        "start":     {"type": "string"},
-        "end":       {"type": "string"},
-        "location":  {"type": "string", "description": "Employer brand. Repeat across projects at the same employer."},
-        "summary":   {
-            "type": "string",
-            "description": "1-2 sentence project description. Renders under the Summary heading.",
-        },
-        "team_size": {
-            "type": "integer",
-            "description": "Numeric team size. Omit if not in source.",
-        },
-        "tech": {
-            "type": "array",
-            "items": {"type": "string"},
-            "description": "Tools/frameworks on this engagement. Renders in the right meta-block.",
-        },
-        "bullets": {
-            "type": "array",
-            "items": {"type": "string"},
-            "description": "5-8 short bullets describing responsibilities on this engagement.",
-        },
-    },
-    "required": ["company", "title", "bullets"],
-    "additionalProperties": False,
-}
-
-# Appinventiv has hard caps because each page is fixed-size 16:9 — overflow
-# gets silently truncated. Schema descriptions here MIRROR the prompt limits.
-_APPI_SKILLS_GROUPED = {
-    "type": "array",
-    "description": "EXACTLY 6 categorised rows (template caps at 6). Pick the 6 "
-                   "most JD-relevant categories and merge related ones together. "
-                   "Each row's `value` is a comma-separated string ≤10 words.",
-    "items": {
-        "type": "object",
-        "properties": {
-            "label": {"type": "string"},
-            "value": {"type": "string"},
-        },
-        "required": ["label", "value"],
-        "additionalProperties": False,
-    },
-}
-
-APPINVENTIV_SCHEMA = _envelope(
-    rewritten_props={
-        **_CORE_HEADER_PROPS,
-        "summary_bullets": {
-            "type": "array",
-            "items": {"type": "string"},
-            "description": "10-12 elaborate, full-sentence professional highlights "
-                           "rendered as bullets BELOW the Professional Summary "
-                           "paragraph on page 1. NOT skill chips — each bullet is "
-                           "a complete statement about the candidate's expertise "
-                           "or experience. Examples: '5+ years of experience in "
-                           "full-stack web application development', 'Strong "
-                           "understanding of authentication and authorization "
-                           "(JWT, RBAC)', 'Hands-on experience in REST API "
-                           "development and integration'. Avoid one-word entries.",
-        },
-        "domain_expertise": {
-            "type": "array",
-            "items": {"type": "string"},
-            "description": "EXACTLY 4-5 short industry-domain tags (max 6). e.g. "
-                           "'AdTech', 'Healthcare', 'Logistics & Workforce', 'Web3'. "
-                           "Renders in page-1 right sidebar.",
-        },
-        "key_responsibilities": {
-            "type": "array",
-            "items": {"type": "string"},
-            "description": "EXACTLY 8 KRA one-liners (template caps at 8 — items "
-                           "beyond are dropped). Each item is a one-liner with "
-                           "parenthetical detail, e.g. 'Frontend Development "
-                           "(React.js, Next.js, Component Architecture)'. Merge "
-                           "related responsibilities rather than listing each "
-                           "separately.",
-        },
-        "skills_grouped": _APPI_SKILLS_GROUPED,
-        "experience": {
-            "type": "array",
-            "description": "Each item gets its own page with Project Name header, "
-                           "Summary, Responsibilities bullets, and a right-side "
-                           "meta block. Bullets capped at 8 per project.",
-            "items": _APPINVENTIV_EXPERIENCE_ITEM,
-        },
-        "education": _EDUCATION,
-        "certifications": {"type": "array", "items": {"type": "string"}},
-    },
-    rewritten_required=["name", "summary", "experience"],
-)
-
-
 # ── House schema (plain layout, no graphics) ─────────────────────────────
 _HOUSE_EXPERIENCE_ITEM = {
     "type": "object",
@@ -413,109 +255,13 @@ HOUSE_SCHEMA = _envelope(
 )
 
 
-# ── ZS schema (Candidate Assessment Form + standard resume) ───────────────
-# ZS expects a one-page assessment form followed by a clean resume. The form
-# fields mirror the source docx exactly so recruiters submitting to ZS don't
-# have to retype anything.
-_ZS_ASSESSMENT_FORM = {
-    "type": "object",
-    "description": "Candidate Assessment Form fields rendered on page 1. "
-                   "Leave a field as an empty string when the source resume "
-                   "doesn't provide that information — never fabricate.",
-    "properties": {
-        "full_name":          {"type": "string", "description": "Full legal name (as per Aadhar)."},
-        "gender":             {"type": "string", "description": "'Male' / 'Female' / 'Other' — leave empty if not stated in source."},
-        "skillset":           {"type": "string", "description": "Short phrase summarising the candidate's stack, e.g. 'Power BI, SQL, Data Analytics'."},
-        "total_years":        {"type": "string", "description": "Total years of professional experience, e.g. '2.5 Years'."},
-        "relevant_years":     {"type": "string", "description": "Years of JD-relevant experience, e.g. '2 Years'."},
-        "email":              {"type": "string"},
-        "mobile":             {"type": "string"},
-        "current_company":    {"type": "string"},
-        "notice_period":      {"type": "string", "description": "Notice period in days/weeks if known, else empty."},
-        "availability_date":  {"type": "string", "description": "Date the candidate can join, or 'Immediate'."},
-        "highest_education":  {"type": "string", "description": "Highest qualification, e.g. 'B.E. Computer Science, 2021'."},
-        "current_location":   {"type": "string"},
-        "ready_to_relocate":  {"type": "string", "description": "'Yes' / 'No' / empty if unknown."},
-        "ready_to_shift":     {"type": "string", "description": "'Yes' / 'No' / empty if unknown."},
-        "worked_with_zs":     {"type": "string", "description": "'Yes' / 'No' — typically 'No' unless source says otherwise."},
-        "zs_emp_id":          {"type": "string"},
-        "primary_skill":      {"type": "string", "description": "Top JD-relevant skill, e.g. 'Power BI'."},
-        "secondary_skill_1":  {"type": "string"},
-        "secondary_skill_2":  {"type": "string"},
-        "additional_details": {"type": "string", "description": "Any other useful context for the ZS recruiter (1-2 sentences)."},
-    },
-    "required": ["full_name"],
-    "additionalProperties": False,
-}
-
-_ZS_EXPERIENCE_ITEM = {
-    "type": "object",
-    "properties": {
-        "company":  {"type": "string", "description": "Project name — renders as 'Project: <name>'."},
-        "title":    {"type": "string"},
-        "start":    {"type": "string"},
-        "end":      {"type": "string"},
-        "location": {"type": "string", "description": "Employer brand (e.g. 'NICE SOFTWARE SOLUTIONS PVT LTD'). Used to group projects under one company header."},
-        "summary":  {"type": "string", "description": "1-3 sentence project description rendered under 'Description:'."},
-        "tech": {
-            "type": "array",
-            "items": {"type": "string"},
-            "description": "Tools/frameworks for this project; rendered as a 'Tech Stack:' line below Responsibilities.",
-        },
-        "bullets": {
-            "type": "array",
-            "items": {"type": "string"},
-            "description": "5-10 Responsibilities bullets per project. One sentence each.",
-        },
-    },
-    "required": ["company", "bullets"],
-    "additionalProperties": False,
-}
-
-ZS_SCHEMA = _envelope(
-    rewritten_props={
-        **_CORE_HEADER_PROPS,
-        "assessment_form": _ZS_ASSESSMENT_FORM,
-        "skills_grouped": {
-            "type": "array",
-            "description": "Skill Set table rows. Use these EXACT labels (one row each, in this order): "
-                           "'Technologies', 'Technical Skills', 'OS', 'Tools', 'Frameworks', 'Databases'. "
-                           "Use 'NA' for rows the source has no information about. value is a "
-                           "comma-separated string.",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "label": {"type": "string"},
-                    "value": {"type": "string"},
-                },
-                "required": ["label", "value"],
-                "additionalProperties": False,
-            },
-        },
-        "experience": {
-            "type": "array",
-            "description": "Work history. Group multiple projects at the same employer by "
-                           "repeating the same `location` (employer brand). Each item is "
-                           "one project block.",
-            "items": _ZS_EXPERIENCE_ITEM,
-        },
-        "education": _EDUCATION,
-        "certifications": {"type": "array", "items": {"type": "string"}},
-    },
-    rewritten_required=["name", "assessment_form", "skills_grouped", "experience"],
-)
-
-
 # Registry indexed by template_code. add new templates here.
 TEMPLATE_SCHEMAS: dict[str, dict] = {
-    "nss_qa": NSS_QA_SCHEMA,
-    "appinventiv": APPINVENTIV_SCHEMA,
     "house": HOUSE_SCHEMA,
-    "zs": ZS_SCHEMA,
 }
 
 # Backwards-compat alias for any callers still importing the old name.
-RESUME_JSON_SCHEMA = NSS_QA_SCHEMA
+RESUME_JSON_SCHEMA = HOUSE_SCHEMA
 
 
 BASE_SYSTEM_PROMPT = """You are an expert technical recruiter and resume editor.
@@ -590,8 +336,8 @@ NOW THE TASKS
        • `company`  = the PROJECT NAME ONLY. e.g. "Retail Customer Loyalty Analytics",
                       "Medicine Dashboard", "Cloud Migration Programme". This is the
                       project the candidate worked on — NOT the employer.
-                      DO NOT put the employer brand (e.g. "Infosys", "NSS", "TCS",
-                      "Appinventiv", "NICE SOFTWARE SOLUTIONS") in `company`.
+                      DO NOT put the employer brand (e.g. "Infosys", "TCS",
+                      "Wipro", "TECH MAHINDRA LIMITED") in `company`.
                       DO NOT put the candidate's role/title (e.g. "DevOps Engineer",
                       "Senior Consultant") in `company`.
                       If the source has work at an employer with no named project,
@@ -599,8 +345,8 @@ NOW THE TASKS
                       (e.g. "Cloud Infrastructure & CI/CD Automation", "Enterprise
                       Build & Release Operations") — NEVER fall back to the employer
                       name or the role title here.
-       • `location` = the EMPLOYER BRAND (e.g. "NSS", "Infosys", "Appinventiv",
-                      "NICE SOFTWARE SOLUTIONS PVT LTD"). Repeat the same employer
+       • `location` = the EMPLOYER BRAND (e.g. "Infosys", "TCS", "Wipro",
+                      "TECH MAHINDRA LIMITED"). Repeat the same employer
                       string across all projects done at that employer — the template
                       uses it to group projects under one company header.
        • `title`    = the candidate's role on that engagement (e.g. "Senior QA Engineer",
@@ -646,75 +392,6 @@ Return strict JSON matching the schema. No prose outside the JSON.
 
 
 # ── Template-specific addenda ────────────────────────────────────────────
-NSS_QA_ADDENDUM = """
-TEMPLATE: NSS QA / Engineering
-Layout you are populating:
-  - Page 1: name + role band; left sidebar (orange labels) with Total Experience,
-    Education, Key Achievements, Technical and functional expertise; right column
-    with Profile + Professional expertise + Technical Skills table.
-  - Page 2+: each `experience` item rendered as a 2×2 mini-table (Project Details
-    | Project Name + dates | Employer Name | Role) followed by Responsibilities
-    + bulleted list.
-
-Fields YOU SHOULD POPULATE for this template:
-  - key_achievements: 3-5 short factual highlights (sidebar block).
-  - skills_grouped: 5-9 categorised rows for the Technical Skills table.
-  - experience.bullets: 4-6 short bullets per role, distributed evenly.
-  - experience.location: usually employer brand (e.g. "NSS").
-"""
-
-APPINVENTIV_ADDENDUM = """
-TEMPLATE: Appinventiv (16:9 landscape, multi-page)
-Layout you are populating:
-  - Page 1: large name + Position + Experience header row; Professional Summary
-    section with summary paragraph + summary bullets; right sidebar "Domain
-    Expertise".
-  - Page 2: KRA (Key Responsibility Area) two-column grid + Skills two-column
-    grid — BOTH ON THE SAME 16:9 PAGE.
-  - Page 3+: ONE PAGE PER experience item — Project Name header, Summary block,
-    Responsibilities bullets, right-side meta-block (Team Size / Tech Stack).
-
-HARD LIMITS — content beyond these is DROPPED by the template, so
-prioritise ruthlessly. Pick the items that best position the candidate for
-the JD. The template has fixed 16:9 pages; overflow is silently truncated.
-
-  - domain_expertise:    EXACTLY 4-5 items (max 6).
-  - summary_bullets:     EXACTLY 10-12 ELABORATE professional-statement bullets
-    rendered below the Summary paragraph on page 1. These are NOT skill names
-    or chips — each is a complete sentence describing the candidate's
-    expertise/experience. Examples:
-      ✅ "5+ years of experience in full-stack web application development"
-      ✅ "Strong understanding of authentication and authorization (JWT, RBAC)"
-      ✅ "Expertise in performance optimization (lazy loading, code splitting,
-          memoization)"
-      ❌ "Python"   ← too short, this belongs in skills_grouped
-      ❌ "AWS"      ← too short, this belongs in skills_grouped
-    Each bullet should read as a hiring-pitch line about THIS candidate.
-  - key_responsibilities: EXACTLY 8 items (max — template caps at 8). Lay
-    them out so 4 land in column-1 and 4 in column-2. Each is a one-liner
-    with parenthetical detail, e.g.
-      "Frontend Development (React.js, Next.js, Component Architecture)".
-  - skills_grouped:      EXACTLY 6 rows (max — template caps at 6). Pick the
-    6 most JD-relevant categories. Each row's `value` is a comma-separated
-    string and should be at most ~10 words so it fits the column width.
-    Example labels: "Programming & Scripting", "Big Data & Processing",
-    "Cloud Platforms", "Databases", "Streaming", "DevOps & MLOps".
-  - experience.bullets:  4-8 bullets per project (template caps at 8 per page).
-
-Other per-experience fields:
-  - experience.summary:   1-2 sentence engagement description (1-2 lines).
-  - experience.team_size: integer if known, omit otherwise.
-  - experience.tech:      array of tech used (renders comma-joined; keep ≤12 items).
-
-Because of the hard limits above, MERGE related items rather than listing
-them all. e.g. instead of "Frontend Development", "React.js Architecture",
-"Component Library Design" as three KRAs, combine into a single
-"Frontend Development (React.js, Next.js, Component Architecture)". Same
-for skill groups — combine "Caching" into a related row rather than spending
-one of your 6 rows on it.
-"""
-
-
 HOUSE_ADDENDUM = """
 TEMPLATE: House (plain, no graphics)
 Layout you are populating:
@@ -818,90 +495,13 @@ sidebar. Don't generate fields the template doesn't render.
 """
 
 
-ZS_ADDENDUM = """
-TEMPLATE: ZS (Candidate Assessment Form + Resume)
-Layout you are populating:
-  - Page 1 — Candidate Assessment Form: a 2-column key/value table the ZS
-    recruiter reads first. You MUST populate `assessment_form` with as many
-    fields as the source supports. Fields you don't have in source: leave
-    as empty string. Never fabricate (no made-up phone numbers, emails,
-    notice periods, employee IDs).
-  - Page 2+ — Resume body: centred header (name / role / location),
-    Professional Summary (one rendered bullet), Skill Set table with the
-    FIXED row labels below, then Work Experience grouped by employer with
-    each project as a sub-block.
-
-Fields YOU SHOULD POPULATE:
-
-  assessment_form:
-    - full_name, email, mobile, current_location: from the source resume.
-    - gender: only if stated in the source; otherwise leave empty.
-    - skillset: short comma-separated phrase summarising the candidate's
-      stack (e.g. "Power BI, SQL, Data Analytics").
-    - total_years: total professional experience (round to nearest 0.5 yr).
-    - relevant_years: subset of total that is JD-relevant.
-    - current_company: most recent employer brand.
-    - notice_period, availability_date, ready_to_relocate, ready_to_shift:
-      leave empty unless the source resume states them.
-    - highest_education: degree + institution + year if available.
-    - worked_with_zs: "No" unless source says otherwise.
-    - zs_emp_id: leave empty unless worked_with_zs == "Yes".
-    - primary_skill: the SINGLE most JD-aligned skill, e.g. "Power BI".
-    - secondary_skill_1, secondary_skill_2: next two JD-aligned skills.
-    - additional_details: 1-2 sentences of useful context for the recruiter.
-
-  skills_grouped (Skill Set table on page 2): EXACTLY these 6 rows IN THIS
-  ORDER, even if the value is empty or "NA":
-      1. label="Technologies",     value=primary stack (e.g. "Power BI, SQL")
-      2. label="Technical Skills", value=other technical skills not covered
-         elsewhere; if nothing meaningful, use "NA"
-      3. label="OS",               value=operating systems (e.g. "MS Windows")
-      4. label="Tools",            value=tools (e.g. "JIRA, MS-Word, MS-Excel")
-      5. label="Frameworks",       value=frameworks or "NA"
-      6. label="Databases",        value=databases (e.g. "MySQL, MS SQL Server")
-
-  experience: every project the candidate has worked on, in REVERSE
-  CHRONOLOGICAL order. Each item needs:
-    - company: the PROJECT NAME ONLY (e.g. "Retail Customer Loyalty
-      Analytics", "Medicine Dashboard", "GDS Helpdesk"). This renders as
-      "Project: <name>" in the output.
-      DO NOT put the candidate's job title / role (e.g. "DevOps Engineer",
-      "Senior Consultant") here — the title belongs in `title`.
-      DO NOT put the employer brand here — that belongs in `location`.
-      If the source resume describes a role with no named project, invent a
-      short descriptive project label from the work itself (e.g. "Cloud
-      Infrastructure & CI/CD Automation", "Enterprise Build & Release
-      Operations") — NEVER fall back to the role title.
-    - title: the candidate's role at this engagement (e.g. "DevOps
-      Engineer", "Senior Power BI Developer"). Optional.
-    - location: employer brand (e.g. "NICE SOFTWARE SOLUTIONS PVT LTD").
-      REPEAT the same employer string for all projects under that company —
-      the template uses it to draw one company header per group.
-    - start / end: employer-level dates are fine; per-project dates if you
-      have them. Use "Present" for ongoing.
-    - summary: 2-3 sentence project description (renders under "Description:").
-    - bullets: 5-10 Responsibilities bullets. One sentence each, action-led,
-      JD-aligned. ARRAY not paragraph.
-    - tech: array of tools/frameworks used on this project.
-
-  summary: single 2-4 sentence Professional Summary paragraph.
-
-DO NOT generate fields the ZS template doesn't render (no key_achievements,
-no domain_expertise, no summary_bullets, no KRA list). The template will
-silently ignore them and you'll waste tokens.
-"""
-
-
 TEMPLATE_PROMPTS: dict[str, str] = {
-    "nss_qa":      BASE_SYSTEM_PROMPT + "\n\n" + NSS_QA_ADDENDUM,
-    "appinventiv": BASE_SYSTEM_PROMPT + "\n\n" + APPINVENTIV_ADDENDUM,
-    "house":      BASE_SYSTEM_PROMPT + "\n\n" + HOUSE_ADDENDUM,
-    "zs":          BASE_SYSTEM_PROMPT + "\n\n" + ZS_ADDENDUM,
+    "house": BASE_SYSTEM_PROMPT + "\n\n" + HOUSE_ADDENDUM,
 }
 
 
-# Backwards-compat: any code still importing SYSTEM_PROMPT gets NSS variant.
-SYSTEM_PROMPT = TEMPLATE_PROMPTS["nss_qa"]
+# Backwards-compat: any code still importing SYSTEM_PROMPT gets the house variant.
+SYSTEM_PROMPT = TEMPLATE_PROMPTS["house"]
 
 
 REFINE_SYSTEM_PROMPT = """You are continuing a resume rewrite. The first pass produced
@@ -1165,10 +765,10 @@ def _call_gemini_impl(*, system: str, user: str, model: str, schema: dict) -> di
 
 
 def _resolve_template(template_code: Optional[str]) -> tuple[str, dict]:
-    """Look up the prompt + schema for a template_code. Falls back to nss_qa."""
-    code = template_code or "nss_qa"
-    prompt = TEMPLATE_PROMPTS.get(code) or TEMPLATE_PROMPTS["nss_qa"]
-    schema = TEMPLATE_SCHEMAS.get(code) or TEMPLATE_SCHEMAS["nss_qa"]
+    """Look up the prompt + schema for a template_code. Falls back to house."""
+    code = template_code or "house"
+    prompt = TEMPLATE_PROMPTS.get(code) or TEMPLATE_PROMPTS["house"]
+    schema = TEMPLATE_SCHEMAS.get(code) or TEMPLATE_SCHEMAS["house"]
     return prompt, schema
 
 

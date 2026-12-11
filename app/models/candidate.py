@@ -19,9 +19,6 @@ class Candidate(Base):
     # Last 10 digits of primary_phone, kept in step by normalize_phone(). The
     # raw column can't match across vendors ("+91 98765 43210" vs "9876543210").
     phone_norm = Column(String, nullable=True)
-    # A partner's own id for this person (the /api/v1 caller's key — LEJC
-    # sends their account email). Matched before email and phone.
-    external_id = Column(String, nullable=True, index=True)
     current_title = Column(String, nullable=True)
     current_company = Column(String, nullable=True)
     location = Column(String, nullable=True)

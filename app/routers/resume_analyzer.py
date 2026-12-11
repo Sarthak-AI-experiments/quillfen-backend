@@ -295,7 +295,7 @@ def get_template_mapping(
     _: dict = Depends(require("resume_analyzer", "view")),
 ):
     """Every client and the template its resumes are built with. One template
-    serves many clients (Persistent + Nice → NSS); unmapped clients fall back
+    serves many clients (e.g. two clients sharing one template); unmapped clients fall back
     to the house template at run time."""
     return _template_mapping(db)
 

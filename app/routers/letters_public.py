@@ -1,7 +1,7 @@
 """Employee's letter page (public, magic-link token): read the appointment or increment letter and acknowledge it.
 
 Same shape as offers_public: JWT proves the link, the row decides. The link only ever went to the employee's own
-address, so possessing it is the identity check — no email code (Satish, 2026-09-17). Acknowledging an increment
+address, so possessing it is the identity check — no email code (2026-09-17). Acknowledging an increment
 with a new designation updates the employee record.
 """
 from __future__ import annotations

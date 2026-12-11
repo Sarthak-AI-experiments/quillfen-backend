@@ -442,7 +442,7 @@ def import_workbook(
     users = db.query(User).filter(User.active.is_(True)).all()
 
     def _dist(a: str, b: str) -> int:
-        # Small edit distance — enough to bridge Meynesh/Maynesh-grade
+        # Small edit distance — enough to bridge Ramesh/Rameshh-grade
         # spelling drift between a tab name and an account.
         if abs(len(a) - len(b)) > 2:
             return 3
@@ -526,7 +526,7 @@ def export_leads(
 # ── Outreach: email from the row ─────────────────────────────────────────────
 # Cold email that looks written, not designed: plain paragraphs, the BD's
 # name, a one-line unsubscribe footer. Sent as the BD via the product identity
-# (one@) with replies to the team inbox (bd@) — Satish's call, 2026-08-31.
+# (one@) with replies to the team inbox (bd@) — 2026-08-31.
 
 _DAILY_CAP = 50
 _RESEND_DAYS = 14
@@ -538,7 +538,7 @@ STAGE_ORDER = {s: i for i, s in enumerate(STAGES)}
 
 _DEFAULT_OUTREACH = {
     # own = From/Reply-To are the BD (priyam.jain@…); shared = one@ with the BD's
-    # name and replies to bd@ (Satish, 2026-09-03: "BDs own address").
+    # name and replies to bd@ (2026-09-03: "BDs own address").
     "sender_policy": "own",
     "cc_bd": True,
     "daily_cap": 50,
@@ -1213,7 +1213,7 @@ def convert_lead(
         if not (l.company or l.name):
             raise HTTPException(status_code=400, detail="Nothing to name the client after")
         # A client of that name already on the books is THE client — link to
-        # it rather than minting a duplicate (the Appinventiv lesson, 2026-09-16).
+        # it rather than minting a duplicate (a duplicate-client lesson, 2026-09-16).
         from app.services.company_names import find_same_name
         wanted = " ".join((l.company or l.name).split())
         c = find_same_name(db, "client", wanted)
@@ -1272,7 +1272,7 @@ def team_add(
         db.add(BdTeamMember(user_id=user_id, added_by=current["id"]))
     # One gesture, both effects: the tab AND own-scope access. Without the
     # grant, a new BD gets a tab pointing at a section they cannot open
-    # (exactly what happened to Priyam, 2026-09-01).
+    # (this happened in production, 2026-09-01).
     from app.models.permission import PermissionSet, UserPermissionSet
     grant = db.query(PermissionSet).filter(PermissionSet.id == "bd-member-own-leads").first()
     if grant and not db.query(UserPermissionSet).filter(

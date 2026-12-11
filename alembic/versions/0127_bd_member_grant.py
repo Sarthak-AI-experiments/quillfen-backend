@@ -1,11 +1,11 @@
 """BD members get own-scope leads access.
 
-Priyam logged in and had no Sales section: her base profile never granted
+A BD member logged in and had no Sales section: their base profile never granted
 leads at all — before the scope guards, the sheet was only ever viewed
-through Satish's login, so the gap was invisible. Same mechanism as Ravi and
-Satyam (0126): an additive permission set, so base profiles stay HR's.
+through the product owner's login, so the gap was invisible. Same mechanism as the BD lead and
+the BD head (0126): an additive permission set, so base profiles stay HR's.
 Assigned to everyone currently on the lead team; the merge takes the maximum,
-so Ravi's team and Satyam's all grants are unaffected. Future BDs get this
+so the BD lead's team and the BD head's all grants are unaffected. Future BDs get this
 set the moment they're added to the lead team (see users router hook), or via
 a real BD Member profile when one is created in the UI.
 """

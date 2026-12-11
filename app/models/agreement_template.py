@@ -3,16 +3,16 @@
 Mirrors ResumeTemplate (models/bench.py): a metadata row plus the .docx in S3,
 rendered through the same `docxtpl` path. Admin-uploaded rather than embedded
 in the repo because these are legal documents that get revised — the versions
-Satish supplied on 2026-08-29 were themselves dated that day. Legal should be
+The product owner supplied on 2026-08-29 were themselves dated that day. Legal should be
 able to swap a clause without a deploy.
 
-Resolution is two-level and deliberately shallow (Satish, 2026-08-29: "a system
+Resolution is two-level and deliberately shallow (2026-08-29: "a system
 default and a single custom is fine"): a vendor-specific template if one
 exists, otherwise the system default. No layering, nothing to reason about, and
 "reset to standard" is just deleting the custom row — the default is never
 touched by customising, so it is always there to fall back to.
 
-Draft and published are separate states (Satish, 2026-08-29). There is ONE
+Draft and published are separate states (2026-08-29). There is ONE
 draft per kind and saving overwrites it, so editing mid-sentence does not mint
 a version every keystroke. Publishing turns the draft into a new numbered
 version, and only published rows are ever `active` — a half-finished edit must

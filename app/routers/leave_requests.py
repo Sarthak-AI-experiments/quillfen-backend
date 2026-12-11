@@ -213,7 +213,7 @@ def apply_leave(data: LeaveRequestCreate, db: Session = Depends(get_db), current
             ),
         )
 
-    # Beyond-quota is never blocked (warn-don't-block, Satish 2026-08-30):
+    # Beyond-quota is never blocked (warn-don't-block, 2026-08-30):
     # at approval the excess classifies as unpaid (LOP) automatically. The
     # preview endpoint shows the applicant the projection before they submit.
 
@@ -669,7 +669,7 @@ def decide(request_id: str, data: LeaveDecision, db: Session = Depends(get_db), 
         applicant = db.query(User).filter(User.id == r.user_id).first()
         if applicant and current["id"] in (applicant.manager_id, applicant.secondary_manager_id):
             is_assigned = True
-    # Q4 (Satish, 2026-08-30): the approver set is the manager OR any
+    # Q4 (2026-08-30): the approver set is the manager OR any
     # HR-profile user — HR can clear the queue directly, so month-close never
     # dead-ends on an unavailable manager.
     if not is_assigned and not is_admin:
@@ -908,7 +908,7 @@ def calendar_events(
     calendar component can render them as blocks.
 
     Critically: **pending leaves are returned by default**. The user's
-    complaint was "Nikita applied a leave, it isn't visible" — the cause
+    complaint was "my colleague applied a leave, it isn't visible" — the cause
     was status filtering. Surfacing pending leaves with an amber colour
     fixes that without changing approval semantics.
 
@@ -1072,7 +1072,7 @@ def team_overview(db: Session = Depends(get_db), current: dict = Depends(require
         reports = db.query(User).filter(User.active == True).all()  # noqa: E712
     else:
         # Secondary managers see their dotted-line reports here too — same
-        # weight as the primary line (Satish 2026-09-02).
+        # weight as the primary line (2026-09-02).
         reports = db.query(User).filter(
             or_(User.manager_id == current["id"], User.secondary_manager_id == current["id"]),
             User.active == True,  # noqa: E712

@@ -1,6 +1,6 @@
 """Leave ledger — grants, consumption and adjustments as events (Phase 2).
 
-The rules this encodes (Satish, 2026-08-30):
+The rules this encodes (2026-08-30):
   - 1 PL accrues per month (annual quota ÷ 12), Jan–Dec cycle.
   - Joined on or before the 7th → that month's grant; the 8th or later → next
     month is the first grant.

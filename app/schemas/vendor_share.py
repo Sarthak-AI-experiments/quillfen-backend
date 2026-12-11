@@ -63,7 +63,7 @@ class VendorAgreement(BaseModel):
 class VendorAgreementsOut(BaseModel):
     """Both agreements plus whether the vendor is clear to work.
 
-    `blocking` is always false — Satish's call is to warn, never block: work
+    `blocking` is always false — the product owner's call is to warn, never block: work
     sometimes moves before paperwork, and blocking pushes people back to
     personal email where nothing is tracked.
     """

@@ -2,7 +2,7 @@
 
 Routine status — joined, not joined, invite expired — goes to the recruiter
 who scheduled it, not their managers: managers were getting 2–3 emails per
-candidate (Yash Rana, 2026-10-05). Outcomes still reach managers."""
+candidate (2026-10-05). Outcomes still reach managers."""
 import sys
 from pathlib import Path
 

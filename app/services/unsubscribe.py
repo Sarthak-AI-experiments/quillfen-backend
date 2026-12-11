@@ -1,6 +1,6 @@
 """One-click unsubscribe for external recipients.
 
-External mail only (Satish, 2026-08-29): colleagues manage internal
+External mail only (2026-08-29): colleagues manage internal
 notifications in Settings, where they can turn kinds off individually — an
 unsubscribe-everything link would be a worse tool for them.
 

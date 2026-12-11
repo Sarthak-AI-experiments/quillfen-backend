@@ -1,6 +1,6 @@
 """Candidates are told how to join before they join: laptop/PC, Chrome, mic
 check passing — in the invite email and in the notice they accept. A phone
-mic that the browser captured as pure silence (LEJC, 2026-11-16) is why."""
+mic that the browser captured as pure silence (field report, 2026-11-16) is why."""
 import sys
 from pathlib import Path
 from types import SimpleNamespace

@@ -1,4 +1,4 @@
-"""Public careers page — candidates apply on enabled requirements (Sarthak 2026-09-22).
+"""Public careers page — candidates apply on enabled requirements (2026-09-22).
 
 1. job_descriptions.apply_enabled / apply_opened_at — the recruiter's switch. Only
    OPEN requirements with the switch on are listed at /apply.

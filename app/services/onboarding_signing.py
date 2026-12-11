@@ -88,7 +88,7 @@ def _make_signature_overlay(
     margin = 22 * mm
     top = page_h - margin - 10 * mm   # top of sign-block content area
 
-    y_name   = top - 14 * mm          # "Name: Sarthak Khurana" line
+    y_name   = top - 14 * mm          # "Name: Rahul Verma" line
     y_box_top = y_name - 7 * mm       # top of 20mm sign box
     y_date   = y_box_top - 22 * mm    # "Signed on:" line
 

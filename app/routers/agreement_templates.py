@@ -328,7 +328,7 @@ def _docx_to_html(blob: bytes) -> str:
 
 # ── Editing ─────────────────────────────────────────────────────────────────
 # One draft per kind that saving overwrites, and publishing mints a numbered
-# version (Satish, 2026-08-29). Versions exist only for PUBLISHED templates, so
+# version (2026-08-29). Versions exist only for PUBLISHED templates, so
 # editing mid-sentence does not fill the history with keystrokes.
 
 def _draft_for(db: Session, kind: str, vendor_id: str | None = None):

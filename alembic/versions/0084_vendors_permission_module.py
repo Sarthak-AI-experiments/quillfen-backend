@@ -4,7 +4,7 @@ Talent → Vendors was gated on `companies`, so anyone who could see clients
 could see the vendor directory — and vendor rates are commercially sensitive
 in a way client records are not.
 
-Satish, 2026-08-28: "Vendors will be only accessible to Recruiters and
+2026-08-28: "Vendors will be only accessible to Recruiters and
 Managers and Admins."
 
 The grants below mirror how each profile already works elsewhere:

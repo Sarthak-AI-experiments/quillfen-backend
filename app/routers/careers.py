@@ -1,4 +1,4 @@
-"""Careers page — public, no login (Sarthak 2026-09-22).
+"""Careers page — public, no login (2026-09-22).
 
 Candidates browse the requirements a recruiter switched on (`apply_enabled`,
 status open) at /apply and apply with a resume. An application becomes an
@@ -186,7 +186,7 @@ _SEP = r"\s*(?:[-–—|:/@]|\bfor\b|\bat\b|\bwith\b)\s*"
 
 def _name_variants(names) -> list[str]:
     """A client shows up as its full name and as its first distinctive word
-    ("Incture Technologies Pvt Ltd" → also "Incture"). Generic words alone
+    ("Vandelay Industries Pvt Ltd" → also "Vandelay"). Generic words alone
     ("Global", "Systems") never count."""
     generic = {"the", "and", "of", "global", "systems", "technologies", "technology", "solutions", "services",
                "software", "labs", "group", "inc", "ltd", "llc", "pvt", "private", "limited", "corp", "co", "india"}
@@ -199,21 +199,21 @@ def _name_variants(names) -> list[str]:
         first = re.split(r"[\s,.-]+", n)[0]
         if len(first) >= 4 and first.lower() not in generic:
             out.append(first)
-    # longest first so "Incture Technologies" is removed before "Incture"
+    # longest first so "Vandelay Technologies" is removed before "Vandelay"
     return sorted(set(out), key=len, reverse=True)
 
 
 def public_title(title: str, client_names) -> str:
     """Strip a client's name out of a requirement title: "Java Developer -
-    Incture" → "Java Developer"; "Incture: AI Engineer" → "AI Engineer";
-    "AI Engineer (Nexturn)" → "AI Engineer". Leaves the title alone when the
+    Vandelay" → "Java Developer"; "Vandelay: AI Engineer" → "AI Engineer";
+    "AI Engineer (Hooli)" → "AI Engineer". Leaves the title alone when the
     client isn't in it. Never returns empty — falls back to the original."""
     t = title or ""
     for name in _name_variants(client_names):
         esc = re.escape(name)
-        t2 = re.sub(r"\s*[\(\[]\s*" + esc + r"\s*[\)\]]", "", t, flags=re.I)         # (Nexturn)
-        t2 = re.sub(_SEP + esc + r"(?=$|" + _SEP + r")", "", t2, flags=re.I)              # " - Nexturn" at the end / before another sep
-        t2 = re.sub(r"^" + esc + _SEP, "", t2, flags=re.I)                                   # "Nexturn: …"
+        t2 = re.sub(r"\s*[\(\[]\s*" + esc + r"\s*[\)\]]", "", t, flags=re.I)         # (Hooli)
+        t2 = re.sub(_SEP + esc + r"(?=$|" + _SEP + r")", "", t2, flags=re.I)              # " - Hooli" at the end / before another sep
+        t2 = re.sub(r"^" + esc + _SEP, "", t2, flags=re.I)                                   # "Hooli: …"
         t2 = re.sub(r"\b" + esc + r"\b", "", t2, flags=re.I)                               # anywhere else
         t = t2
     t = re.sub(r"\s{2,}", " ", t).strip(" -–—|:/@,")

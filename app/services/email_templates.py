@@ -95,7 +95,7 @@ def render_notification(
     unsubscribe_url: Optional[str] = None,
     # External mail from a specific legal entity: {name, logo_url, footer}.
     # Default is the Acme Software mark; offers/letters from Acme Solutions
-    # pass theirs (Satish 2026-09-16: "the email contains some other logo").
+    # pass theirs (2026-09-16: "the email contains some other logo").
     brand: Optional[dict] = None,
 ) -> tuple[str, str]:
     """Returns (html, text) for one notification email."""

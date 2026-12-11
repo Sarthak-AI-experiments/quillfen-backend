@@ -1,4 +1,4 @@
-"""Retention Bonus reads as fixed monthly pay from day one (Satish 2026-09-17), repayable within the retention period."""
+"""Retention Bonus reads as fixed monthly pay from day one (2026-09-17), repayable within the retention period."""
 from alembic import op
 import sqlalchemy as sa
 

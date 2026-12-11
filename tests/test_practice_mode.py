@@ -14,7 +14,7 @@ def _sess(**over):
     bp = {
         "mode": "practice", "language": "Hindi", "scenario": "a volunteer calls a mandir trustee",
         "persona": {"name": "Mehta ji", "role": "trustee of a Jain mandir", "temperament": "busy, polite", "gender": "male", "opening_line": "जय जिनेन्द्र, कौन बोल रहा है?"},
-        "pitch_points": [{"key": "not-govt", "text": "LEJC is independent, not government", "importance": "must"}],
+        "pitch_points": [{"key": "not-govt", "text": "ABCD is independent, not government", "importance": "must"}],
         "asks": [{"key": "pravachan", "text": "a line from Maharaj Saheb after pravachan"}],
         "topics": [
             {"key": "already-jain", "label": "We already write Jain", "why": "explain the habit problem",
@@ -130,7 +130,7 @@ def test_sequential_pool_reaches_its_last_stage_in_a_short_call():
 
 def test_thanks_is_not_goodbye_but_hanging_up_is():
     from app.services.practice import caller_said_goodbye
-    assert not caller_said_goodbye("... हर जैन की सही गिनती हो। धन्यवाद।")
+    assert not caller_said_goodbye("... हर नागरिक की सही गिनती हो। धन्यवाद।")
     assert not caller_said_goodbye("thank you")
     assert not caller_said_goodbye("जय जिनेन्द्र, नमस्कार")
     assert caller_said_goodbye("ठीक है, फिर बात करते हैं, bye")
@@ -217,7 +217,7 @@ def test_a_staged_plan_reports_unreached_rounds_too():
 
 
 def test_a_30_minute_combined_call_moves_through_all_three_rounds():
-    """The LEJC combined plan's shape: answer-following pacing, three stages at
+    """The ABCD combined plan's shape: answer-following pacing, three stages at
     30/40/30. Whatever the caller's speed, Round 2 starts by ~8.5 min, Round 3
     by ~19.5 min, and the stage order is never broken."""
     from app.services.practice import (FIRST_OBJECTION_AFTER_SEC, NO_OBJECTIONS_IN_LAST_SEC, fixed_practice_plan,

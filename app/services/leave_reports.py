@@ -120,7 +120,7 @@ def leave_summary(
         "rows": [
           {
             "user_id": "...",
-            "name": "Nikita Sharma",
+            "name": "Pooja Nair",
             "email": "...",
             "department": "Engineering",
             "by_type": {

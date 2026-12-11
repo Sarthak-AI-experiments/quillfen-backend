@@ -40,7 +40,7 @@ def _validate_profile(db: Session, profile_id: Optional[str]) -> Optional[str]:
 
 def _sync_bd_team(db, user_id: str, profile_id: str | None) -> None:
     """HR assigns a leads-granting profile -> the person gets their tab on the
-    living sheet automatically (Satish, 2026-09-01). One direction only:
+    living sheet automatically (2026-09-01). One direction only:
     removing someone from the lead team is a deliberate act on Lead Settings,
     never a side effect of a profile tweak."""
     if not profile_id:

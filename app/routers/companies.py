@@ -73,7 +73,7 @@ def _require_type(db: Session, user_id: str, company_type: str | None, action: s
 
     This router serves clients, leads and vendors from one table. Vendors are
     governed by the `vendors` module (recruiters' directory, commercially
-    sensitive rates — Satish, 2026-08-28); clients and leads by `companies`
+    sensitive rates — 2026-08-28); clients and leads by `companies`
     (the sales side). Until 2026-09-16 every route ALSO demanded `companies`,
     so Recruiters had to hold client write grants just to work vendors — and
     HR could edit client records through that door. Now exactly one module
@@ -205,7 +205,7 @@ def company_options(
 ):
     """Names for pickers (requirement form, engagements) — id + name only.
 
-    Recruiters hold no `companies` grant at all (Satish, 2026-09-16: they
+    Recruiters hold no `companies` grant at all (2026-09-16: they
     should not see the Sales section, only client names in dropdowns), so
     client names are open to every signed-in employee: they already appear
     on every requirement and deployment. Vendors stay behind `vendors.view`

@@ -296,7 +296,7 @@ def process_message(db: Session, raw: bytes, s3_key: str) -> dict:
                  "contact": share.contact_email},
     )
 
-    # The whole requirement team, not just whoever floated it (Satish,
+    # The whole requirement team, not just whoever floated it (
     # 2026-08-28) — and on a vendor kind, so it can be tuned in Notification
     # Studio separately from ordinary submissions.
     notify_vendor_reply(

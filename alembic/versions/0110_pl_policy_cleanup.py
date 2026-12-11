@@ -1,7 +1,7 @@
 """PL policy: 12 a year, one a month — and retire the legacy leave types.
 
 The PL type was configured 18/year granted upfront-yearly with a carry cap of
-30; the actual policy (confirmed by Satish) is 12/year accruing one per month,
+30; the actual policy (confirmed by the product owner) is 12/year accruing one per month,
 with the remainder encashed each January. Team members were seeing "18
 entitled" and asking why.
 

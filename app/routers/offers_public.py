@@ -136,7 +136,7 @@ def send_otp(body: TokenIn, request: Request, db: Session = Depends(get_db)):
 class RespondIn(BaseModel):
     token: str
     decision: str                                  # accepted | declined
-    otp: Optional[str] = Field(None, min_length=6, max_length=6)   # no longer required (Satish 2026-09-17): the emailed link is the identity
+    otp: Optional[str] = Field(None, min_length=6, max_length=6)   # no longer required (2026-09-17): the emailed link is the identity
     typed_name: Optional[str] = Field(None, max_length=200)
     note: Optional[str] = Field(None, max_length=1000)
 

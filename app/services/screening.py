@@ -673,7 +673,7 @@ def session_is_live(sess: ScreeningSession, now=None) -> bool:
     every turn, and the coding stage, which is silent between start and
     submit — so an open challenge (started, not submitted, within 2h) counts
     as live even when updated_at is stale. Deploy guard, the finalize door and
-    the Parked pill all read this one rule (Satish 2026-09-02: a coding round
+    the Parked pill all read this one rule (2026-09-02: a coding round
     was running while we were about to deploy)."""
     from datetime import datetime, timedelta, timezone
     if sess.status != "in_progress":

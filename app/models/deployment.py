@@ -6,7 +6,7 @@ person is now WORKING, from when, at what rate, under which SOW, or when it
 ends. Bench/Deployed reads `users.is_on_bench`, which only covers Acme's own
 employees, so vendor contractors were invisible.
 
-Satish's rules (2026-08-29), and the reasons they shape the schema:
+The product owner's rules (2026-08-29), and the reasons they shape the schema:
 
   ONE ROW PER PERSON PER DEPLOYMENT. Not per person: the same contractor gets
   redeployed, and each deployment has its own dates, rate and paperwork.
@@ -85,12 +85,12 @@ class Deployment(Base):
 
     onboarding_date = Column(Date, nullable=True)
     billing_start = Column(Date, nullable=True)
-    # Also the SOW expiry — one field, per Satish.
+    # Also the SOW expiry — one field, per the product owner.
     billing_end = Column(Date, nullable=True)
 
     notes = Column(Text, nullable=True)
     # Who on the RM team runs this engagement after the recruiter hands off.
-    # Assignable (Saurabh owning every Nice deployment); falls back to
+    # Assignable (one account manager owning every deployment for a client); falls back to
     # created_by for nudges when unset.
     rm_owner_id = Column(String, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     created_by_id = Column(String, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)

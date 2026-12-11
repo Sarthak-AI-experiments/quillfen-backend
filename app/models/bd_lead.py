@@ -110,7 +110,7 @@ class BdTeamMember(Base):
     """Who gets a tab on the living sheet — an explicit list managed on the
     Lead Team page. Seeded once from the Business Development department, then
     owned by admins: explicit beats derived the moment someone's department is
-    mislabeled (Meynesh proved it). Lead owners always show regardless."""
+    mislabeled (production proved it). Lead owners always show regardless."""
     __tablename__ = "bd_team_members"
 
     user_id = Column(String, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)

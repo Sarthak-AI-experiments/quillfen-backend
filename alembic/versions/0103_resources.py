@@ -1,6 +1,6 @@
 """resources + resource_events — the roster that replaces Notion/Sheets.
 
-Bench-to-Billing step 3 (Satish, 2026-08-30). Human states training|bench
+Bench-to-Billing step 3 (2026-08-30). Human states training|bench
 only; Client-Interview and Deployed derive from live submissions and
 deployments at read time. Exclusion is archive-with-reason, reversible.
 """

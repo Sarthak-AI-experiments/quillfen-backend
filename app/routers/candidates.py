@@ -337,7 +337,7 @@ def reject_candidate(
         from app.services.unsubscribe import unsubscribe_url
         # Deliberately the plainest mail we send: no logo card, no badge, no
         # hero number. A branded marketing layout on a rejection reads as
-        # corporate; a short signed note reads as human (Satish, 2026-08-29).
+        # corporate; a short signed note reads as human (2026-08-29).
         # It still goes through render_notification so it inherits the mobile
         # rules, the text alternative and one-click unsubscribe.
         first_name = (c.full_name or "").strip().split(" ")[0] or None

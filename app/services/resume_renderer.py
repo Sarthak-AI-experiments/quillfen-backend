@@ -42,21 +42,6 @@ class Template:
 # Registry of HTML templates. Keep this in code for now; promote to DB later
 # if a recruiter-facing template manager becomes a feature.
 TEMPLATES: Dict[str, Template] = {
-    "nss_qa": Template(
-        code="nss_qa",
-        name="NSS — QA / Engineering",
-        description="NSS-branded two-column layout. Header with logo, profile sidebar, "
-                    "looped project blocks, footer with company URL.",
-        file="nss_qa.html",
-    ),
-    "appinventiv": Template(
-        code="appinventiv",
-        name="Appinventiv — Landscape",
-        description="Appinventiv 16:9 landscape layout. Page 1 hero + summary + domain "
-                    "sidebar, page 2 KRA + skills grid, one page per project with "
-                    "Summary/Responsibilities/Tech-stack meta block.",
-        file="appinventiv.html",
-    ),
     "house": Template(
         code="house",
         name="House — Plain",
@@ -67,19 +52,6 @@ TEMPLATES: Dict[str, Template] = {
                     "on the heading line then Description / Tech Stack / bullets, "
                     "and a single-line education entry.",
         file="house.html",
-    ),
-    "zs": Template(
-        code="zs",
-        name="ZS — Assessment Form",
-        description="ZS submission format. Page 1 is a Candidate Assessment Form "
-                    "(key/value table: name, skillset, YOE, contact, current company, "
-                    "notice, availability, ZS history, primary/secondary skills). "
-                    "Page 2+ is the resume: centred header, Professional Summary, "
-                    "Skill Set table (Technologies/Technical/OS/Tools/Frameworks/"
-                    "Databases), Work Experience grouped by employer with each "
-                    "Project block carrying Description, Responsibilities bullets "
-                    "and Tech Stack.",
-        file="zs.html",
     ),
 }
 
@@ -208,26 +180,9 @@ def _normalize_experience(resume: dict) -> dict:
 
 
 def _build_context(template_code: str, resume: dict) -> dict:
-    """Template-specific context augmentation. e.g. NSS embeds the company logo."""
+    """Template-specific context augmentation (logos, derived fields)."""
     resume = _normalize_experience(resume)
     ctx = dict(resume)  # shallow copy; LLM JSON shape lines up with template variables
-    if template_code == "nss_qa":
-        ctx["logo_data_uri"] = _data_uri(_ASSET_DIR / "nss_logo.png")
-    elif template_code == "appinventiv":
-        ctx["logo_data_uri"] = _data_uri(_ASSET_DIR / "appinventiv_logo.png")
-        ctx["br_stamp_data_uri"] = _data_uri(_ASSET_DIR / "appinventiv_stamp.png")
-    elif template_code == "zs":
-        # ZS banner sits above the assessment table on page 1. Accept either
-        # .jpg (source docx ships a JPEG) or .png. Empty string if neither is
-        # present — the template falls back to a plain title-only header so
-        # layout stays intact.
-        banner_uri = ""
-        for fname in ("zs_banner.jpg", "zs_banner.jpeg", "zs_banner.png"):
-            uri = _data_uri(_ASSET_DIR / fname)
-            if uri:
-                banner_uri = uri
-                break
-        ctx["banner_data_uri"] = banner_uri
     # Years experience: derive a friendly string if not provided.
     if not ctx.get("years_experience") and ctx.get("experience"):
         try:
@@ -255,14 +210,10 @@ def render_html(template_code: str, resume: dict, *, original_text: str | None =
 def render_pdf(template_code: str, resume: dict) -> bytes:
     """Render `resume` to PDF.
 
-    - appinventiv: print via headless Chromium (Playwright). The fixed-pixel
-      1440×810 design renders pixel-perfectly there; WeasyPrint mangles the
-      scaling.
-    - everything else: WeasyPrint (already installed, smaller footprint).
+    WeasyPrint for every template. `_render_pdf_chromium` (headless Chromium)
+    stays available for fixed-pixel layouts, and the screening report uses it.
     """
     html = render_html(template_code, resume)
-    if template_code == "appinventiv":
-        return _render_pdf_chromium(html)
     from weasyprint import HTML
     return HTML(string=html, base_url=str(_TPL_DIR)).write_pdf()
 

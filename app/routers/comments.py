@@ -132,7 +132,7 @@ def _check_entity_access(
         )
     elif entity_type == "screening":
         # AI-screener report thread — hiring manager, BD and recruiter leave
-        # remarks for each other on the drawer (Satish 2026-09-16).
+        # remarks for each other on the drawer (2026-09-16).
         from app.models.screening import ScreeningSession
         base = db.query(ScreeningSession).filter(
             ScreeningSession.id == entity_id, ScreeningSession.deleted_at.is_(None),
@@ -317,8 +317,8 @@ def create_comment(
         )
 
     # Everyone already in the thread hears the reply — not just the record's
-    # owner/assignee. Without this, Nikita's comment on a JD she doesn't own
-    # got answered and she never knew (Satish 2026-09-03). notify() drops the
+    # owner/assignee. Without this, a recruiter's comment on a JD she doesn't own
+    # got answered and she never knew (2026-09-03). notify() drops the
     # actor, so the replier never mails themselves.
     prior = (
         db.query(Comment.author_id)

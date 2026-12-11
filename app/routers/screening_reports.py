@@ -12,7 +12,7 @@ Two endpoints, one filter vocabulary:
 Scoping matches the screener list: anyone with interviews.view sees the whole
 team (the list already shows every recruiter's rows); `mine=true` narrows to
 the caller's own invites. Financials are deliberately absent — cost lives in
-another app (Satish, 2026-09-15).
+another app (2026-09-15).
 
 Everything is computed in Python over the filtered sessions: the table is a
 few hundred rows a month, and one pass keeps the funnel, scorecard and
@@ -302,7 +302,7 @@ def summary(
         g["candidates"] = len({r["candidate_id"] for r in rs})
         recruiters.append(g)
     # Everyone who has EVER run a screening stays on the scorecard (with zeros)
-    # so a quiet week shows as a quiet week, not as a missing person (Satish
+    # so a quiet week shows as a quiet week, not as a missing person (
     # 2026-09-15: "other members also conduct the interviews like Sakshi,
     # Prathana"). Same list feeds the Recruiter filter options.
     excluded = set(_excluded_user_ids(db))

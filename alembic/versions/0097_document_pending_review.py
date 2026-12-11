@@ -1,6 +1,6 @@
 """A document can be awaiting review, or rejected.
 
-Satish, 2026-08-29, after testing the vendor loop end to end: an agreement
+2026-08-29, after testing the vendor loop end to end: an agreement
 that arrives by email should be checked by a human before it counts. Today
 `handle_signed_agreement` stamps `signed_at` on whatever the vendor attached,
 so replying to the NDA thread with a signed MSA files the MSA as an NDA, and

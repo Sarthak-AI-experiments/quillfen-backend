@@ -59,7 +59,7 @@ class TimesheetEntry(Base):
     hours = Column(Float, nullable=False, default=0)
     # Day-level state (full | half), same value on every entry of the date.
     # Hours are derived from it (8/4 split across the day's entries) — the
-    # team doesn't bill hours; a day is Full or Half (Satish, 2026-08-31).
+    # team doesn't bill hours; a day is Full or Half (2026-08-31).
     day_type = Column(String, nullable=True)
     note = Column(Text, nullable=True)
     billable = Column(Boolean, nullable=False, default=True)

@@ -7,7 +7,7 @@ the offer so a later template change never rewrites an issued letter.
 Rules (from the two real Acme letters, 2026-09-16):
 - basic = % of CTC, HRA = % of basic, transport = % of CTC, special = balance
 - employer PF = 12% of min(basic, ₹15,000 × 12) — the statutory ceiling
-- Professional Tax stays INSIDE CTC as a fixed annual line (Satish's call)
+- Professional Tax stays INSIDE CTC as a fixed annual line (the product owner's call)
 - exactly one `balance` line absorbs rounding so the table always sums to CTC
 """
 from __future__ import annotations

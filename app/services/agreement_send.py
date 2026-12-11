@@ -1,6 +1,6 @@
 """Sending an NDA / MSA to a vendor, and filing the signed copy that comes back.
 
-The whole point is that neither end is manual (Satish, 2026-08-29). A recruiter
+The whole point is that neither end is manual (2026-08-29). A recruiter
 clicks "Send NDA"; the app fills the template, attaches it, and mails it from
 the system address with a tokenised reply-to. The vendor hits reply with the
 signed copy attached, and it files itself as a Document on that vendor with
@@ -102,7 +102,7 @@ def send_agreement(
         # A vendor has no account and no notification settings — the same
         # reasoning as the requirement share, which this had not followed:
         # the footer was telling vendors they were receiving it "because of
-        # your notification settings" (Satish, 2026-08-29).
+        # your notification settings" (2026-08-29).
         audience="vendor",
         sender_name=actor.name if actor else None,
         sender_email=reply_to,
@@ -408,7 +408,7 @@ def handle_signed_agreement(db: Session, row, body: str, msg) -> dict:
             # moment a vendor becomes usable, and BD monitors that whether or
             # not the recruiter who sent it is around. The registry already
             # marks this kind bd_copy; suppressing it here was an oversight
-            # (Satish, 2026-08-29 — the signed notice reached only the sender).
+            # (2026-08-29 — the signed notice reached only the sender).
         )
     db.commit()
     log.info("signed %s filed for vendor %s (%s file(s))", label, vendor.id, filed)

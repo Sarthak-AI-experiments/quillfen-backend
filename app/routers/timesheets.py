@@ -164,7 +164,7 @@ def submit_ts(timesheet_id: str, db: Session = Depends(get_db), current: dict = 
         raise HTTPException(status_code=400, detail=str(e))
     if ts.approver_id:
         employee_u = db.query(User).filter(User.id == ts.user_id).first()
-        # Secondary managers carry the same review weight (Satish 2026-09-02):
+        # Secondary managers carry the same review weight (2026-09-02):
         # they get the submission email and its approve/return action links too.
         secondary_id = employee_u.secondary_manager_id if employee_u else None
         reviewer_ids = [ts.approver_id]

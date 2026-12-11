@@ -67,7 +67,7 @@ def _summary_html(ts: Timesheet, employee) -> str:
 
 def _days_html(db, ts: Timesheet) -> str:
     """The actual week — every day's notes and hours — so approving from the
-    email IS a review, not a blind click (review-first, Satish 2026-08-30)."""
+    email IS a review, not a blind click (review-first, 2026-08-30)."""
     from app.models.timesheet import TimesheetEntry
     entries = (
         db.query(TimesheetEntry)

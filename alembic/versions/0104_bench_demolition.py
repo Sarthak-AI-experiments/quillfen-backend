@@ -1,6 +1,6 @@
 """Drop the dead bench tables — the roster replaced them.
 
-Satish, 2026-08-30: "Do we have any old pages which are not useful? We should
+2026-08-30: "Do we have any old pages which are not useful? We should
 remove them." Prod-verified dead before dropping: bench_entries 5 rows (none
 in 30d), bench_weekly_entries 7 (none in 30d), bench_monthly_summaries 0,
 users.is_on_bench 0 flagged (written by People, read by nothing),

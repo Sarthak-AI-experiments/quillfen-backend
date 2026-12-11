@@ -125,7 +125,7 @@ def _logo_data_uri(asset: Optional[str]) -> Optional[str]:
 
 
 def split_display(variables: list[dict], annexure: dict | None, fixed_annual: int) -> dict:
-    """How the annexure reads (Satish 2026-09-17): the Retention Bonus is fixed monthly pay, so it sits inside
+    """How the annexure reads (2026-09-17): the Retention Bonus is fixed monthly pay, so it sits inside
     the fixed block and the Fixed CTC total; only the incentives are 'variable, up to'."""
     retention = [v for v in variables if v.get("code") == "retention_bonus"]
     incentives = [v for v in variables if v.get("code") != "retention_bonus"]
@@ -144,14 +144,14 @@ def split_display(variables: list[dict], annexure: dict | None, fixed_annual: in
 
 def variable_paragraphs(variables: list[dict], bonus: dict | None) -> tuple[list[str], bool]:
     """Letter paragraphs for variable pay. Components that follow the same rule share one
-    sentence (Satish 2026-09-17): the two incentives, and the Retention Bonus with the Joining
+    sentence (2026-09-17): the two incentives, and the Retention Bonus with the Joining
     Bonus (one retention period, both repayable in full). Returns (paragraphs, bonus_merged)."""
     by = {v.get("code"): v for v in variables if v.get("code")}
     used: set[str] = set()
     out: list[str] = []
     proj, onsite = by.get("project_incentive"), by.get("onsite_incentive")
     if proj and onsite:
-        # "Performance Variable" (Satish 2026-09-28): one component for Developers and Business Developers, so the
+        # "Performance Variable" (2026-09-28): one component for Developers and Business Developers, so the
         # condition is the role's targets, not a deployment
         out.append(f"The variable pay includes a Performance Variable of up to {proj['amount_fmt']} a year, paid {proj['cadence'] or 'monthly'} "
                    f"against the performance targets agreed for your role, and an On-Site Incentive of up to {onsite['amount_fmt']} "

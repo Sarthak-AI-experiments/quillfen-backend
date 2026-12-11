@@ -741,7 +741,7 @@ def check_duplicates(
     current: dict = Depends(require("jds", "edit")),
 ):
     """Who else looks like this person — called before attaching a profile.
-    Reports only; the recruiter decides (Satish, 2026-08-28: warn, never block,
+    Reports only; the recruiter decides (2026-08-28: warn, never block,
     and never auto-merge). Enriched with where each match already sits so the
     warning is actionable rather than trivia."""
     jd = _jd_or_raise(db, jd_id, current["id"], "edit", missing="JD not found")
@@ -988,7 +988,7 @@ def attach_run(
     """One-gesture attach: a succeeded analyser run becomes an in-process
     profile on the requirement. The candidate row is silently created (or
     deduped by email → phone) from the run's parsed resume — recruiters attach
-    screened profiles without ever touching the Candidates module (Satish's
+    screened profiles without ever touching the Candidates module (the product owner's
     two-state simplification, 2026-08-27). Idempotent: re-attaching the same
     person returns the existing active profile."""
     jd = _jd_or_raise(db, jd_id, current["id"], "edit", missing="JD not found")

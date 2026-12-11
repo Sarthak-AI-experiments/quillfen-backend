@@ -1,4 +1,4 @@
-"""Call Practice — a separate MODE of the screener engine (Sarthak 2026-10-23).
+"""Call Practice — a separate MODE of the screener engine (2026-10-23).
 
 Anyone who makes outreach calls — a BDR, a recruiter, a volunteer — practises
 a real call. The AI does not interview: it PLAYS THE
@@ -396,7 +396,7 @@ def objection_due(*, elapsed_sec: float, caller_turns: int, raised: int, last_ra
     first = first_after_sec or FIRST_OBJECTION_AFTER_SEC
     # A question-paper round (a trainer reading a kit) needs no listening turns
     # between scenes: left with two turns to fill, the persona invented its own
-    # questions and situations (LEJC, 2026-11-06). Such a plan sets gap_turns=1.
+    # questions and situations (field report, 2026-11-06). Such a plan sets gap_turns=1.
     gturns = gap_turns or OBJECTION_GAP_TURNS
     fturns = first_after_turns or FIRST_OBJECTION_MIN_TURNS
     if raised >= total_scenes or remaining_sec < NO_OBJECTIONS_IN_LAST_SEC:
@@ -410,7 +410,7 @@ def objection_due(*, elapsed_sec: float, caller_turns: int, raised: int, last_ra
     # due once the caller has actually answered (min_words since the last
     # scene) and a short gap has passed. A timer-only gap left the trainer
     # with 35 seconds of nothing — fillers, then "अगला सवाल" with no question
-    # (LEJC, 2026-11-16). A silent caller is still moved on after twice the gap.
+    # (field report, 2026-11-16). A silent caller is still moved on after twice the gap.
     if min_words:
         return since >= gap and (words_since >= min_words or since >= gap + 15)
     return since >= gap
@@ -424,7 +424,7 @@ def _due_on_a_quiet_line(*, elapsed_sec, caller_turns, raised, last_raised_sec, 
     last thing heard stops mid-thought. `last_raised_sec` is when the previous
     line FINISHED playing, not when it was handed over: the timer used to run
     through the question itself, so a 15-second pace left a caller five seconds
-    to answer, and the next question landed on their pause (LEJC, 2026-12-09).
+    to answer, and the next question landed on their pause (field report, 2026-12-09).
 
     SILENCE is the signal, not the clock. Nothing is ever handed over into
     speech, and beyond that:
@@ -460,8 +460,8 @@ def _due_on_a_quiet_line(*, elapsed_sec, caller_turns, raised, last_raised_sec, 
 def spoken(text: str, say_as: dict | None) -> str:
     """The text as it should be SAID. A plan may carry `say_as` — names the
     voice mispronounces when they are written in Latin letters, with the
-    spelling that makes it say them right ({"LEJC": "एल ई जे सी", "SAJAG":
-    "सजग"}). The plan keeps the readable form for screens and reports; only
+    spelling that makes it say them right ({"ABCD": "ए बी सी डी", "SAKHI":
+    "सखी"}). The plan keeps the readable form for screens and reports; only
     what goes to the voice is rewritten (user, 2026-12-10)."""
     import re
     out = text or ""
@@ -488,7 +488,7 @@ def pushback_note(scene: dict) -> str:
 PUSHBACK_MIN_ANSWER_WORDS = 15     # a real answer, not "haan ji" — then the persona pushes back once
 
 # Hang-up phrases only. Thanks is not goodbye: a volunteer closes every
-# address with 'धन्यवाद' / 'thank you', and that ended a 20-minute LEJC call at
+# address with 'धन्यवाद' / 'thank you', and that ended a 20-minute ABCD call at
 # six minutes (2026-11-06). Thanks, नमस्कार and प्रणाम are said mid-call all the time.
 _FAREWELLS = ("bye", "goodbye", "रखता हूँ", "रखती हूँ", "रखते हैं", "फिर बात", "फ़िर बात", "अलविदा",
               "call रखता", "फ़ोन रखता", "फोन रखता", "फ़ोन रखती", "फोन रखती", "बात करते हैं फिर")
@@ -738,7 +738,7 @@ SEVERITY_ORDER = {"fail": 0, "major": 1, "minor": 2}
 
 
 def practice_verdict(red_flags: list[dict], readiness: str, score: float) -> dict:
-    """The call-level rule a training kit asks for (LEJC, 2026-11-10): one
+    """The call-level rule a training kit asks for (field report, 2026-11-10): one
     fail-severity never-say = not ready, whatever the score; two majors = do
     the round again; minors are coaching notes. Returns the (possibly
     lowered) readiness and score plus the counts, so a 6.0 can no longer hide

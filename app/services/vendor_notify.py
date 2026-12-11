@@ -5,7 +5,7 @@ files, or a submission through the portal form — and they must notify the same
 people identically. They previously did not: the email path told only whoever
 floated the requirement, and the portal path told nobody at all.
 
-Audience (Satish, 2026-08-28): a vendor reply belongs to the CONVERSATION
+Audience (2026-08-28): a vendor reply belongs to the CONVERSATION
 someone started, not to the requirement. It goes to whoever floated that share
 plus their line manager — not the whole team. Team-wide notification is for
 requirement-level events: status changes, the morning check, the weekly digest.

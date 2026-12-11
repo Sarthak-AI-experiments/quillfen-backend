@@ -39,7 +39,7 @@ class JDVendorShare(Base):
     rate_currency = Column(String, nullable=True, default="INR")
 
     # sent → viewed → responded, or declined. Not a workflow engine: single
-    # level, no threading (Satish, 2026-08-28).
+    # level, no threading (2026-08-28).
     status = Column(String, nullable=False, default="sent", server_default="sent")
     channel = Column(String, nullable=False, default="email", server_default="email")  # email | whatsapp
 

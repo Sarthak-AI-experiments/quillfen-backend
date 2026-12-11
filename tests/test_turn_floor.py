@@ -1,6 +1,6 @@
 """Turn-taking in live calls: nothing is said into a caller's pause.
 
-LEJC, 2026-12-09: a caller stopped on 'ताकि…', the next question arrived 18 s
+Field report, 2026-12-09: a caller stopped on 'ताकि…', the next question arrived 18 s
 after the previous one was handed over, their mic was muted under them, and a
 second question followed on its heels. These are the rules that stop it."""
 import struct
@@ -88,7 +88,7 @@ def test_a_line_the_platform_asked_for_is_never_dropped_as_stale():
     f = Floor(); h = ReplyHold(f, 3.5)
     f.mic(100.0, SPEECH)
     h.keep = True
-    h.offer(101.0, "text", "LEJC का full form क्या है?")
+    h.offer(101.0, "text", "ABCD का full form क्या है?")
     h.heard()
     assert not h.stale()
     assert h.due(103.5)
@@ -196,10 +196,10 @@ def test_the_call_that_was_complained_about_would_have_waited():
 
 def test_finding_the_platforms_line_among_the_personas_own_words():
     from app.services.turn_floor import asks_something, says_line
-    line = "अच्छा ये बताओ - ये LEJC है क्या चीज़? सरकारी है, NGO है, या कोई private संस्था? एक line में बोलो।"
-    assert says_line("अच्छा ये बताओ -  ये LEJC है क्या चीज़? सरकारी है, NGO है, या कोई private संस्था?", line)
+    line = "अच्छा ये बताओ - ये ABCD है क्या चीज़? सरकारी है, NGO है, या कोई private संस्था? एक line में बोलो।"
+    assert says_line("अच्छा ये बताओ -  ये ABCD है क्या चीज़? सरकारी है, NGO है, या कोई private संस्था?", line)
     assert says_line(" एक line में बोलो।", line)
-    made_up = " पहले सवाल: LEJC यानी Let Every Jain Count और हर जैन की सही गिनती —  इन दोनों में से कौन-सा नाम सही है और क्यों?"
+    made_up = " पहले सवाल: ABCD यानी Every Citizen Counts और हर नागरिक की सही गिनती —  इन दोनों में से कौन-सा नाम सही है और क्यों?"
     assert not says_line(made_up, line) and asks_something(made_up)
     assert not says_line("ठीक है, समझ गया।", "ठीक है, पर पैसा तो कहीं से आता होगा ना?")
     # a lead-in plays; a question of the persona's own does not
@@ -211,14 +211,14 @@ def test_finding_the_platforms_line_among_the_personas_own_words():
 
 def test_names_are_rewritten_only_for_the_voice():
     from app.services.practice import fixed_practice_plan, objection_note, spoken
-    say = {"LEJC": "एल ई जे सी", "SAJAG": "सजग"}
-    assert spoken("क्या LEJC लोगों से पैसे लेता है?", say) == "क्या एल ई जे सी लोगों से पैसे लेता है?"
-    assert spoken("SaJaG और lejc.in", say) == "सजग और एल ई जे सी.in"
-    assert spoken("LEJCX stays", say) == "LEJCX stays" and spoken("x", None) == "x"
-    plan = {"say_as": say, "topics": [{"key": "a", "opening_question": "LEJC क्या है?"}, {"key": "b", "opening_question": "q"}]}
+    say = {"ABCD": "ए बी सी डी", "SAKHI": "सखी"}
+    assert spoken("क्या ABCD लोगों से पैसे लेता है?", say) == "क्या ए बी सी डी लोगों से पैसे लेता है?"
+    assert spoken("Sakhi और abcd.in", say) == "सखी और ए बी सी डी.in"
+    assert spoken("ABCDX stays", say) == "ABCDX stays" and spoken("x", None) == "x"
+    plan = {"say_as": say, "topics": [{"key": "a", "opening_question": "ABCD क्या है?"}, {"key": "b", "opening_question": "q"}]}
     bp = fixed_practice_plan(plan)
-    assert bp["say_as"] == say and bp["topics"][0]["opening_question"].startswith("LEJC")   # the plan keeps the readable form
-    assert "एल ई जे सी क्या है?" in objection_note({"opening_question": spoken("LEJC क्या है?", say)})
+    assert bp["say_as"] == say and bp["topics"][0]["opening_question"].startswith("ABCD")   # the plan keeps the readable form
+    assert "ए बी सी डी क्या है?" in objection_note({"opening_question": spoken("ABCD क्या है?", say)})
 
 
 def test_lines_the_caller_must_never_hear_from_the_persona():

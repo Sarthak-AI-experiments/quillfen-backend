@@ -94,7 +94,7 @@ class _TurnWriter:
         # Practice: a persona line is a QUESTION turn only when the router has
         # just handed it a scene (or a push-back). Everything else it says after
         # an answer — 'हम्म', 'ठीक है, अगला सवाल' — is an aside, not question N
-        # (LEJC, 2026-11-16: 'अगला सवाल' showed as QUESTION 1 on the caller's screen).
+        # (field report, 2026-11-16: 'अगला सवाल' showed as QUESTION 1 on the caller's screen).
         self.practice = not compliance
         self._expect_question = True
         self.on_question_spoken = None   # set by the router
@@ -149,7 +149,7 @@ class _TurnWriter:
             if kind == "question" and self.practice and self.on_question_spoken is not None:
                 # the caller's words count toward the NEXT question only from here —
                 # counting from the note let the tail of the previous answer bring the
-                # next question before this one was answered (LEJC, 2026-11-16)
+                # next question before this one was answered (field report, 2026-11-16)
                 self.on_question_spoken()
             self._expect_question = False
             self._open = ScreeningTurn(
@@ -427,7 +427,7 @@ async def live_interview(ws: WebSocket):
         base_prompt = build_system_prompt(sess)
         blueprint_for_pacing = dict(sess.blueprint or {})
         if blueprint_for_pacing.get("mode") == "practice":
-            # Speech-to-text heard "Sarthak" as "आर्था" and the persona used it
+            # Speech-to-text heard a caller's name as "आर्था" and the persona used it
             # for the whole call. We know the caller's name — say so.
             _cand = db.get(Candidate, sess.candidate_id) if sess.candidate_id else None
             if _cand and _cand.full_name:
@@ -560,7 +560,7 @@ async def live_interview(ws: WebSocket):
                 # The persona forged an ending. A practice call ends on the
                 # clock or when the caller says goodbye — never on its own say-so.
                 # Ignoring the phrase is not enough: the persona has already said
-                # goodbye aloud and the caller hangs up (LEJC, 2026-11-05: a scene's
+                # goodbye aloud and the caller hangs up (field report, 2026-11-05: a scene's
                 # "you have one minute" became the end of a 30-minute call at 4m).
                 # Tell it the call is still on so it reopens in character.
                 log.info("practice %s: ignoring a premature end phrase", session_id)
@@ -626,7 +626,7 @@ async def live_interview(ws: WebSocket):
         """Hand the persona the next scene if the pacing rule says so — and the
         floor is free. Runs on the loop's tick, never straight from a turn end:
         Sonic calls a turn ended ~2 s into any pause, and a question handed
-        over there landed on a caller who was still thinking (LEJC, 2026-12-09)."""
+        over there landed on a caller who was still thinking (field report, 2026-12-09)."""
         from app.services.practice import objection_due, objection_note, spoken
         if floor.ai_speaking(now):
             return False

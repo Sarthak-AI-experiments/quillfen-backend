@@ -229,7 +229,7 @@ def drain_outbox(db: Session, limit: int = 50) -> dict:
                 attachments=_load_attachments(r),
                 admin_bcc=False,  # BD copies are their own outbox rows
                 # External mail carries one-click unsubscribe; colleagues use
-                # Settings instead (Satish, 2026-08-29).
+                # Settings instead (2026-08-29).
                 unsubscribe_url=(
                     unsubscribe_url(r.recipient)
                     if r.audience in ("vendor", "candidate", "prospect") else None

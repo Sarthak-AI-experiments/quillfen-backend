@@ -1,6 +1,6 @@
 """Companies: one live name per type; Recruiter keeps clients read-only.
 
-Production carried two "Appinventiv" clients (2026-09-16). A Recruiter with
+Production carried two "Globex" clients (2026-09-16). A Recruiter with
 `companies.view = own` could not see the unowned original while raising
 requirements and created a second one; 14 requirements ended up split. The
 duplicate was merged by hand before this migration.

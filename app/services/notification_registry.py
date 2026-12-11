@@ -45,7 +45,7 @@ class KindDef:
     # consults the override table (an edit would save and silently do
     # nothing), or the copy is deliberately locked — the candidate rejection
     # and vendor share are the most tone-sensitive mail we send and shouldn't
-    # be reworded without review (Satish, 2026-08-29).
+    # be reworded without review (2026-08-29).
     editable: bool = True
     # Who this email is written for. The renderer varies the footer, greeting
     # and unsubscribe treatment by audience, so the Studio preview must know it
@@ -105,7 +105,7 @@ _TS_SAMPLE = {
     "actor_name": "Maya Manager",
     "waiting_days": "3",
     "pending_count": "3",
-    "missing_names": "Vipul M., Adesh R.",
+    "missing_names": "Arjun M., Kiran R.",
     "day": "Tue, Aug 25",
 }
 
@@ -191,7 +191,7 @@ _lead = _mod("leads", {
     "from_state": "Previous stage label", "to_state": "New stage label",
     "idle_days": "Days without movement (stall kinds)", "sla_days": "Stage SLA in days",
 }, {
-    "lead_name": "Priya Nair (Initrode Corp)", "actor_name": "Vipul M.",
+    "lead_name": "Priya Nair (Initrode Corp)", "actor_name": "Arjun M.",
     "from_state": "Contacted", "to_state": "In follow up", "idle_days": "9", "sla_days": "4",
 })
 
@@ -200,7 +200,7 @@ _ob = _mod("onboarding", {
     "status": "New onboarding status label", "document": "Document name",
     "actor_name": "Who acted (HR / candidate)", "note": "Reviewer's note, verbatim",
 }, {
-    "employee_name": "Adesh R.", "status": "Documents submitted", "document": "PAN card",
+    "employee_name": "Kiran R.", "status": "Documents submitted", "document": "PAN card",
     "actor_name": "Neha (HR)", "note": "The scan is blurry — please re-upload.",
 })
 
@@ -219,7 +219,7 @@ _lms = _mod("lms", {
 
 _wall = _mod("dept_wall", {
     "actor_name": "Who posted / commented", "excerpt": "First ~200 characters of the post or comment",
-}, {"actor_name": "Vipul M.", "excerpt": "Great job on the Jade demo, team — client signed off on phase 2."})
+}, {"actor_name": "Arjun M.", "excerpt": "Great job on the Hooli demo, team — client signed off on phase 2."})
 
 _disc = _mod("discussions", {
     "label": "Post type: Question / Feedback / Update", "subject": "What the post is on",
@@ -521,7 +521,7 @@ REGISTRY: dict[str, KindDef] = {k.kind: k for k in [
         heading_tmpl="{{ candidate_name }} — client selected",
         lead_tmpl="{{ actor_name }} marked {{ candidate_name }} as client-selected on {{ jd_code }} ({{ client }}). {{ filled }} of {{ positions }} position(s) now filled.",
         cta_label="Open requirement", tone="success", badge="🎉"),
-    # Vendor reply kinds (2026-08-28). Satish's call, refined: a vendor reply
+    # Vendor reply kinds (2026-08-28). The product owner's call, refined: a vendor reply
     # belongs to the CONVERSATION someone started, not to the requirement — so
     # it goes to whoever floated that share plus their line manager, NOT the
     # whole team. Team-wide notification is for requirement-level events
@@ -858,7 +858,7 @@ REGISTRY: dict[str, KindDef] = {k.kind: k for k in [
         lead_tmpl="{{ actor_name }} shared this lead with you. It's on your sheet now — every touch you log lands in the same trail.",
         cta_label="Open the sheet", tone="info", badge="🤝",
         placeholders={'actor_name': 'Who shared it', 'lead': 'Lead name', 'company': 'Company', 'note': 'The note they added'},
-        sample_context={'actor_name': 'Priyam Jain', 'lead': 'Ayan Saha', 'company': 'Exavalu', 'note': 'Can you take the LinkedIn side? I have the email thread.'}),
+        sample_context={'actor_name': 'Kavya Iyer', 'lead': 'Ayan Saha', 'company': 'Massive Dynamic', 'note': 'Can you take the LinkedIn side? I have the email thread.'}),
     KindDef("lead_followup_due", "leads", "Lead follow-ups due",
         description="Your leads whose follow-up date has arrived (or passed) — one email, mornings only when non-empty.",
         in_app=False,
@@ -877,8 +877,8 @@ REGISTRY: dict[str, KindDef] = {k.kind: k for k in [
         lead_tmpl="{{ added }} new lead{{ 's' if added != 1 else '' }} added, {{ connects }} connect{{ 's' if connects != 1 else '' }} across the team.",
         placeholders={'total': 'Leads on the sheet', 'added': 'Added last week', 'connects': 'Channel connects last week'},
         sample_context={'total': 160, 'added': 24, 'connects': 11},
-        sample_details=[('Priyam', '9 added · 6 connects · 4 due this week'),
-                        ('Meynesh', '11 added · 3 connects · 2 due this week')]),
+        sample_details=[('Kavya', '9 added · 6 connects · 4 due this week'),
+                        ('Jordan', '11 added · 3 connects · 2 due this week')]),
     KindDef("task_pending_nudge", "tasks", "Open-tasks nudge",
         subject_tmpl="{% if overdue %}{{ overdue }} overdue · {{ count }} open task{{ 's' if count != 1 else '' }}{% else %}{{ count }} open task{{ 's' if count != 1 else '' }} on your plate{% endif %}",
         heading_tmpl="{% if overdue %}{{ overdue }} overdue · {{ count }} open task{{ 's' if count != 1 else '' }}{% else %}{{ count }} open task{{ 's' if count != 1 else '' }} on your plate{% endif %}",
@@ -999,7 +999,7 @@ REGISTRY: dict[str, KindDef] = {k.kind: k for k in [
         heading_tmpl="Your mock interview is scheduled",
         lead_tmpl="{{ panel_names }} will be interviewing you.",
         placeholders={'when': 'Date and time of the mock', 'panel_names': 'Who is on the panel'},
-        sample_context={'when': 'Thu, 3 Sep at 15:00', 'panel_names': 'Ravi K, Meena S'},
+        sample_context={'when': 'Thu, 3 Sep at 15:00', 'panel_names': 'Sanjay K, Meera S'},
         sample_details=[('When', 'Thu, 3 Sep at 15:00'), ('Tech stack / domain', 'React + Node'), ('Mode', 'Online')]),
     KindDef("mock_panel_invite", "mocks", "Mock interview panel invite", in_app=False,
         subject_tmpl="You're interviewing {{ subject_name }} — {{ when }}",
@@ -1038,26 +1038,26 @@ REGISTRY: dict[str, KindDef] = {k.kind: k for k in [
         lead_tmpl="The AI screening for {{ candidate }}{% if role %} ({{ role }}){% endif %} has finished and the full report is ready for review.",
         cta_label="Open the report", tone="info", badge="🎙",
         placeholders={"candidate": "Candidate name", "score": "Overall score and recommendation, e.g. '7.2/10 — proceed'", "role": "Role title, if linked", "recruiter": "Who scheduled the interview"},
-        sample_context={"candidate": "Anshu Gupta", "score": "7.0/10 — proceed", "role": "AI/ML Engineer", "recruiter": "Vaishali"},
+        sample_context={"candidate": "Aman Gupta", "score": "7.0/10 — proceed", "role": "AI/ML Engineer", "recruiter": "Neha"},
         sample_details=[("Role", "AI/ML Engineer"), ("AI recommendation", "Proceed — advisory, your decision"), ("Interview length", "39m 12s"), ("Integrity events", "3 noted")]),
     KindDef("ai_screen_started", "screener", "Candidate joined the screening",
-        description="The candidate has joined and the interview is live. Useful when you want to watch along. Recruiter only by default — routine status, not something managers act on (Yash Rana, 2026-10-05).",
+        description="The candidate has joined and the interview is live. Useful when you want to watch along. Recruiter only by default — routine status, not something managers act on (2026-10-05).",
         default_parties=["recruiter"], optional_parties=["line_manager", "secondary_manager", "hr"],
         subject_tmpl="Live now: {{ candidate }}'s screening",
         heading_tmpl="{{ candidate }} has joined",
         lead_tmpl="The AI screening{% if role %} for {{ role }}{% endif %} is live now. Scheduled by {{ recruiter }}.",
         cta_label="Watch live", tone="info", badge="🔴",
         placeholders={"candidate": "Candidate name", "role": "Role title, if linked", "recruiter": "Who scheduled the interview", "slot": "The scheduled slot, IST"},
-        sample_context={"candidate": "Jokhendra Prajapati", "role": "AI/ML Engineer", "recruiter": "Vaishali", "slot": "Thu 3 Sep, 10:00 IST"}),
+        sample_context={"candidate": "Vikram Singh", "role": "AI/ML Engineer", "recruiter": "Neha", "slot": "Thu 3 Sep, 10:00 IST"}),
     KindDef("ai_screen_no_show", "screener", "Candidate did not join",
-        description="Two minutes past the scheduled slot and the candidate has not joined. The link stays valid until the invite expires — resend or reschedule from the list. Recruiter only by default — the recruiter is the one who follows up (Yash Rana, 2026-10-05).",
+        description="Two minutes past the scheduled slot and the candidate has not joined. The link stays valid until the invite expires — resend or reschedule from the list. Recruiter only by default — the recruiter is the one who follows up (2026-10-05).",
         default_parties=["recruiter"], optional_parties=["line_manager", "secondary_manager", "hr"],
         subject_tmpl="Not joined yet: {{ candidate }} — {{ slot }}",
         heading_tmpl="{{ candidate }} hasn't joined",
         lead_tmpl="The slot was {{ slot }} and nobody has joined after {{ minutes_late }} minutes. The invite link stays valid until {{ expires }} — resend it, or reschedule from the list.",
         cta_label="Open the screener list", tone="warning", badge="⏰",
         placeholders={"candidate": "Candidate name", "slot": "The scheduled slot, IST", "minutes_late": "Minutes past the slot", "expires": "When the invite link expires", "recruiter": "Who scheduled the interview", "role": "Role title, if linked"},
-        sample_context={"candidate": "Singhbhavesh02", "slot": "Thu 3 Sep, 11:00 IST", "minutes_late": 2, "expires": "Tue 9 Sep", "recruiter": "Vaishali", "role": "AI/ML Engineer"},
+        sample_context={"candidate": "candidate_042", "slot": "Thu 3 Sep, 11:00 IST", "minutes_late": 2, "expires": "Tue 9 Sep", "recruiter": "Neha", "role": "AI/ML Engineer"},
         sample_details=[("Scheduled", "Thu 3 Sep, 11:00 IST"), ("Invite sent", "Wed 2 Sep, 18:50"), ("Opened", "not yet"), ("Link valid until", "Tue 9 Sep")]),
     KindDef("ai_screen_invite_expired", "screener", "Screening invite expired",
         description="The invite lapsed without the candidate opening it. Send a fresh one if the role is still open.",
@@ -1067,7 +1067,7 @@ REGISTRY: dict[str, KindDef] = {k.kind: k for k in [
         lead_tmpl="The screening invite{% if role %} for {{ role }}{% endif %} was never opened and has now expired. Send a fresh invite if the role is still open.",
         cta_label="Open the screener list", tone="warning", badge="⌛",
         placeholders={"candidate": "Candidate name", "role": "Role title, if linked", "recruiter": "Who scheduled the interview"},
-        sample_context={"candidate": "Ravi Rawat", "role": "Gen AI developer", "recruiter": "Ravi"}),
+        sample_context={"candidate": "Amit Shah", "role": "Gen AI developer", "recruiter": "Sanjay"}),
     KindDef("ai_screen_reattempt", "screener", "Candidate re-invited (new attempt)",
         description="A recruiter re-invited a candidate for the same requirement. The new attempt gets fresh questions; the earlier report stays on file. BD is copied on every re-invite.",
         default_parties=["recruiter", "line_manager", "secondary_manager"], optional_parties=["hr"],
@@ -1076,13 +1076,13 @@ REGISTRY: dict[str, KindDef] = {k.kind: k for k in [
         heading_tmpl="{{ candidate }} re-invited — attempt {{ attempt }}",
         lead_tmpl="{{ recruiter }} re-invited {{ candidate }}{% if role %} for {{ role }}{% endif %}. This is attempt {{ attempt }}; the questions are new and the previous attempt's report ({{ previous }}) stays on file.",
         # Yellow on purpose: a second attempt is a hiring judgement someone
-        # should look at, not routine traffic to skim past (Sarthak, 2026-09-11).
+        # should look at, not routine traffic to skim past (2026-09-11).
         cta_label="Open the screening", tone="warning", badge="🔁",
         placeholders={"candidate": "Candidate name", "role": "Role title, if linked", "recruiter": "Who re-invited",
                       "attempt": "Attempt number, e.g. 2", "previous": "Previous attempt's outcome, e.g. '3.5/10 — hold'"},
-        sample_context={"candidate": "Kishan Patel", "role": "Full Stack Developer", "recruiter": "Nikita",
+        sample_context={"candidate": "Kishan Patel", "role": "Full Stack Developer", "recruiter": "Pooja",
                         "attempt": "2", "previous": "3.5/10 — hold"},
-        sample_details=[("Role", "Full Stack Developer"), ("Attempt", "2 of 2"), ("Previous attempt", "3.5/10 — hold · 11 Sep"), ("Re-invited by", "Nikita Joshi")]),
+        sample_details=[("Role", "Full Stack Developer"), ("Attempt", "2 of 2"), ("Previous attempt", "3.5/10 — hold · 11 Sep"), ("Re-invited by", "Pooja Joshi")]),
     # ── Vendor self-registration ─────────────────────────────────────────
     KindDef("vendor_registration_invite", "vendors", "Vendor registration invite",
         description="The link a prospective vendor gets to fill in their own profile. Valid 14 days; the date is in the email.",
@@ -1092,8 +1092,8 @@ REGISTRY: dict[str, KindDef] = {k.kind: k for k in [
         lead_tmpl="{{ inviter }} at Acme Software has invited {{ company }} to register as a vendor. It takes about ten minutes; you can save and come back with the same link.",
         cta_label="Complete your profile", tone="info", badge="🧾", note_label="From your Acme contact",
         placeholders={"inviter": "Who sent the invite", "company": "The vendor as we know them", "until": "Link expiry date"},
-        sample_context={"inviter": "Yash Rana", "company": "NexGen Staffing", "until": "Tue 23 Sep 2026"},
-        sample_details=[("Link valid until", "Tue 23 Sep 2026"), ("Invited by", "Yash Rana")]),
+        sample_context={"inviter": "Rohan Mehta", "company": "NexGen Staffing", "until": "Tue 23 Sep 2026"},
+        sample_details=[("Link valid until", "Tue 23 Sep 2026"), ("Invited by", "Rohan Mehta")]),
     KindDef("vendor_registration_submitted", "vendors", "Vendor registration submitted",
         description="A vendor finished their form (or asked for a fresh link). Goes to whoever invited them.",
         default_parties=["inviter"], optional_parties=["hr"],
@@ -1133,7 +1133,7 @@ REGISTRY: dict[str, KindDef] = {k.kind: k for k in [
 ]}
 
 
-# ── Sender policy (Satish 2026-09-03) ────────────────────────────────────────
+# ── Sender policy (2026-09-03) ────────────────────────────────────────
 # "If a person did the thing and the recipient might reply, the email comes
 # from that person. If a clock did the thing, it comes from Acme One."
 # The From ADDRESS never changes (one verified sender keeps deliverability and

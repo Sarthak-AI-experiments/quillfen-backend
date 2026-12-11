@@ -1,4 +1,4 @@
-"""Offers and letters: approval before generate (Satish approves — 2026-09-17).
+"""Offers and letters: approval before generate (an approver approves — 2026-09-17).
 
 approval_status: null (not requested) | pending | approved | rejected.
 Approvals are on when OFFERS_APPROVERS lists at least one email.

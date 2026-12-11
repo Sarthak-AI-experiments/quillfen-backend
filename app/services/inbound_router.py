@@ -112,7 +112,7 @@ def handle(db: Session, raw: bytes, s3_key: str) -> Optional[dict]:
         # An empty reply is usually an auto-responder or a bare forward — but
         # only when it carries nothing. Replying with a signed document and no
         # typed text is how most people return paperwork, and dropping those
-        # threw the attachment away without looking at it (Satish, 2026-08-29).
+        # threw the attachment away without looking at it (2026-08-29).
         return {"status": "skipped", "purpose": purpose, "reason": "empty_body"}
 
     result = handler(db, row, body, msg)

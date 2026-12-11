@@ -1,6 +1,6 @@
 """Offers — the document HR sends a selected candidate, and the data behind it.
 
-Why these tables exist (Satish, 2026-09-16 — see memory offer-letters-plan):
+Why these tables exist (2026-09-16 — see memory offer-letters-plan):
 - Two legal entities issue offers (Acme Software, Noida; Acme Solutions,
   Pune). Everything that differs between them lives on `legal_entities`, so
   the letter template carries no company text.
@@ -66,7 +66,7 @@ class SalaryComponent(Base):
 
     kind: earning | employer_contribution | deduction | one_time
     calc: fixed_annual | pct_ctc | pct_basic | pct_of | balance | pf_employer | pf_employee
-    `part_of_ctc` decides whether the line sits inside the CTC total (Satish
+    `part_of_ctc` decides whether the line sits inside the CTC total (
     2026-09-16 keeps Professional Tax inside CTC as today, so a deduction CAN
     be part of CTC). Exactly one `balance` line per template absorbs rounding.
     """

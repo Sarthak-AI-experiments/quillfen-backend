@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     # Domain that reply-routing addresses (jd-{token}@…, note-{token}@…) are
     # minted on. Each deployed organisation gets its own subdomain + SES
     # receipt rule + bucket prefix, so one org's poller never drains another's
-    # replies (lejc-reply.example.com -> inbound-lejc/, 2026-11-05).
+    # replies (<org>-reply.example.com -> inbound-<org>/, 2026-11-05).
     inbound_reply_domain: str = "reply.example.com"
     s3_region: str = "us-east-1"
     s3_endpoint_url: str | None = None
@@ -67,7 +67,7 @@ class Settings(BaseSettings):
     # Display name on outgoing mail — "Acme One <contact@…>", not bare "contact".
     email_from_name: str = "Acme One"
     # Outreach (BD cold email): sent from the product identity, replies to the
-    # BD team inbox — Satish's call, 2026-08-31.
+    # BD team inbox — 2026-08-31.
     outreach_from_email: str = "one@example.com"
     outreach_reply_to: str = "bd@example.com"
     ses_region: str = "us-west-2"
@@ -84,25 +84,25 @@ class Settings(BaseSettings):
     email_allowlist: str = ""
     # AI Screener reports: comma-separated emails of people whose screenings
     # are internal tests (devs/admins) — hidden from the scorecard, the
-    # Recruiter filter and the totals. Satish 2026-09-15: "remove Sarthak and
-    # Ravi from the list". Config, not code, so the list changes without a deploy.
+    # Recruiter filter and the totals. 2026-09-15: developers and test
+    # admins are listed here. Config, not code, so the list changes without a deploy.
     screener_report_exclude: str = ""
     # Offers (offer letters + salary templates) carry compensation data.
     # Comma-separated emails of the ONLY people who may see the module —
     # this overrides profiles, including Administrator. Empty = no extra
-    # gate (staging). Satish 2026-09-16: "No developer should have access to
-    # sensitive information in production apart from Sarthak."
+    # gate (staging). 2026-09-16: developers do not get access to
+    # compensation data in production unless listed here.
     offers_allowed_emails: str = ""
     # CC on the "candidate accepted / declined" mail to the offer's creator
-    # (Satish 2026-09-16: "along cc hr@example.com"). Comma-separated.
+    # (2026-09-16: "along cc hr@example.com"). Comma-separated.
     offers_hr_cc: str = "hr@example.com"
     # Confidential SOWs (2026-09-22): only these emails may view/download client SOWs, after an emailed one-time code.
     # Administrator profile does NOT bypass. Empty = nobody (SOWs stay filed but unreadable).
     sow_allowed_emails: str = ""
     sow_unlock_minutes: int = 30
     # Approvers for offers and HR letters. Non-empty = Generate needs an approval first
-    # (an approver generating counts as approving). Satish 2026-09-17: "Satish will approve the letters".
-    offers_approvers: str = ""   # off by default (Satish 2026-09-17: skip approvals until HR has tested the letter); staging sets it
+    # (an approver generating counts as approving). 2026-09-17: "an approver will approve the letters".
+    offers_approvers: str = ""   # off by default (2026-09-17: skip approvals until HR has tested the letter); staging sets it
     # Shared-secret token for the SES→SNS events webhook
     # (POST /api/email/ses-events?token=...). Empty disables the endpoint.
     ses_webhook_token: str = ""
@@ -151,7 +151,7 @@ class Settings(BaseSettings):
         "political affiliation,union membership,salary history"
     )
     # Invite magic-link lifetime.
-    # EXTERNAL TOKEN POLICY (Satish, 2026-08-28): every credential handed to
+    # EXTERNAL TOKEN POLICY (2026-08-28): every credential handed to
     # someone outside the org — screener invites, timesheet email actions,
     # vendor reply addresses, onboarding and user invites — expires in 7 days.
     # Override per-type only with a deliberate reason; the default is the rule.
@@ -159,7 +159,7 @@ class Settings(BaseSettings):
     screener_invite_ttl_days: int = 7
     # Optional integration webhook — POSTed the report JSON on completion.
     screener_webhook_url: str = ""
-    # Deliberate exception to the 7-day rule (Satish, 2026-08-28): vendors
+    # Deliberate exception to the 7-day rule (2026-08-28): vendors
     # source on their own clock, and a portal link that dies mid-search pushes
     # them back to emailing resumes — the manual process this replaces.
     vendor_reply_ttl_days: int = 21

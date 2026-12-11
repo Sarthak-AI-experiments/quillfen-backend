@@ -16,7 +16,7 @@ from app.models.onboarding import (
 )
 
 
-# 7 days, from the shared external-token policy (Satish, 2026-08-28) — every
+# 7 days, from the shared external-token policy (2026-08-28) — every
 # credential handed outside the org expires on the same clock.
 INVITE_TTL_DAYS = get_settings().external_token_ttl_days
 

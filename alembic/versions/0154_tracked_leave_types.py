@@ -1,4 +1,4 @@
-"""Attendance audit follow-ups (Satish 2026-09-19).
+"""Attendance audit follow-ups (2026-09-19).
 
 1. users.attendance_tracked — roles that never write daily notes read as 'not tracked', not 'absent'.
 2. Leave types collapse to the canonical four: Paid Leave (PL), Unpaid Leave (UNPAID), Work From Home (WFH),

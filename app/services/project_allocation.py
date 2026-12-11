@@ -1,4 +1,4 @@
-"""Project allocation at creation time (Satish 2026-09-18): a person is placed on their projects when the
+"""Project allocation at creation time (2026-09-18): a person is placed on their projects when the
 record is created or the onboarding invite goes out, so the first login never shows an empty timesheet."""
 from typing import Iterable
 

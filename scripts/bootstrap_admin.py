@@ -1,12 +1,12 @@
 """Create (or reset) the first Administrator on a fresh organisation database.
 
-Used when a new org is launched on its own environment (LEJC, 2026-11-05):
+Used when a new org is launched on its own environment (field report, 2026-11-05):
 migrations seed the system profiles but no users, so nobody can log in until
 this runs. Pass the bcrypt hash, not the password, so the plaintext never has
 to travel through SSM command history:
 
     HASH=$(python -c "from app.auth.password import hash_password; print(hash_password('…'))")
-    python -m scripts.bootstrap_admin --email admin@example.com --name "LEJC Admin" --password-hash "$HASH"
+    python -m scripts.bootstrap_admin --email admin@example.com --name "Org Admin" --password-hash "$HASH"
 
 Idempotent: an existing user with that email gets the Administrator profile,
 is re-activated and has the password reset.

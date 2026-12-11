@@ -1,6 +1,6 @@
 """Vendor commercial terms: type, payment window, commission.
 
-Two vendor models with different economics (Satish, 2026-08-29):
+Two vendor models with different economics (2026-08-29):
 
   staffing    — supplies their own employee as a contractor, billed MONTHLY
                 for as long as the deployment runs. Needs a SOW per deployment.

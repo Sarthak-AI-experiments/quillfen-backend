@@ -9,7 +9,7 @@ and the ~1,100 historical runs predate it:
   1. run history — for each client, the template its own requirements actually
      produced most often (resume_runs joined through jd_assignments);
   2. name match — a client whose name matches a registered template code
-     (e.g. "Appinventiv" → `appinventiv`), for clients rule 1 cannot see.
+     (e.g. "Globex" → `globex`), for clients rule 1 cannot see.
 Everything else stays NULL and falls back to the house template at run time.
 """
 from alembic import op

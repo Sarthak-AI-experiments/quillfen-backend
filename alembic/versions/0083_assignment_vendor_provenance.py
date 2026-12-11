@@ -1,6 +1,6 @@
 """Where a profile came from, and what the vendor asked for it.
 
-Portal submissions wrote the quoted rate into `notes` as prose — "Via Ravi ·
+Portal submissions wrote the quoted rate into `notes` as prose — "Via Sanjay ·
 quoted INR 125,000/month". Readable, but not comparable against the requirement
 budget and invisible to the vendor scorecard's margin figure.
 

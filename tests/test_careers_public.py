@@ -114,40 +114,40 @@ from app.routers.careers import public_title, scrub  # noqa: E402
 
 
 @pytest.mark.parametrize("title,expected", [
-    ("AI Engineer - Nexturn", "AI Engineer"),
-    ("Java Developer - Incture", "Java Developer"),
-    ("Java Developer – Incture Technologies Pvt Ltd", "Java Developer"),
-    ("Incture: Senior Java Developer", "Senior Java Developer"),
-    ("AI Engineer (Nexturn)", "AI Engineer"),
-    ("Data Engineer for Nexturn - Remote", "Data Engineer - Remote"),
-    ("Nexturn AI Engineer", "AI Engineer"),
-    ("AI Engineer @ Nexturn | Remote", "AI Engineer | Remote"),
+    ("AI Engineer - Hooli", "AI Engineer"),
+    ("Java Developer - Vandelay", "Java Developer"),
+    ("Java Developer – Vandelay Industries Pvt Ltd", "Java Developer"),
+    ("Vandelay: Senior Java Developer", "Senior Java Developer"),
+    ("AI Engineer (Hooli)", "AI Engineer"),
+    ("Data Engineer for Hooli - Remote", "Data Engineer - Remote"),
+    ("Hooli AI Engineer", "AI Engineer"),
+    ("AI Engineer @ Hooli | Remote", "AI Engineer | Remote"),
     ("AI Engineer", "AI Engineer"),                       # nothing to strip
-    ("Java Developer - Persistent", "Java Developer"),
+    ("Java Developer - Initech", "Java Developer"),
 ])
 def test_public_title_strips_known_clients(title, expected):
-    names = ["Nexturn", "Incture Technologies Pvt Ltd", "Persistent Systems"]
+    names = ["Hooli", "Vandelay Industries Pvt Ltd", "Initech Systems"]
     assert public_title(title, names) == expected
 
 
 def test_public_title_never_goes_empty_or_strips_generic_words():
-    assert public_title("Nexturn", ["Nexturn"]) == "Nexturn"        # fallback to original rather than ""
+    assert public_title("Hooli", ["Hooli"]) == "Hooli"        # fallback to original rather than ""
     # "Global" / "Systems" alone must not be treated as a client
     assert public_title("Global Systems Engineer", ["Global Systems Ltd"]) == "Global Systems Engineer"
 
 
 def test_description_is_scrubbed():
-    d = "Nexturn is hiring an AI engineer. You will work with Nexturn's platform team."
-    assert "Nexturn" not in scrub(d, ["Nexturn"])
-    assert scrub(d, ["Nexturn"]).startswith("our client is hiring")
+    d = "Hooli is hiring an AI engineer. You will work with Hooli's platform team."
+    assert "Hooli" not in scrub(d, ["Hooli"])
+    assert scrub(d, ["Hooli"]).startswith("our client is hiring")
 
 
 def test_recruiter_override_wins():
-    jd = _jd(title="AI Engineer - Nexturn", custom_fields={"public_title": "Senior AI Engineer (Remote)"})
-    assert public_job(jd, client_names=["Nexturn"])["title"] == "Senior AI Engineer (Remote)"
+    jd = _jd(title="AI Engineer - Hooli", custom_fields={"public_title": "Senior AI Engineer (Remote)"})
+    assert public_job(jd, client_names=["Hooli"])["title"] == "Senior AI Engineer (Remote)"
 
 
 def test_projection_uses_public_title_and_scrubbed_description():
-    jd = _jd(title="AI Engineer - Nexturn", description="Join Nexturn.", custom_fields={})
-    out = public_job(jd, detail=True, client_names=["Nexturn"])
-    assert out["title"] == "AI Engineer" and "Nexturn" not in out["description"]
+    jd = _jd(title="AI Engineer - Hooli", description="Join Hooli.", custom_fields={})
+    out = public_job(jd, detail=True, client_names=["Hooli"])
+    assert out["title"] == "AI Engineer" and "Hooli" not in out["description"]

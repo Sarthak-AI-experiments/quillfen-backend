@@ -1,6 +1,6 @@
 """attendance_days — the derived attendance register.
 
-Phase 1 of the leave/attendance rebuild ("Attendance on Autopilot", Satish,
+Phase 1 of the leave/attendance rebuild ("Attendance on Autopilot", the product owner,
 2026-08-30). Attendance today lives in a Google Sheet HR fills by hand; this
 table replaces it with a nightly-derived verdict per person per day, computed
 from the timesheet daily-update signal + approved leave + the holiday

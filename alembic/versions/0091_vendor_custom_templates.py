@@ -1,6 +1,6 @@
 """A vendor can have its own NDA / MSA / SOW template.
 
-Resolution is two-level and deliberately shallow (Satish, 2026-08-29: "a system
+Resolution is two-level and deliberately shallow (2026-08-29: "a system
 default and a single custom is fine"): a vendor-specific template if one
 exists, otherwise the system default.
 

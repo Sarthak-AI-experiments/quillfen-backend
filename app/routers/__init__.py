@@ -120,7 +120,6 @@ from app.routers.vendor_registrations import router as vendor_registrations_rout
 from app.routers.vendor_registrations import public_router as vendor_register_public_router
 from app.routers.careers import router as careers_router
 from app.routers.practice_links import admin_router as practice_links_router, public_router as practice_public_router
-from app.routers.api_keys import router as api_keys_router
 
 # Phase 13 — Permissions (profiles + permission sets)
 from app.routers.permissions import router as permissions_router
@@ -181,7 +180,6 @@ __all__ = [
     "vendor_register_public_router",
     "careers_router",
     "practice_links_router", "practice_public_router",
-    "api_keys_router",
     "permissions_router",
     "tickets_router",
 ]

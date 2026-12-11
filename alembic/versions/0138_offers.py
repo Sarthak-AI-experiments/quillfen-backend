@@ -1,6 +1,6 @@
 """Offers: legal entities, salary components + templates, offer records.
 
-Seeds both entities from their incorporation papers (Satish's Documents
+Seeds both entities from their incorporation papers (the client's documents
 folders, 2026-09-16), the standard components read off the two real letters
 (Basic 50% of CTC, HRA 50% of Basic, Transport 10%, Special balance, employer
 PF on the ₹15,000 ceiling inside CTC, Professional Tax inside CTC as today)
@@ -196,7 +196,7 @@ def upgrade() -> None:
              description="12% of Basic, capped at the ₹15,000/month wage ceiling", sort=50),
         dict(id=C["professional_tax"], code="professional_tax", name="Professional Tax", kind="deduction", calc="fixed_annual",
              value=2400, ref_code=None, part_of_ctc=True, variable=False, show_when_zero=False,
-             description="Maharashtra PT — kept inside CTC as on the current letters (Satish 2026-09-16)", sort=60),
+             description="Maharashtra PT — kept inside CTC as on the current letters (2026-09-16)", sort=60),
         dict(id=C["pf_employee"], code="pf_employee", name="Employee Contribution to PF", kind="deduction", calc="pf_employee",
              value=12, ref_code=None, part_of_ctc=False, variable=False, show_when_zero=False,
              description="Shown under the table as a deduction, never in CTC", sort=70),

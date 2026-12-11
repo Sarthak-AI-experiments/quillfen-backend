@@ -1,7 +1,7 @@
 """Keep the client out of what vendors receive.
 
 A requirement's title is the vendor email's subject and the portal heading;
-the team sometimes types the client into it ("AI Scientist - Persistent").
+the team sometimes types the client into it ("AI Scientist - Initech").
 scrub_client() removes the client's name — and its distinctive first word — and
 tidies the separators left behind. Descriptions are not scrubbed: mentioning a
 client there is a deliberate choice the team may make.

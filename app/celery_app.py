@@ -541,7 +541,7 @@ def expire_screening_invites() -> dict:
             ).all()
         )
         # A parked interview with real answers is scored, not thrown away —
-        # a dropped call still yields a report (Satish 2026-09-02). Only a
+        # a dropped call still yields a report (2026-09-02). Only a
         # session with nothing said becomes "abandoned".
         from app.models.screening import ScreeningTurn
         from app.services.screening import finalize_session
@@ -708,7 +708,7 @@ def sweep_screening_media() -> dict:
 def offers_daily_sweep() -> dict:
     """Issued offers past their validity date lapse and the creator is told.
     Nothing here emails a candidate — every candidate mail is a manual action
-    from the offer drawer (Satish 2026-09-16)."""
+    from the offer drawer (2026-09-16)."""
     from datetime import date, datetime, timezone
     from app.database import SessionLocal
     from app.models.offer import Offer

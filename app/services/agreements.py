@@ -4,7 +4,7 @@ The templates are .docx with jinja placeholders, rendered through the same
 `render_template` the resume analyser uses — one docx path in the codebase, not
 two.
 
-The SOW is where this earns its keep. Reading the real document Satish supplied
+The SOW is where this earns its keep. Reading the real document the product owner supplied
 ("Statement of Work_Vendor Name_Acme Software.docx"), nine of its
 twelve fields are already in the database: the vendor, the contractor, the role,
 the monthly consideration, the payment terms, the governing MSA date, and the
@@ -86,7 +86,7 @@ def fields_for(kind: str) -> list[dict]:
 PLACEHOLDERS = {k: [f["name"] for f in fields_for(k)] for k in ("nda", "msa", "sow")}
 
 # The SOW's own text: "written notice of Thirty (30) days". Template text, not
-# tracked state (Satish: "Its just papers so I dont care about it").
+# tracked state (Product owner: "Its just papers so I dont care about it").
 NOTICE_PERIOD_DAYS = 30
 
 

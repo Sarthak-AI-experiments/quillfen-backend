@@ -1,7 +1,7 @@
 """Predefined organisation lists — departments and designations.
 
 Free-text department/designation is how 'Data Engg.' and 'Data Engineering'
-become two departments (Satish, 2026-08-31). Users point at these by id; the
+become two departments (2026-08-31). Users point at these by id; the
 legacy text columns on users are kept as write-through display values so
 existing readers (Remind-all grouping, review filters) work unchanged.
 

@@ -1,6 +1,6 @@
 """Month-close (Phase 3): freeze, grade, snapshot, export.
 
-The calendar this encodes (anchored on payroll day 7, Satish 2026-08-30):
+The calendar this encodes (anchored on payroll day 7, 2026-08-30):
 HR reviews 1st–3rd and clicks Close → the month freezes, the hours ladder
 grades post-cutover days, LOP is computed, the payroll CSV is emailed. The
 3rd–7th buffer is actionable: re-open (logged) is allowed until payroll runs,

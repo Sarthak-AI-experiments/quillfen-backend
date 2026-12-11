@@ -1,7 +1,7 @@
 """Wipe the legacy lead-generation data.
 
 The old flow (state-machined leads, pipeline, conversions) was never adopted —
-the team ran in Excel, and the living sheet (bd_leads) replaces it. Satish
+the team ran in Excel, and the living sheet (bd_leads) replaces it. The product owner
 asked for the old data to be cleaned up so nobody confuses two lead lists.
 
 Data only: the tables and routers stay for now (empty and harmless), so

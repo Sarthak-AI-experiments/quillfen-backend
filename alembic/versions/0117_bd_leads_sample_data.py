@@ -4,7 +4,7 @@ data the moment it deploys, without anyone importing anything by hand.
 Every row is named "(sample)" with fixed 'sample-bd-lead-N' ids: idempotent on
 re-run, and removable in the UI (select + Remove) or with one DELETE. Follow-up
 dates are relative to current_date so overdue/today/future render correctly
-whenever this runs. Owners map to Lothar/Priyam/Meynesh by first name where
+whenever this runs. Owners map to Alex/Sam/Jordan by first name where
 those users exist, else the oldest active user — and nothing inserts on an
 empty database (CI runs this against one).
 """
@@ -23,48 +23,48 @@ _OWNER = """COALESCE(
 # (n, first, added_days_ago, name, designation, company, location, phone, email,
 #  linkedin, call, email_st, li_st, wa_st, fu_raw_sql, fu_on_sql, remarks, highlight)
 _ROWS = [
-    (1, "lothar", 6, "Arjun Mehta (sample)", "Head of TA", "Zerodha", None, "98450 11223",
+    (1, "alex", 6, "Arjun Mehta (sample)", "Head of TA", "Zerodha", None, "98450 11223",
      "arjun.m@zerodha-sample.in", "https://linkedin.com/in/sample1",
      "Connected", "Attempted", None, None,
      "(current_date - 2)::text", "current_date - 2",
      "Very warm — asked for rate card, follow up MONDAY", "yellow"),
-    (2, "lothar", 5, "Sofia Reyes (sample)", "VP Engineering", "Brightloop", "Austin, USA", None,
+    (2, "alex", 5, "Sofia Reyes (sample)", "VP Engineering", "Brightloop", "Austin, USA", None,
      "sofia@brightloop-sample.io", "https://linkedin.com/in/sample2",
      "No Response", None, "Attempted", None,
      "current_date::text", "current_date",
      "2 calls no pick, LinkedIn note sent", None),
-    (3, "lothar", 4, "Deepak Rao (sample)", "CTO", "Finlytics", None, None,
+    (3, "alex", 4, "Deepak Rao (sample)", "CTO", "Finlytics", None, None,
      "deepak@finlytics-sample.com", None,
      "Rejected", None, None, None, "NULL", "NULL",
      "not interested, internal team only", None),
-    (4, "lothar", 1, "(sample) name unknown", None, "Kavach Security", None, None,
+    (4, "alex", 1, "(sample) name unknown", None, "Kavach Security", None, None,
      None, "https://linkedin.com/in/sample3",
      None, None, "Not Started", None, "'TBD'", "NULL", None, None),
-    (5, "priyam", 7, "Meera Iyer (sample)", "Director HR", "Novasoft", "Pune", "91234 55667",
+    (5, "sam", 7, "Meera Iyer (sample)", "Director HR", "Novasoft", "Pune", "91234 55667",
      "meera@novasoft-sample.in", "https://linkedin.com/in/sample4",
      "Connected", "Connected", "Connected", "Attempted",
      "'in 2 days'", "current_date + 2",
      "deck sent, wants intro call with 2 SDE profiles", "yellow"),
-    (6, "priyam", 3, "Tom Becker (sample)", "COO", "Graniteworks", "Berlin", None,
+    (6, "sam", 3, "Tom Becker (sample)", "COO", "Graniteworks", "Berlin", None,
      "tom@graniteworks-sample.de", None,
      "Attempted", "Attempted", None, None,
      "'1st sept'", "date '2026-09-01'",
      "timezone gap — try 6pm IST", None),
-    (7, "priyam", 2, "Lin Wei (sample)", "Talent Lead", "Shenzhou Cloud", "Singapore", None,
+    (7, "sam", 2, "Lin Wei (sample)", "Talent Lead", "Shenzhou Cloud", "Singapore", None,
      "lin.wei@szcloud-sample.sg", "https://linkedin.com/in/sample5",
      None, "Attempted", "Attempted", None,
      "'next week'", "current_date + 7", None, "green"),
-    (8, "meynesh", 9, "Rachel Adams (sample)", "CIO", "Bluepeak Health", "Florida, USA",
+    (8, "jordan", 9, "Rachel Adams (sample)", "CIO", "Bluepeak Health", "Florida, USA",
      "1 (305) 555-0119", "rachel@bluepeak-sample.com", "https://linkedin.com/in/sample6",
      "Connected", None, "No Response", None,
      "(current_date - 4)::text", "current_date - 4",
      "OVERDUE on purpose — was to reconnect last week", None),
-    (9, "meynesh", 2, "Vikram Salunkhe (sample)", "TA Manager", "Prontosys", "Hyderabad",
+    (9, "jordan", 2, "Vikram Salunkhe (sample)", "TA Manager", "Prontosys", "Hyderabad",
      "73300 88991", "vikram@prontosys-sample.in", None,
      "Attempted", None, None, "Attempted",
      "'2 weeks from now'", "current_date + 14",
      "phone off, WhatsApp delivered", None),
-    (10, "meynesh", 0, "Hana Suzuki (sample)", "Eng Manager", "Kitsune Labs", "Tokyo", None,
+    (10, "jordan", 0, "Hana Suzuki (sample)", "Eng Manager", "Kitsune Labs", "Tokyo", None,
      "hana@kitsune-sample.jp", "https://linkedin.com/in/sample7",
      None, "Not Started", None, None, "NULL", "NULL", "fresh add today", None),
 ]

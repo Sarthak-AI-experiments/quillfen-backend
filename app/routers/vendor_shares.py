@@ -5,7 +5,7 @@ vendor sees, previews the real email, and sends. Each send stores a snapshot —
 the JD can change afterwards without rewriting history, and different vendors
 can legitimately be shown different rates.
 
-Deliberately NOT a workflow engine: single level, no threading (Satish,
+Deliberately NOT a workflow engine: single level, no threading (
 2026-08-28). Status is sent → viewed → responded, or declined.
 
 Margin (budget − rate shown) is computed for internal callers only and never
@@ -128,7 +128,7 @@ def _build_email(
         tone="info",
         badge="📋",
         # A vendor has no account and no notification settings: the footer
-        # names the recruiter who sent it instead (Satish, 2026-08-29).
+        # names the recruiter who sent it instead (2026-08-29).
         audience="vendor",
         sender_name=sender_name,
         sender_email=reply_to,
@@ -730,7 +730,7 @@ def approve_vendor_agreement(
     d.status = "signed"
     # The date the vendor sent it back, not the date we got round to looking:
     # this goes into the SOW's "Agreement dated ___" clause, which should say
-    # when the parties signed (Satish, 2026-08-29).
+    # when the parties signed (2026-08-29).
     d.signed_at = d.created_at
     label = _AGREEMENT_LABEL[d.doc_type]
 
